@@ -38,6 +38,36 @@
     </form>
   </main>
 
+  <!-- Lobby, vote and results. The first phone in the room also runs the game from here. -->
+  <main id="menu">
+    <header>
+      <b id="menu-name"></b>
+      <button id="m-leave">יציאה</button>
+    </header>
+    <p id="menu-status" role="status"></p>
+    <section id="m-host" hidden>
+      <button id="m-start" class="go">מתחילים!</button>
+      <div id="m-mode" role="group" aria-label="סוג משחק"></div>
+      <div class="row"><span>נהגי מחשב</span>
+        <div class="stepper"><button id="m-less" aria-label="פחות נהגי מחשב">−</button><output id="m-bots">0</output><button id="m-more" aria-label="עוד נהגי מחשב">+</button></div>
+      </div>
+      <div class="row"><span>רמת המחשב</span><div id="m-level" role="group" aria-label="רמת נהגי המחשב"></div></div>
+      <button id="m-teams" class="toggle" aria-pressed="false">משחק בקבוצות</button>
+    </section>
+    <button id="m-side" hidden></button>
+    <section id="m-me" hidden>
+      <h2>הקארט שלי</h2>
+      <div id="m-karts" class="picker"></div>
+      <h2>הדמות שלי</h2>
+      <div id="m-chars" class="picker"></div>
+    </section>
+    <section id="m-vote" hidden></section>
+    <section id="m-end" hidden>
+      <button id="m-next" class="go">שחקו שוב</button>
+      <button id="m-lobby">חזרה ללובי</button>
+    </section>
+  </main>
+
   <!-- Controller. Physical left/right matter here, so the pad itself is LTR. -->
   <main id="pad" dir="ltr">
     <header dir="rtl">
@@ -66,6 +96,7 @@
       <button id="btn-brake">בלם</button>
       <button id="btn-gas">גז</button>
     </div>
+    <div id="ink" aria-hidden="true"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M20 8c30-14 40 10 62 4s30-14 52-4 48-6 54 16-14 22-8 40 0 32-28 30-24-14-46-6-34 10-54 2-46 4-48-22 12-20 8-34S2 16 20 8z"/><circle cx="12" cy="88" r="7"/><circle cx="190" cy="90" r="6"/><circle cx="96" cy="95" r="4"/></svg></div>
   </main>
 
   <div id="rotate">

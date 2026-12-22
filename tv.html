@@ -29,6 +29,11 @@
         <p><span id="player-count">0 מתוך 8</span> על קו הזינוק</p>
       </header>
       <ul id="players"></ul>
+      <div class="options">
+        <div role="group" aria-label="סוג משחק" id="opt-mode"></div>
+        <div class="with-label"><span>נהגי המחשב</span><div role="group" aria-label="רמת נהגי המחשב" id="opt-level"></div></div>
+        <button id="opt-teams" class="toggle" aria-pressed="false">קבוצות</button>
+      </div>
       <div class="actions">
         <button id="btn-start" class="go" disabled>התחלת מרוץ</button>
         <div class="stepper" role="group" aria-label="נהגי מחשב">
@@ -42,17 +47,28 @@
       <div id="kb-help" hidden>
         <span><kbd>→</kbd> <kbd>←</kbd> היגוי</span>
         <span><kbd>↓</kbd> בלם ורוורס</span>
-        <span><kbd>רווח</kbd> שימוש בפריט</span>
+        <span><kbd>רווח</kbd> פריט, וזינוק ב"סע!"</span>
         <span><kbd>Z</kbd> או <kbd>Shift</kbd> דריפט</span>
         <label><input type="checkbox" id="kb-auto" checked> גז אוטומטי (בלי זה: <kbd>↑</kbd>)</label>
+        <label>קארט <select id="kb-kart"></select></label>
+        <label>דמות <select id="kb-char"></select></label>
       </div>
+      <div id="records-box" hidden><b>שיאים</b><ul id="records"></ul></div>
     </section>
   </main>
+
+  <!-- Track vote -->
+  <section id="vote" aria-labelledby="vote-title">
+    <h2 id="vote-title"></h2>
+    <div id="vote-cards"></div>
+    <p id="vote-time" role="status"></p>
+  </section>
 
   <!-- Race HUD -->
   <div id="hud">
     <aside>
-      <p class="lap-box">הקפה <b><span id="lap-now">1</span>/3</b></p>
+      <p class="lap-box" id="lap-box"></p>
+      <p id="round-info"></p>
       <ol id="board"></ol>
       <button id="btn-quit">יציאה ללובי</button>
     </aside>
@@ -65,6 +81,8 @@
     <div id="confetti" aria-hidden="true"></div>
     <h2 id="podium-title">המנצחים</h2>
     <div id="podium-stage"></div>
+    <p id="podium-record" hidden></p>
+    <h3 id="standings-title" hidden>טבלת הגביע</h3>
     <ul id="podium-rest"></ul>
     <div class="actions">
       <button id="btn-again" class="go">שחקו שוב</button>
@@ -75,6 +93,7 @@
   <p id="notice" role="status" hidden></p>
   <div class="corner">
     <button id="btn-sound" aria-pressed="true">צליל פועל</button>
+    <button id="btn-music" aria-pressed="true">מוזיקה פועלת</button>
     <button id="btn-full">מסך מלא</button>
   </div>
 </body>
