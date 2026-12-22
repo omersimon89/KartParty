@@ -11,8 +11,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23fff' d='M0 0h8v8H0z'/><path d='M0 0h4v4H0zM4 4h4v4H4z'/></svg>">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="game.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="game.js?v=4" defer></script>
 </head>
 <body data-page="phone" data-screen="join">
 
@@ -50,6 +50,8 @@
       <h2>במה משחקים?</h2>
       <div id="m-mode" role="group" aria-label="בחירת משחק"></div>
       <p id="m-hint" aria-live="polite"></p>
+      <div class="row" id="m-len-row"><span>אורך המסיבה</span><div id="m-len" role="group" aria-label="אורך המסיבה"></div></div>
+      <button id="m-wheel" class="toggle" aria-pressed="false">גלגל הפתעות</button>
       <div class="row"><span>נהגי מחשב</span>
         <div class="stepper"><button id="m-less" aria-label="פחות נהגי מחשב">−</button><output id="m-bots">0</output><button id="m-more" aria-label="עוד נהגי מחשב">+</button></div>
       </div>
@@ -100,8 +102,34 @@
     </div>
     <div id="aim" role="application" aria-label="משטח כיוון"><i id="aim-dot"></i><span dir="rtl">גררו כאן כדי לכוון</span></div>
     <button id="btn-tap" dir="rtl"></button>
+    <div id="simon">
+      <button aria-label="אדום">▲</button><button aria-label="כחול">●</button><button aria-label="צהוב">■</button><button aria-label="ירוק">★</button>
+    </div>
+    <div id="sketch" data-role="wait" dir="rtl">
+      <div id="d-words"></div>
+      <div id="d-board">
+        <canvas id="d-paper" width="800" height="600"></canvas>
+        <div id="d-tools"><div id="d-colors"></div><div id="d-sizes"></div><button id="d-clear">ניקוי הדף</button></div>
+      </div>
+      <form id="d-guess"><input id="d-text" maxlength="16" autocomplete="off" placeholder="מה זה?" enterkeyhint="send" aria-label="הניחוש שלכם"><button class="go">ניחוש</button></form>
+      <p id="d-wait">הסתכלו על הטלוויזיה</p>
+    </div>
     <div id="ink" aria-hidden="true"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M20 8c30-14 40 10 62 4s30-14 52-4 48-6 54 16-14 22-8 40 0 32-28 30-24-14-46-6-34 10-54 2-46 4-48-22 12-20 8-34S2 16 20 8z"/><circle cx="12" cy="88" r="7"/><circle cx="190" cy="90" r="6"/><circle cx="96" cy="95" r="4"/></svg></div>
   </main>
+
+  <!-- Audience: whoever is out of the game -->
+  <main id="crowd">
+    <header><h1>הקהל</h1><button id="crowd-leave">יציאה</button></header>
+    <p id="crowd-status" role="status"></p>
+    <ul id="crowd-list"></ul>
+  </main>
+
+  <div id="selfie" role="dialog" aria-label="צילום סלפי" hidden>
+    <div class="lens"><video id="selfie-video" playsinline muted></video></div>
+    <p>התמונה עוברת לטלוויזיה ונמחקת מהרשת מיד אחר כך.</p>
+    <div><button id="selfie-shoot" class="go">צילום</button><button id="selfie-cancel">ביטול</button></div>
+  </div>
+  <input id="selfie-file" type="file" accept="image/*" capture="user" hidden>
 
   <div id="rotate">
     <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="26" y="10" width="28" height="52" rx="5"/><path d="M62 30c8 14 0 32-16 38m0 0l9 3m-9-3l3-9"/></svg>

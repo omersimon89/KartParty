@@ -100,6 +100,8 @@ const TEAMS = [{ name: 'אדומים', color: '#ff5a4d' }, { name: 'כחולים
 /* Every game on the home screen. `pad` is the phone layout it needs:
    drive (steering), tap / hold (one big button), aim (drag + fire). */
 const MODES = {
+  party: { name: 'מצב מסיבה', pad: 'drive', how: 'כמה משחקים ברצף. לפני כל אחד מצביעים מהטלפון, ובסוף מוכתר מי שצבר הכי הרבה נקודות.',
+    svg: '<path d="M8 58l14-36 22 22z" fill="#ffd23f"/><path d="M13 45l10 7M18 32l19 15" stroke="#e8362f" stroke-width="5"/><path d="M34 22c0-8 6-6 6-14M42 30c6-8 10 0 16-6" fill="none" stroke="#5ce1ff" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="12" r="4" fill="#ff74b8"/><circle cx="26" cy="11" r="3.5" fill="#7dff8a"/><circle cx="55" cy="40" r="3.5" fill="#ffd23f"/>' },
   race: { name: 'מרוץ', pad: 'drive', how: 'שלוש הקפות במסלול שבוחרים בהצבעה.',
     svg: '<path d="M12 6v54" stroke="#e8362f" stroke-width="6" stroke-linecap="round"/><path d="M16 8h38v28H16z" fill="#fff" stroke="#1b1d2a" stroke-width="3"/><path d="M16 8h9.5v9.3H16zM35 8h9.5v9.3H35zM25.5 17.3H35v9.3h-9.5zM44.5 17.3H54v9.3h-9.5zM16 26.7h9.5V36H16zM35 26.7h9.5V36H35z" fill="#1b1d2a"/>' },
   cup: { name: 'גביע', pad: 'drive', how: 'ארבעה מסלולים ברצף, עם ניקוד מצטבר ומנצח אחד.',
@@ -123,7 +125,15 @@ const MODES = {
   tug: { name: 'משיכת חבל', pad: 'tap', teams: true, btn: 'למשוך!', how: 'קבוצה מול קבוצה. תופפו על הכפתור הכי מהר שאפשר!',
     svg: '<path d="M4 32h56" stroke="#d9b27a" stroke-width="8" stroke-linecap="round"/><path d="M14 28l5 8M24 28l5 8M38 28l5 8M48 28l5 8" stroke="#8a6238" stroke-width="3"/><path d="M26 32h12l-6 18z" fill="#e8362f"/><path d="M12 14l-8 7 8 7M52 14l8 7-8 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -4)"/>' },
   shoot: { name: 'קליעה למטרה', pad: 'aim', btn: 'אש!', how: 'גררו אצבע כדי לכוון ולחצו לירות. זהב שווה 3, פצצה מורידה 2.',
-    svg: '<circle cx="32" cy="32" r="26" fill="#fff"/><circle cx="32" cy="32" r="19" fill="#e8362f"/><circle cx="32" cy="32" r="12" fill="#fff"/><circle cx="32" cy="32" r="5" fill="#e8362f"/><path d="M32 1v14M32 49v14M1 32h14M49 32h14" stroke="#1b1d2a" stroke-width="4" stroke-linecap="round"/>' }
+    svg: '<circle cx="32" cy="32" r="26" fill="#fff"/><circle cx="32" cy="32" r="19" fill="#e8362f"/><circle cx="32" cy="32" r="12" fill="#fff"/><circle cx="32" cy="32" r="5" fill="#e8362f"/><path d="M32 1v14M32 49v14M1 32h14M49 32h14" stroke="#1b1d2a" stroke-width="4" stroke-linecap="round"/>' },
+  chairs: { name: 'כיסאות מוזיקליים', pad: 'drive', how: 'כשהמוזיקה נעצרת ממהרים לחניה. תמיד חסרה אחת!',
+    svg: '<rect x="6" y="6" width="38" height="38" rx="9" fill="#2467d6" stroke="#fff" stroke-width="3"/><path d="M20 36V15h7a7 7 0 010 14h-7" fill="none" stroke="#fff" stroke-width="5"/><path d="M44 54V32l14-4v22" fill="none" stroke="#ffd23f" stroke-width="4"/><circle cx="39" cy="54" r="6" fill="#ffd23f"/><circle cx="53" cy="50" r="6" fill="#ffd23f"/>' },
+  floor: { name: 'הרצפה נופלת', pad: 'drive', how: 'האריחים נשברים מתחת לגלגלים. הטורבו מרחף מעל חורים. מי שנופל בחוץ!',
+    svg: '<rect x="5" y="8" width="24" height="24" rx="4" fill="#4fc3d9"/><rect x="35" y="8" width="24" height="24" rx="4" fill="#ffb13d"/><rect x="5" y="36" width="24" height="24" rx="4" fill="#ffb13d"/><rect x="38" y="40" width="18" height="18" rx="3" fill="#ff5a4d" transform="rotate(18 47 49)"/><path d="M40 12l5 8-3 4 6 6" fill="none" stroke="#1b1d2a" stroke-width="3"/>' },
+  simon: { name: 'סימון', pad: 'simon', how: 'הסתכלו על רצף הצבעים בטלוויזיה וחזרו עליו בטלפון. לכל אחד שני לבבות.',
+    svg: '<path d="M30 30H5A25 25 0 0130 5z" fill="#f0413a"/><path d="M34 30h25A25 25 0 0034 5z" fill="#2f7df6"/><path d="M30 34H5a25 25 0 0025 25z" fill="#ffd02e"/><path d="M34 34h25a25 25 0 01-25 25z" fill="#27c469"/><circle cx="32" cy="32" r="8" fill="#1b1d2a"/>' },
+  draw: { name: 'ציור וניחוש', pad: 'draw', how: 'אחד מצייר בטלפון וכל השאר כותבים ניחושים. מי שמנחש מהר מקבל יותר.',
+    svg: '<rect x="5" y="10" width="46" height="40" rx="5" fill="#fff"/><path d="M12 40c6-16 10-16 14-6s8 4 12-10" fill="none" stroke="#2f7df6" stroke-width="4" stroke-linecap="round"/><path d="M34 46L54 18l7 5-20 28-9 4z" fill="#ffd23f" stroke="#1b1d2a" stroke-width="2.5" stroke-linejoin="round"/>' }
 };
 const MODE_IDS = Object.keys(MODES);
 const POINTS = [10, 8, 6, 5, 4, 3, 2, 1];
@@ -171,6 +181,8 @@ function keepAwake() {
      rooms/CODE/inputs/PID    { steer, drift, brake, gas, useItem }   phone -> TV
                               or { tap, at, hold, ax, ay } in games without driving
      rooms/CODE/cmds/PID-N    { act, v }   menu taps, removed once handled   phone -> TV
+     rooms/CODE/faces/PID     selfie, removed the moment the TV has it   phone -> TV
+     rooms/CODE/ink/N         piece of a drawn line, removed every round  phone -> TV
      rooms/CODE/fb/PID        { item, rank, lap, ev, n, ... }         TV -> phone  */
 
 const isFirebaseConfigured = () =>
@@ -200,6 +212,7 @@ class FirebaseNet {
   onConnection(cb) { this.connListeners.push(cb); cb(this.connected); }
   set(path, v) { return this.db.ref(path).set(v).catch(e => this.onError(e)); }
   remove(path) { return this.db.ref(path).remove().catch(e => this.onError(e)); }
+  tidy(path) { this.db.ref(path).onDisconnect().remove().catch(e => this.onError(e)); } // the server deletes it if we vanish
   get(path) { return this.db.ref(path).get().then(s => s.val()); }
   watch(path, cb) {
     const ref = this.db.ref(path);
@@ -251,6 +264,7 @@ class LocalNet {
   }
   notify(path, v) { this.subs.slice().forEach(s => s(path, v)); }
   now() { return Date.now(); }
+  tidy() {}
   onConnection(cb) { cb(true); }
   async set(path, v) {
     localStorage.setItem(this.prefix + path, JSON.stringify(v));
@@ -425,6 +439,7 @@ class Sfx {
       case 'ink': this.noise(0.35, { from: 500, to: 180, vol: 0.6, q: 2 }); break;
       case 'pop': this.noise(0.12, { from: 3000, to: 900, vol: 0.6 }); this.tone(900, 0.12, { vol: 0.2, to: 200 }); break;
       case 'out': [440, 349, 262].forEach((f, i) => this.tone(f, 0.22, { vol: 0.18, delay: i * 0.16 })); break;
+      case 'n0': case 'n1': case 'n2': case 'n3': this.tone([392, 523, 659, 784][name[1]], 0.3, { type: 'triangle', vol: 0.4 }); break;
       case 'tick': this.tone(1250, 0.05, { vol: 0.2 }); break;
       case 'shot': this.noise(0.16, { from: 2600, to: 300, vol: 0.45 }); this.tone(320, 0.09, { type: 'triangle', vol: 0.2, to: 90 }); break;
       case 'boom': this.noise(0.9, { from: 900, to: 60, vol: 0.9 }); this.tone(120, 0.8, { type: 'sawtooth', vol: 0.3, to: 30 }); break;
@@ -438,13 +453,14 @@ class Sfx {
 
 /* Generated chip-tune loop. speed(true) is the last-lap version: faster and higher. */
 class Music {
-  constructor(sfx) { this.sfx = sfx; this.on = true; this.timer = null; this.fast = false; }
+  constructor(sfx) { this.sfx = sfx; this.on = true; this.timer = null; this.fast = false; this.hushed = this.ducked = false; }
   start(theme) {
     this.stop();
     const c = this.sfx.ctx;
     if (!c) return;
     if (!this.bus) { this.bus = c.createGain(); this.bus.connect(this.sfx.master); }
-    this.bus.gain.value = this.on ? 0.5 : 0;
+    this.hushed = false;
+    this.level();
     this.root = theme.root;
     this.minor = theme.root === 5 || theme.root === 3 || theme.root === 2;
     this.fast = false;
@@ -456,7 +472,12 @@ class Music {
   speed(fast) { this.fast = fast; }
   setOn(on) {
     this.on = on;
-    if (this.bus) this.bus.gain.setTargetAtTime(on ? 0.5 : 0, this.sfx.ctx.currentTime, 0.03);
+    this.level();
+  }
+  hush(on) { this.hushed = on; this.level(); } // musical chairs
+  duck(on) { this.ducked = on; this.level(); } // while the announcer speaks
+  level() {
+    if (this.bus) this.bus.gain.setTargetAtTime(!this.on || this.hushed ? 0 : this.ducked ? 0.17 : 0.5, this.sfx.ctx.currentTime, 0.02);
   }
   pump() {
     const c = this.sfx.ctx;
@@ -701,9 +722,16 @@ const LEVELS = [
 class Race {
   /* entrants: [{ id, name, color, kart, char, team, bot, phone }]
      onEvent(type, kart, data) */
-  constructor(track, entrants, { onEvent = () => {}, demo = false, teams = false, level = 1 } = {}) {
+  constructor(track, entrants, { onEvent = () => {}, demo = false, teams = false, level = 1, twist = null } = {}) {
     this.track = track;
     this.battle = !!track.arena; // free driving in an arena, no laps
+    this.lives = this.battle;    // hits cost balloons
+    this.twist = twist;          // surprise from the wheel
+    this.size = twist === 'giant' ? 1.6 : twist === 'tiny' ? 0.62 : 1;
+    this.pace = twist === 'tiny' ? 1.18 : 1;
+    this.slip = twist === 'ice' ? 0.4 : 1;
+    this.mirror = twist === 'mirror';
+    this.dark = twist === 'dark';
     this.shove = 1;              // how hard karts bounce off each other
     this.teams = teams;
     this.level = LEVELS[level];
@@ -741,13 +769,23 @@ class Race {
       balloons: this.battle ? BALLOONS : 0, hits: 0, score: 0, out: 0,
       item: null, roll: 0, finished: 0, stuck: 0, wrong: 0, bumpWait: 0,
       botLat: rand(-50, 50), botWait: 0, botUse: 0, botGoal: null,
-      perf: e.bot ? rand(...this.level.perf) : 1
+      perf: e.bot ? rand(...this.level.perf) * (this.mirror ? 0.93 : 1) : 1
     };
   }
 
   /* Hooks for the mini-games (minigames.js) */
   touch() {}               // two karts are in contact
   paceOf() { return 1; }   // extra speed factor
+  // What stays visible in the dark
+  lights() { return this.karts.filter(k => !k.out).map(k => ({ x: k.x, y: k.y, r: 260 })); }
+  /* The audience: whoever is out throws bananas or gives a push. */
+  get crowdOk() { return true; }
+  crowd(act, k) {
+    if (act === 'push') { this.boost(k, 0.9, 'turbo'); return; }
+    let x = k.x + k.vx * 0.85, y = k.y + k.vy * 0.85;
+    if (this.battle && this.track.contact(x, y, 24)) { x = k.x; y = k.y; }
+    this.hazards.push({ type: 'banana', x, y, owner: null, thrown: true, drop: 0.8, age: 0, r: 17, rot: rand(-0.5, 0.5) });
+  }
   /* What the TV and the phones show about this game */
   headline() {
     if (!this.battle) return `הקפה ${clamp(Math.max(...this.karts.map(k => k.lap)), 1, LAPS)} מתוך ${LAPS}`;
@@ -835,7 +873,7 @@ class Race {
 
     // Ink hides a phone's screen; drivers without a phone get shaky steering.
     const wobble = k.ink > 0 && (!k.phone || this.isAuto(k)) ? Math.sin(this.time * 7 + k.color) * 0.75 : 0;
-    k.steer += (clamp(inp.steer + wobble, -1, 1) - k.steer) * Math.min(1, dt * 14);
+    k.steer += (clamp((this.mirror && !this.isAuto(k) ? -inp.steer : inp.steer) + wobble, -1, 1) - k.steer) * Math.min(1, dt * 14);
     let fx = Math.cos(k.a), fy = Math.sin(k.a);
     let vf = k.vx * fx + k.vy * fy, vl = -k.vx * fy + k.vy * fx;
 
@@ -843,7 +881,7 @@ class Race {
     const T = k.type, theme = this.track.theme;
     const boosting = k.boost > 0, slowed = k.onGrass && !boosting && !k.star;
     const catchUp = this.battle ? 1 : 1 + 0.06 * clamp((this.leadProg - k.prog) / 2500, 0, 1);
-    const max = PHY.maxSpeed * T.max * k.perf * catchUp * this.paceOf(k) * (this.battle ? 0.86 : 1) * (boosting ? PHY.boostMul : 1) *
+    const max = PHY.maxSpeed * T.max * k.perf * catchUp * this.paceOf(k) * this.pace * (this.battle ? 0.86 : 1) * (boosting ? PHY.boostMul : 1) *
       (slowed ? theme.offroad : 1) * (k.star ? 1.17 : 1) * (k.shrink ? 0.68 : 1) * (k.stall ? 0.25 : 1);
     if (inp.brake) {
       vf = vf > 0 ? Math.max(0, vf - PHY.brake * dt) - 1 : Math.max(-PHY.reverse, vf - 350 * dt);
@@ -879,7 +917,7 @@ class Race {
     vl = -wx * fy + wy * fx;
     // Tyres turn sideways motion into forward motion instead of just losing it.
     const before = Math.hypot(vf, vl);
-    vl *= Math.exp(-(k.drift ? PHY.driftGrip : PHY.grip) * theme.grip * dt);
+    vl *= Math.exp(-(k.drift ? PHY.driftGrip : PHY.grip) * theme.grip * this.slip * dt);
     vf += (before - Math.hypot(vf, vl)) * (k.drift ? 0.97 : 0.9) * (vf < 0 ? -1 : 1);
     k.vf = vf;
     k.vx = vf * fx - vl * fy;
@@ -908,7 +946,7 @@ class Race {
     k.x += k.vx * dt;
     k.y += k.vy * dt;
     if (this.battle) {
-      const c = this.track.contact(k.x, k.y, KART_R);
+      const c = this.track.contact(k.x, k.y, KART_R * this.size);
       if (c) this.hitWall(k, c.nx, c.ny, c.over, dt);
     } else this.followTrack(k, dt);
 
@@ -928,7 +966,7 @@ class Race {
 
   followTrack(k, dt) {
     const loc = this.track.locate(k.x, k.y, k.idx);
-    const p = this.track.pts[loc.idx], limit = WALL - KART_R;
+    const p = this.track.pts[loc.idx], limit = WALL - KART_R * this.size;
     if (Math.abs(loc.lat) > limit) {
       const side = Math.sign(loc.lat);
       this.hitWall(k, -p.ty * side, p.tx * side, Math.abs(loc.lat) - limit, dt);
@@ -972,7 +1010,7 @@ class Race {
   }
 
   collideKarts() {
-    const ks = this.karts.filter(k => !k.out), R = KART_R * 2;
+    const ks = this.karts.filter(k => !k.out), R = KART_R * 2 * this.size;
     for (let i = 0; i < ks.length; i++) {
       for (let j = i + 1; j < ks.length; j++) {
         const a = ks[i], b = ks[j];
@@ -1023,7 +1061,7 @@ class Race {
     k.vx *= 0.45;
     k.vy *= 0.45;
     this.emit('hit', k, src);
-    if (this.battle && !this.demo && src !== 'slick' && src !== 'lightning' && this.phase === 'race') {
+    if (this.lives && !this.demo && src !== 'slick' && src !== 'lightning' && this.phase === 'race') {
       k.balloons--;
       if (by && by !== k) by.hits++;
       if (k.balloons <= 0) {
@@ -1182,11 +1220,12 @@ class Race {
 
   updateHazards(dt) {
     for (const h of this.hazards) {
+      if (h.drop > 0) { h.drop -= dt; continue; } // still in the air
       h.age += dt;
       if (h.age > 45) h.dead = true;
       for (const k of this.karts) {
         if (h.dead || k.out || (k === h.owner && h.age < 0.7)) continue;
-        if ((k.x - h.x) ** 2 + (k.y - h.y) ** 2 < (KART_R + h.r - 5) ** 2 && this.hit(k, 1.1, h.type, h.owner)) h.dead = true;
+        if ((k.x - h.x) ** 2 + (k.y - h.y) ** 2 < (KART_R + h.r - 5) ** 2 && this.hit(k, h.thrown ? 0.8 : 1.1, h.thrown ? 'slick' : h.type, h.owner)) h.dead = true;
       }
     }
     this.hazards = this.hazards.filter(h => !h.dead);
@@ -1445,7 +1484,17 @@ function drawKart(c, colorIdx, angle, steer = 0, S = 1, type = 0, char = 0) {
     if (type === 0) { c.fillStyle = col.dark; c.fillRect(-29, -15, 6, 30); }
   });
   layer(top + 4, () => { c.fillStyle = col.dark; c.beginPath(); c.arc(-7, 0, 9, 0, TAU); c.fill(); });
-  layer(top + 9, () => { c.translate(-7, 0); driverHead(c, char, col); });
+  if (typeof char === 'number') layer(top + 9, () => { c.translate(-7, 0); driverHead(c, char, col); });
+  else { // a selfie always stands upright, whichever way the kart points
+    c.save();
+    c.translate(-7 * Math.cos(angle) * S, -7 * Math.sin(angle) * S - (top + 10) * S);
+    c.fillStyle = '#fff';
+    c.beginPath();
+    c.arc(0, 0, 17 * S, 0, TAU);
+    c.fill();
+    c.drawImage(char, -15.5 * S, -15.5 * S, 31 * S, 31 * S);
+    c.restore();
+  }
 }
 
 function kartThumb(canvas, colorIdx, angle = -0.55, type = 0, char = 0) {
@@ -1456,6 +1505,25 @@ function kartThumb(canvas, colorIdx, angle = -0.55, type = 0, char = 0) {
   c.translate(w / 2, h * 0.58);
   drawKart(c, colorIdx, angle, 0, Math.min(w / 82, h / 66), type, char);
   c.restore();
+}
+
+/* Selfies travel as a tiny JPEG data URL. Returns a round canvas, or null. */
+const FACE = 96;
+function loadFace(url) {
+  return new Promise(ok => {
+    if (typeof url !== 'string' || url.length > 40000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(url)) { ok(null); return; }
+    const img = new Image();
+    img.onerror = () => ok(null);
+    img.onload = () => {
+      const cv = document.createElement('canvas'), c = cv.getContext('2d');
+      cv.width = cv.height = FACE;
+      c.arc(FACE / 2, FACE / 2, FACE / 2, 0, TAU);
+      c.clip();
+      c.drawImage(img, 0, 0, FACE, FACE);
+      ok(cv);
+    };
+    img.src = url;
+  });
 }
 
 /* Small map of a track for the voting cards. */
@@ -1989,9 +2057,15 @@ class Renderer {
     // Far-out camera: enlarge karts and items a bit so they stay readable.
     const zoom = cam.z / this.q, S = clamp(0.72 / zoom, 1, 1.45);
     for (const h of race.hazards) {
-      const s = 46 * S * Math.min(1, h.age * 6 + 0.3);
+      const s = 46 * S * (h.drop > 0 ? 1.4 : Math.min(1, h.age * 6 + 0.3));
+      if (h.drop > 0) {
+        c.fillStyle = 'rgba(10,14,30,.35)';
+        c.beginPath();
+        c.ellipse(h.x, h.y + 6, 24 * S, 12 * S, 0, 0, TAU);
+        c.fill();
+      }
       c.save();
-      c.translate(h.x, h.y);
+      c.translate(h.x, h.y - Math.max(0, h.drop || 0) * 620);
       c.rotate(h.rot);
       c.drawImage(itemImages[h.type], -s / 2, -s / 2, s, s);
       c.restore();
@@ -2011,13 +2085,13 @@ class Renderer {
     }
     const ks = race.karts.filter(k => !k.out).sort((a, b) => a.y - b.y);
     for (const k of ks) {
-      const x = lerp(k.ox, k.x, alpha), y = lerp(k.oy, k.y, alpha);
+      const x = lerp(k.ox, k.x, alpha), y = lerp(k.oy, k.y, alpha) - 24 * S * Math.min(1, (k.air || 0) * 5);
       let a = k.oa + wrapAngle(k.a - k.oa) * alpha + k.drift * 0.32;
       if (k.spin > 0) a += (1 - k.spin / k.spinDur) * TAU * (k.spinDur > 1 ? 3 : 2);
       c.save();
       c.translate(x, y);
       if (k.safe > 0 && k.spin <= 0 && Math.sin(this.t * 30) > 0.2) c.globalAlpha = 0.5;
-      const size = S * (k.shrink > 0 ? 0.62 : 1);
+      const size = S * race.size * (k.shrink > 0 ? 0.62 : 1);
       if (k.team !== null) {
         c.strokeStyle = TEAMS[k.team].color;
         c.lineWidth = 6 * S;
@@ -2074,12 +2148,35 @@ class Renderer {
     for (const k of ks) k.tall = k.balloons > 0 || race.crown?.by === k || race.holder === k;
     this.hideItems = !!race.dash; // everybody always has the dash button
     if (!race.demo) this.drawLabels(ks, alpha, S);
+    if (race.dark && race.phase !== 'countdown') this.drawDark(race, T.vw);
     if (this.flash > 0) {
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.fillStyle = `rgba(255,255,230,${this.flash})`;
       c.fillRect(0, 0, this.cv.width, this.cv.height);
       this.flash -= dt * 1.2;
     }
+  }
+
+  // The lights go out: only circles around the karts stay visible.
+  drawDark(race, vw) {
+    const n = this.night ||= document.createElement('canvas'), q = 0.25, cam = this.cam, c = n.getContext('2d');
+    const w = Math.ceil(this.cv.width * q), h = Math.ceil(this.cv.height * q);
+    if (n.width !== w || n.height !== h) { n.width = w; n.height = h; }
+    c.globalCompositeOperation = 'source-over';
+    c.clearRect(0, 0, w, h);
+    c.fillStyle = 'rgba(7,8,22,.95)';
+    c.fillRect(0, 0, w, h);
+    c.globalCompositeOperation = 'destination-out';
+    for (const o of race.lights()) {
+      const x = ((o.x - cam.x) * cam.z + vw / 2) * q, y = ((o.y - cam.y) * cam.z + this.cv.height / 2) * q, r = o.r * cam.z * q;
+      const g = c.createRadialGradient(x, y, r * 0.35, x, y, r);
+      g.addColorStop(0, '#000');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = g;
+      c.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    this.c.setTransform(1, 0, 0, 1, 0, 0);
+    this.c.drawImage(n, 0, 0, this.cv.width, this.cv.height);
   }
 
   drawPads() {
@@ -2192,6 +2289,7 @@ function gameGrid(box, pick) {
     b.type = 'button';
     b.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${MODES[id].svg}</svg>`;
     b.append(Object.assign(document.createElement('span'), { textContent: MODES[id].name }));
+    if (id === 'party') b.className = 'wide';
     b.addEventListener('click', () => pick(i));
     return b;
   });
@@ -2205,7 +2303,22 @@ const el = (tag, cls, text) => {
   if (text != null) e.textContent = text;
   return e;
 };
-const VOTE_TIME = 15;
+const VOTE_TIME = 15, PARTY_LENGTHS = [5, 10];
+/* A voting card for a track or for a game. */
+function voteCard(o, w, h) {
+  const b = el('button', 'track-card');
+  if (o.pts) {
+    const cv = el('canvas');
+    cv.width = w;
+    cv.height = h;
+    trackThumb(cv, o);
+    b.append(cv, el('b', '', o.name));
+  } else {
+    b.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${MODES[o.id].svg}</svg>`;
+    b.append(el('b', '', o.name), el('small', '', MODES[o.id].how));
+  }
+  return b;
+}
 
 /* Best clean lap per track and wins per name, kept in this browser. */
 class Records {
@@ -2236,12 +2349,18 @@ class TvApp {
     this.stages = {};      // mini-game stages, built when first played
     this.sfx = new Sfx();
     this.music = new Music(this.sfx);
+    this.voice = new Voice(this.music);
     this.records = new Records();
     this.mode = 'race';
     this.teams = false;
     this.level = 1;
-    this.cup = null;       // { round, played: [track ids], points: Map(id -> total) }
-    this.vote = null;      // { options: [tracks], by: Map(id -> index), until, chosen }
+    this.cup = null;       // a series: { party, total, round, played: [ids], points: Map(id -> total), stats, game }
+    this.vote = null;      // { options: [tracks or games], by: Map(id -> index), until, chosen, then }
+    this.wheel = null;     // { ids, i, from, then, until } while the surprise wheel turns
+    this.twist = null;     // the surprise of this round
+    this.wheels = { party: true, other: false };
+    this.len = PARTY_LENGTHS[0];
+    this.faces = new Map(); // pid -> selfie canvas, only ever kept in memory
     this.players = new Map();  // phones: pid -> player
     this.inputs = new Map();   // latest raw input docs
     this.keyboard = false;
@@ -2301,7 +2420,9 @@ class TvApp {
       tabStore.set('kp-room', code);
     }
     this.room = code;
-    net.presence(`rooms/${code}/host`, () => ({ online: true }));
+    const boot = Math.random().toString(36).slice(2, 8); // a new one tells the phones to send selfies again
+    net.presence(`rooms/${code}/host`, () => ({ online: true, id: boot }));
+    net.onConnection(c => c && ['faces', 'ink'].forEach(n => net.tidy(`rooms/${code}/${n}`)));
     this.sent = '';
     this.publishState();
     this.sweepRooms();
@@ -2309,6 +2430,8 @@ class TvApp {
     net.watchChildren(`rooms/${code}/cmds`, (key, v) => this.onCommand(key, v));
     net.watchChildren(`rooms/${code}/players`, (id, v) => this.onPlayer(id, v));
     net.watchChildren(`rooms/${code}/inputs`, (id, v) => this.onInput(id, v));
+    net.watchChildren(`rooms/${code}/faces`, (id, v) => this.onFace(id, v));
+    net.watchChildren(`rooms/${code}/ink`, (key, v) => { if (v && this.inRace()) this.race.stroke?.(v.by, v); });
     setInterval(() => this.dropOffline(), 1000);
     this.showJoinInfo();
   }
@@ -2318,9 +2441,10 @@ class TvApp {
     if (!this.net || this.room === '----') return;
     const host = this.host();
     const doc = {
-      phase: this.phase, mode: this.mode, teams: this.teamsOn(), level: this.level, bots: this.bots,
+      phase: this.phase, mode: this.mode, game: this.play, len: this.len, wheel: this.wheelOn(), canWheel: this.canWheel(), block: this.blocked(),
+      twist: this.twist ? `${TWISTS[this.twist].name}: ${TWISTS[this.twist].hint}` : '', crowd: this.crowdList(), teams: this.teamsOn(), level: this.level, bots: this.bots,
       host: host?.id || '', hostName: host?.name || '',
-      round: this.cup ? this.cup.round : 0, last: !this.cup || this.cup.round >= TRACKS.length,
+      round: this.cup ? this.cup.round : 0, last: !this.cup || this.cup.round >= this.cup.total,
       vote: this.phase === 'vote' ? this.vote.options.map(t => t.id).join() : '',
       chosen: this.phase === 'vote' ? this.vote.chosen : -1
     };
@@ -2329,6 +2453,53 @@ class TvApp {
     this.sent = key;
     this.net.set(`rooms/${this.room}/state`, doc);
   }
+  // The game on the screen right now; inside a party it changes every round.
+  get play() { return this.cup?.game || this.mode; }
+  canWheel() { return this.mode === 'party' || twistsFor(this.mode, false).length > 0; }
+  wheelOn() { return this.canWheel() && this.wheels[this.mode === 'party' ? 'party' : 'other']; }
+  phones() { return [...this.players.values()].filter(p => p.online).length; }
+  // Why the chosen game cannot start, or ''.
+  blocked() { return this.mode === 'draw' && !this.phones() ? 'בשביל לצייר צריך לפחות טלפון אחד מחובר' : ''; }
+
+  /* --- audience --- */
+  crowdList() {
+    if (this.phase !== 'race' || !this.race.crowdOk) return '';
+    return JSON.stringify(this.race.karts.map((k, i) => [i, k.name, k.color, k]).filter(o => !o[3].out && !o[3].finished).map(o => o.slice(0, 3)));
+  }
+  crowdAct(p, act, i) {
+    const r = this.race, me = r.karts.find(k => k.id === p.id), k = r.karts[i], now = performance.now();
+    if (this.phase !== 'race' || !r.crowdOk || (me && !me.out && !me.finished) || !k || k.out || k.finished || now < (p.crowdAt || 0)) return;
+    p.crowdAt = now + 3500;
+    r.crowd(act, k);
+    this.tally(p, 'crowd');
+    this.sfx.play(act === 'push' ? 'boost' : 'drop');
+    const feed = $('feed');
+    feed.textContent = act === 'push' ? `דחיפה מהקהל: ${p.name} ← ${k.name}` : `בננה מהקהל: ${p.name} ← ${k.name}`;
+    feed.classList.remove('pop');
+    void feed.offsetWidth;
+    feed.classList.add('pop');
+  }
+  // Counts for the awards at the end of a party.
+  tally(k, what, n = 1) {
+    if (!this.cup?.party || !k || !n) return;
+    const st = this.cup.stats.get(k.id) || {};
+    st[what] = (st[what] || 0) + n;
+    this.cup.stats.set(k.id, st);
+  }
+
+  /* The picture stays in the database only until it arrives here. */
+  async onFace(id, v) {
+    if (!v) return;
+    this.net.remove(`rooms/${this.room}/faces/${id}`);
+    const cv = await loadFace(v);
+    if (!cv) return;
+    this.faces.set(id, cv);
+    this.renderPlayers();
+    const k = this.race.karts.find(o => o.id === id);
+    if (k) k.char = this.charOf(this.players.get(id) || { char: 0 });
+  }
+  charOf(p) { return (p.face && this.faces.get(p.id)) || p.char; }
+
   // The longest-connected phone runs the menus; if it drops, the next one does.
   host() { return [...this.players.values()].find(p => p.online); }
 
@@ -2359,6 +2530,8 @@ class TvApp {
     const p = this.players.get(id);
     if (!p || !p.online) return;
     if (v.act === 'vote') return this.castVote(id, Number(v.v));
+    if (v.act === 'push' || v.act === 'banana') return this.crowdAct(p, v.act, Number(v.v));
+    if (v.act === 'guess') { if (this.phase === 'race') this.race.guess?.(this.race.karts.find(k => k.id === id), v.v); return; }
     if (v.act === 'team' && this.phase === 'lobby' && this.teamsOn()) { p.team = 1 - p.team; this.renderPlayers(); return; }
     if (this.host() !== p) return;
     if (this.phase === 'podium') {
@@ -2369,11 +2542,13 @@ class TvApp {
       else this.setOption(v.act, Number(v.v));
     }
   }
-  teamsOn() { return this.teams || !!MODES[this.mode].teams; } // some games only exist in teams
+  teamsOn() { return this.teams || !!MODES[this.play].teams; } // some games only exist in teams
   setOption(name, v) {
     if (name === 'mode' && MODE_IDS[v]) this.mode = MODE_IDS[v];
     else if (name === 'level' && LEVELS[v]) this.level = v;
     else if (name === 'teams') this.teams = v === 1;
+    else if (name === 'len' && PARTY_LENGTHS[v]) this.len = PARTY_LENGTHS[v];
+    else if (name === 'wheel') this.wheels[this.mode === 'party' ? 'party' : 'other'] = v === 1;
     else if (name === 'bots') this.bots = clamp(this.bots + Math.sign(v || 0), 0, this.freeSlots());
     this.renderPlayers();
   }
@@ -2382,6 +2557,11 @@ class TvApp {
     let p = this.players.get(id);
     if (!v || !cleanName(v.name)) {
       if (p) { p.online = false; p.offSince ||= Date.now(); }
+      if (this.faces.delete(id)) { // they left: the picture goes at once
+        const k = this.race.karts.find(o => o.id === id);
+        if (k) k.char = p?.char || 0;
+        this.renderPlayers();
+      }
       this.syncOffline();
       return;
     }
@@ -2391,6 +2571,7 @@ class TvApp {
         this.net.set(`rooms/${this.room}/fb/${id}`, { full: true });
         return;
       }
+      this.voice.say(`ברוכים הבאים, ${cleanName(v.name)}`);
       p = { id, color: -1, wish: -1, n: 0, sent: '', sentAt: 0, ev: '', team: this.smallerTeam([...this.players.values()]), lastUse: this.inputs.get(id)?.useItem };
       this.players.set(id, p);
       this.sfx.play('join');
@@ -2398,6 +2579,8 @@ class TvApp {
     p.name = cleanName(v.name);
     p.kart = clamp(Math.floor(Number(v.kart)) || 0, 0, KARTS.length - 1);
     p.char = clamp(Math.floor(Number(v.char)) || 0, 0, CHARS.length - 1);
+    p.face = v.face === true;
+    if (!p.face) this.faces.delete(id);
     p.online = v.online === true;
     p.offSince = p.online ? 0 : p.offSince || Date.now();
     if (p.online) p.sent = ''; // a (re)connected phone gets a fresh status
@@ -2424,13 +2607,16 @@ class TvApp {
       if (gas && !k.input.gas) this.launch(k);
       k.input.gas = gas;
       k.input.hold = v.hold === true;
-      const ax = Number(v.ax), ay = Number(v.ay), aimed = v.ax !== undefined && Number.isFinite(ax + ay);
+      const flip = n => (this.race.mirror ? 1 - n : n);
+      const ax = flip(Number(v.ax)), ay = flip(Number(v.ay)), aimed = v.ax !== undefined && Number.isFinite(ax + ay);
+      if (typeof v.seq === 'string') this.race.answer?.(k, v.seq, Number(v.r));
+      if (v.pick !== undefined && Number(v.r) === this.race.round) this.race.choose?.(k, Number(v.pick));
       if (aimed) { k.input.ax = clamp(ax, 0, 1); k.input.ay = clamp(ay, 0, 1); }
       const taps = Number(v.tap) || 0;
       if (taps > k.taps && this.race.tap) this.race.tap(k, taps - k.taps, Number(v.at) || 0, ...(aimed ? [ax, ay] : []));
       k.taps = taps; // smaller = the phone started counting again
     }
-    if (p && v.useItem !== p.lastUse) {
+    if (p && v.useItem !== undefined && v.useItem !== p.lastUse) {
       // The first value we ever see is only a baseline, not a button press.
       if (k && p.lastUse !== undefined) this.race.press(k);
       p.lastUse = v.useItem;
@@ -2455,7 +2641,8 @@ class TvApp {
       if (!p.online && Date.now() - p.offSince > 8000) {
         this.players.delete(id);
         this.inputs.delete(id);
-        for (const n of ['players', 'inputs', 'fb']) this.net.remove(`rooms/${this.room}/${n}/${id}`);
+        this.faces.delete(id);
+        for (const n of ['players', 'inputs', 'fb', 'faces']) this.net.remove(`rooms/${this.room}/${n}/${id}`);
         changed = true;
       }
     }
@@ -2471,11 +2658,11 @@ class TvApp {
       const fb = {
         color: p.color, item: k?.item || '', roll: !!k && k.roll > 0,
         ink: !!k && k.ink > 0, balloons: k ? k.balloons : 0, out: !!k && k.out > 0, battle: this.race.battle && !this.race.demo, team: this.teamsOn() ? p.team : -1,
-        text: k ? this.race.liveText(k) : '',
-        rank: k ? k.rank : 0, lap: k ? clamp(k.lap, 1, LAPS) : 0,
+        text: k ? this.race.liveText(k) : '', x: (k && this.race.extra?.(k)) || null,
+        rank: k ? (this.phase === 'podium' && this.finalRank?.get(p.id)) || k.rank : 0, lap: k ? clamp(k.lap, 1, LAPS) : 0,
         done: !!k && k.finished > 0, racing: !!k, ev: p.ev, n: p.n
       };
-      const urgent = `${fb.color}|${fb.item}|${fb.roll}|${fb.done}|${fb.racing}|${fb.n}|${fb.ink}|${fb.balloons}|${fb.out}|${fb.battle}|${fb.team}`;
+      const urgent = `${fb.color}|${fb.item}|${fb.roll}|${fb.done}|${fb.racing}|${fb.n}|${fb.ink}|${fb.balloons}|${fb.out}|${fb.battle}|${fb.team}|${JSON.stringify(fb.x)}`;
       const key = `${urgent}|${fb.rank}|${fb.lap}|${fb.text}`;
       if (key === p.sent || (urgent === p.sentUrgent && p.sent && now - p.sentAt < 300)) continue;
       p.sent = key;
@@ -2492,6 +2679,10 @@ class TvApp {
     click('btn-again', () => this.next());
     this.segMode = gameGrid($('opt-mode'), i => this.setOption('mode', i));
     this.segLevel = segment($('opt-level'), LEVELS.map(l => l.name), i => this.setOption('level', i));
+    this.segLen = segment($('opt-len'), PARTY_LENGTHS.map(n => `${n} משחקים`), i => this.setOption('len', i));
+    click('opt-wheel', () => this.setOption('wheel', this.wheelOn() ? 0 : 1));
+    click('btn-voice', () => { this.voice.setOn(!this.voice.on); this.showSound(); if (this.voice.on) this.voice.say('שלום! אני הקריין', true); });
+    this.voice.onChange = () => this.showSound();
     click('opt-teams', () => this.setOption('teams', this.teams ? 0 : 1));
     KARTS.forEach((k, i) => $('kb-kart').add(new Option(k.name, i)));
     CHARS.forEach((n, i) => $('kb-char').add(new Option(n, i)));
@@ -2533,6 +2724,7 @@ class TvApp {
         const k = this.race.karts.find(o => o.id === 'kb');
         if (k) this.race.press(k);
       }
+      if (!e.repeat) this.race.key?.(this.race.karts.find(o => o.id === 'kb'), e.code);
       if (e.code === 'ArrowUp' && !e.repeat) {
         const k = this.race.karts.find(o => o.id === 'kb');
         if (k) this.launch(k);
@@ -2554,6 +2746,10 @@ class TvApp {
     $('btn-sound').setAttribute('aria-pressed', String(!!this.sfx.ctx && !this.sfx.muted));
     $('btn-music').textContent = this.music.on ? 'מוזיקה פועלת' : 'מוזיקה כבויה';
     $('btn-music').setAttribute('aria-pressed', String(this.music.on));
+    const v = this.voice;
+    $('btn-voice').disabled = !v.voice;
+    $('btn-voice').textContent = !v.voice ? 'אין כאן קול בעברית' : v.on ? 'קריין פועל' : 'קריין כבוי';
+    $('btn-voice').setAttribute('aria-pressed', String(!!v.voice && v.on));
   }
   applyKeys() {
     const k = this.race && this.race.karts.find(o => o.id === 'kb'), K = this.keys;
@@ -2598,7 +2794,7 @@ class TvApp {
   entrants() {
     this.bots = clamp(this.bots, 0, this.freeSlots());
     const free = this.unusedColors();
-    const list = [...this.players.values()].map(p => ({ id: p.id, name: p.name, color: p.color, kart: p.kart, char: p.char, team: p.team, phone: true, off: !p.online }));
+    const list = [...this.players.values()].map(p => ({ id: p.id, name: p.name, color: p.color, kart: p.kart, char: this.charOf(p), team: p.team, phone: true, off: !p.online }));
     const add = e => list.push({ color: free.shift(), team: this.smallerTeam(list), ...e });
     if (this.keyboard) add({ id: 'kb', name: 'מקלדת', kart: +$('kb-kart').value, char: +$('kb-char').value });
     for (let i = 0; i < this.bots; i++) add({ id: 'bot' + i, name: BOT_NAMES[i], kart: i % 3, char: (i * 2 + 1 + Math.floor(i / 3)) % CHARS.length, bot: true });
@@ -2630,9 +2826,14 @@ class TvApp {
     $('bots-count').textContent = this.bots;
     $('btn-keyboard').setAttribute('aria-pressed', String(this.keyboard));
     $('kb-help').hidden = !this.keyboard;
-    $('btn-start').disabled = !list.length;
-    $('btn-start').textContent = `משחקים ${MODES[this.mode].name}`;
-    $('mode-hint').textContent = MODES[this.mode].how;
+    const party = this.mode === 'party', block = this.blocked();
+    $('btn-start').disabled = !list.length || !!block;
+    $('btn-start').textContent = party ? 'מתחילים מסיבה' : `משחקים ${MODES[this.mode].name}`;
+    $('mode-hint').textContent = block || MODES[this.mode].how;
+    $('len-box').hidden = !party;
+    this.segLen(PARTY_LENGTHS.indexOf(this.len));
+    $('opt-wheel').disabled = !this.canWheel();
+    $('opt-wheel').setAttribute('aria-pressed', String(this.wheelOn()));
     this.segMode(MODE_IDS.indexOf(this.mode));
     this.segLevel(this.level);
     $('opt-teams').setAttribute('aria-pressed', String(this.teamsOn()));
@@ -2664,7 +2865,7 @@ class TvApp {
   showLobby() {
     this.sfx.stopHum();
     this.music.stop();
-    this.cup = this.vote = null;
+    this.cup = this.vote = this.wheel = this.twist = null;
     const track = this.tracks[Math.floor(rand(0, this.tracks.length))];
     this.view.setTrack(track);
     this.race = new Race(track, COLORS.slice(0, 6).map((_, i) => ({ id: 'demo' + i, name: '', color: i, kart: i % 3, char: i, bot: true })), { demo: true, onEvent: (t, k, d) => this.view.onEvent(t, k, d) });
@@ -2681,40 +2882,91 @@ class TvApp {
   start() {
     if (this.phase !== 'lobby' && this.phase !== 'podium') return;
     const drivers = this.entrants().filter(e => !e.off).length;
-    if (!drivers) { this.showLobby(); return; }
+    if (!drivers || this.blocked()) { this.showLobby(); return; }
     // Everything except a plain race needs somebody to play against.
     if (drivers < 2 && (this.mode !== 'race' || this.teams)) this.bots++;
-    this.cup = this.mode === 'cup' ? { round: 0, played: [], points: new Map() } : null;
+    const party = this.mode === 'party';
+    this.cup = party || this.mode === 'cup'
+      ? { party, total: party ? this.len : TRACKS.length, round: 0, played: [], points: new Map(), stats: new Map(), game: null } : null;
     this.nextRound();
   }
   next() {
     if (this.phase !== 'podium') return;
-    if (this.cup && this.cup.round < TRACKS.length) this.nextRound();
+    if (this.cup && this.cup.round < this.cup.total) this.nextRound();
     else this.start();
   }
+  /* (vote for a game) -> (wheel) -> (vote for a track) -> play */
   nextRound() {
-    if (this.mode === 'battle') { this.startRace(this.arena); return; }
-    if (MINIS[this.mode]) { this.startRace(this.stages[this.mode] ||= STAGES[this.mode]()); return; }
+    this.twist = null;
+    if (!this.cup?.party) { this.spin(() => this.toStage()); return; }
+    const cup = this.cup;
+    cup.game = null;
+    const all = MODE_IDS.filter(id => id !== 'party' && id !== 'cup' && (id !== 'draw' || this.phones() > 1));
+    let pool = all.filter(id => !cup.played.includes(id));
+    if (pool.length < 3) pool = all.filter(id => id !== cup.played.at(-1));
+    const options = pool.sort(() => Math.random() - 0.5).slice(0, 3).map(id => ({ id, name: MODES[id].name }));
+    this.showVote(options, `משחק ${cup.round + 1} מתוך ${cup.total}: מה משחקים?`, o => {
+      cup.game = o.id;
+      this.spin(() => this.toStage());
+    });
+  }
+  toStage() {
+    const id = this.play;
+    if (id === 'battle') { this.startRace(this.arena); return; }
+    if (MINIS[id]) { this.startRace(this.stages[id] ||= STAGES[id]()); return; }
+    if (this.cup?.party) { this.startRace(this.tracks[Math.floor(rand(0, this.tracks.length))]); return; }
     const options = this.tracks.filter(t => !this.cup?.played.includes(t.id));
+    const title = this.cup ? `גביע, מרוץ ${this.cup.round + 1} מתוך ${this.cup.total}: איפה מתחרים?` : 'איפה מתחרים?';
     if (options.length === 1) this.startRace(options[0]);
-    else this.showVote(options);
+    else this.showVote(options, title, t => this.startRace(t));
   }
 
-  showVote(options) {
-    this.vote = { options, by: new Map(), until: performance.now() + VOTE_TIME * 1000, chosen: -1 };
-    $('vote-title').textContent = this.cup ? `גביע, מרוץ ${this.cup.round + 1} מתוך ${TRACKS.length}: איפה מתחרים?` : 'איפה מתחרים?';
-    $('vote-cards').replaceChildren(...options.map((t, i) => {
-      const b = el('button', 'track-card');
-      const cv = el('canvas');
-      cv.width = 360;
-      cv.height = 244;
-      trackThumb(cv, t);
-      b.append(cv, el('b', '', t.name), el('span', 'votes'));
+  /* The surprise wheel. Calls `then` when it has shown the result. */
+  spin(then) {
+    const list = this.wheelOn() ? twistsFor(this.play, !!this.cup?.party) : [];
+    if (!list.length) { then(); return; }
+    const ids = list.slice();
+    while (ids.length < 6) ids.push(...list);
+    this.wheel = { ids, i: Math.floor(rand(0, ids.length)), from: performance.now(), then, until: 0, slice: -1, off: rand(-0.35, 0.35) };
+    $('wheel-title').textContent = this.cup?.party ? `${MODES[this.play].name}, ועם איזו הפתעה?` : 'איזו הפתעה הפעם?';
+    $('wheel-result').textContent = '';
+    $('wheel-hint').textContent = '';
+    this.setPhase('wheel');
+    this.tickWheel(performance.now());
+  }
+  tickWheel(now) {
+    const w = this.wheel, step = TAU / w.ids.length, t = clamp((now - w.from) / 3400, 0, 1);
+    const angle = (-Math.PI / 2 - (w.i + 0.5 + w.off) * step + TAU * 5) * (1 - (1 - t) ** 3);
+    if (!w.until) drawWheel($('wheel-cv'), w.ids, angle);
+    const slice = Math.floor(angle / step);
+    if (slice !== w.slice && !w.until) { w.slice = slice; this.sfx.play('tick'); }
+    if (t < 1) return;
+    if (!w.until) {
+      w.until = now + 2300;
+      this.twist = w.ids[w.i];
+      const o = TWISTS[this.twist];
+      $('wheel-result').textContent = `${o.name}!`;
+      $('wheel-hint').textContent = o.hint;
+      this.sfx.play('finish');
+      this.voice.say(`${o.name}!`, true);
+    } else if (now > w.until) {
+      this.wheel = null;
+      w.then();
+    }
+  }
+
+  showVote(options, title, then) {
+    this.vote = { options, by: new Map(), until: performance.now() + VOTE_TIME * 1000, chosen: -1, then };
+    $('vote-title').textContent = title;
+    $('vote-cards').replaceChildren(...options.map((o, i) => {
+      const b = voteCard(o, 360, 244);
+      b.append(el('span', 'votes'));
       b.addEventListener('click', () => this.choose(i));
       return b;
     }));
     this.setPhase('vote');
     this.showVotes();
+    this.voice.say('מצביעים!', false);
     $('vote-cards').firstElementChild.focus({ preventScroll: true });
   }
   castVote(id, i) {
@@ -2751,7 +3003,7 @@ class TvApp {
     $('vote-time').textContent = this.vote.chosen >= 0 ? this.vote.options[this.vote.chosen].name + '!' : `בוחרים בטלפון. נשארו ${Math.max(0, left)} שניות`;
     if (left > 0) return;
     if (this.vote.chosen < 0) this.choose();
-    else this.startRace(this.vote.options[this.vote.chosen]);
+    else this.vote.then(this.vote.options[this.vote.chosen]);
   }
 
   startRace(track) {
@@ -2763,10 +3015,14 @@ class TvApp {
     this.keys = {};
     this.view.setTrack(track);
     this.last = performance.now(); // painting the scenery is not race time
-    const Game = MINIS[this.mode] || Race;
-    this.race = new Game(track, list, { teams: this.teamsOn(), level: this.level, now: () => (this.net ? this.net.now() : Date.now()), onEvent: (t, k, d) => this.onRaceEvent(t, k, d) });
-    $('howto-text').textContent = MODES[this.mode].how;
-    $('howto').hidden = !MINIS[this.mode];
+    const id = this.play, Game = MINIS[id] || Race, twist = this.twist && this.twist !== 'plain' ? TWISTS[this.twist] : null;
+    this.race = new Game(track, list, { teams: this.teamsOn(), level: this.level, twist: this.twist, party: !!this.cup?.party, now: () => (this.net ? this.net.now() : Date.now()), onEvent: (t, k, d) => this.onRaceEvent(t, k, d) });
+    $('howto-text').textContent = MINIS[id] ? MODES[id].how : '';
+    $('howto-text').hidden = !MINIS[id];
+    $('howto-twist').textContent = twist ? `${twist.name}: ${twist.hint}` : '';
+    $('howto-twist').hidden = !twist;
+    $('feed').classList.remove('pop');
+    this.voice.say(MINIS[id] ? `${MODES[id].name}. ${MODES[id].how}` : MODES[id].name, true);
     for (const k of this.race.karts) {
       const v = this.inputs.get(k.id);
       k.taps = Number(v?.tap) || 0;
@@ -2795,11 +3051,16 @@ class TvApp {
   onRaceEvent(type, k, d) {
     this.view.onEvent(type, k, d);
     const human = k && !k.bot;
-    if (human && ['hit', 'boost', 'pickup', 'finish', 'block', 'pop', 'out', 'ink', 'early', 'crown', 'bomb', 'score'].includes(type)) {
+    if (human && ['hit', 'boost', 'pickup', 'finish', 'block', 'pop', 'out', 'ink', 'early', 'crown', 'bomb', 'score', 'rush'].includes(type)) {
       const p = this.players.get(k.id);
       if (p) { p.ev = type === 'boost' && d === 'start' ? 'start' : type; p.n++; }
     }
+    if (['out', 'early', 'boost', 'guess'].includes(type)) this.tally(k, type);
+    else if (type === 'hit') this.tally(k, 'bump');
+    else if (type === 'bump') { this.tally(k, 'bump'); this.tally(d.other, 'bump'); }
     switch (type) {
+      case 'music': this.music.hush(!d); break;
+      case 'wipe': this.net?.remove(`rooms/${this.room}/ink`); break;
       case 'count': this.big(String(d)); this.sfx.play('beep'); break;
       case 'go': this.big('סע!', 'go'); this.sfx.play('go'); this.setPhase('race'); break;
       case 'use': this.sfx.play(d === 'red' || d === 'green' ? 'shell' : d === 'banana' || d === 'oil' ? 'drop' : ['star', 'shield', 'lightning'].includes(d) ? d : ''); break;
@@ -2808,18 +3069,22 @@ class TvApp {
       case 'boost': case 'pickup': case 'item': if (human) this.sfx.play(type); break;
       case 'hit': case 'bounce': case 'block': case 'pop': case 'ink': this.sfx.play(type); break;
       case 'early': this.sfx.play(type); break;
-      case 'say': this.big(d.text, d.cls); this.sfx.play(d.sfx); break;
+      case 'say':
+        this.big(d.text, d.cls);
+        this.sfx.play(d.sfx);
+        if (this.play !== 'west') this.voice.say(d.text, true); // there, a voice would give the signal away
+        break;
       case 'sfx': this.sfx.play(d); break;
-      case 'crown': this.sfx.play('item'); break;
+      case 'crown': this.sfx.play('item'); this.voice.say(`הכתר אצל ${k.name}`); break;
       case 'bomb': case 'kick': this.sfx.play(type === 'kick' ? 'bump' : 'drop'); break;
-      case 'out': this.sfx.play(type); if (human) this.big(`${k.name} בחוץ!`, 'small'); break;
+      case 'out': this.sfx.play(type); if (human) { this.big(`${k.name} בחוץ!`, 'small'); this.voice.say(`${k.name} בחוץ!`); } break;
       case 'lap':
         if (human) this.sfx.play('lap');
         if (d === LAPS && k.rank === 1) { this.big('הקפה אחרונה!', 'small'); this.music.speed(true); }
         break;
       case 'finish':
         if (human || d === 1) this.sfx.play('finish');
-        if (d === 1) this.big(`${k.name} במקום הראשון!`, 'small');
+        if (d === 1) { this.big(`${k.name} במקום הראשון!`, 'small'); this.voice.say(`${k.name} במקום הראשון!`, true); }
         break;
       case 'end': this.showPodium(); break;
     }
@@ -2828,7 +3093,7 @@ class TvApp {
   buildBoard() {
     const ol = $('board');
     ol.replaceChildren();
-    ol.classList.toggle('mini', !!MINIS[this.mode]);
+    ol.classList.toggle('mini', !!MINIS[this.play]);
     this.rows = new Map();
     for (const k of this.race.karts) {
       const li = document.createElement('li');
@@ -2865,8 +3130,10 @@ class TvApp {
     $('lap-box').textContent = head;
     $('lap-box').classList.toggle('long', head.length > 13);
     if (r.hurry()) this.music.speed(true);
-    $('round-info').textContent = this.cup ? `גביע: מרוץ ${this.cup.round + 1} מתוך ${TRACKS.length}` : r.subline();
-    $('deadline').hidden = !(!MINIS[this.mode] && r.phase === 'race' && left <= 30 && r.endAt === Infinity);
+    $('round-info').textContent = this.cup && !this.cup.party ? `גביע: מרוץ ${this.cup.round + 1} מתוך ${this.cup.total}` : r.subline();
+    const twist = this.twist && this.twist !== 'plain' ? TWISTS[this.twist].name : '';
+    $('series').textContent = [this.cup?.party ? `משחק ${this.cup.round + 1} מתוך ${this.cup.total}` : '', twist].filter(Boolean).join(' · ');
+    $('deadline').hidden = !(!MINIS[this.play] && r.phase === 'race' && left <= 30 && r.endAt === Infinity);
     $('deadline').textContent = `${r.battle ? 'הקרב' : 'המרוץ'} נגמר בעוד ${Math.max(0, left)}`;
   }
 
@@ -2883,40 +3150,52 @@ class TvApp {
     this.music.stop();
     this.view.hudFraction = 0;
     this.updateBoard();
-    const { race, cup } = this, res = race.results, human = k => !k.bot;
-    const gained = k => POINTS[k.rank - 1];
+    const { race, cup } = this, res = race.results, human = k => !k.bot, party = !!cup?.party;
+    const gained = k => POINTS[k.rank - 1] * (party && this.twist === 'double' ? 2 : 1);
+    if (race.stroke) this.net?.remove(`rooms/${this.room}/ink`);
 
     // Lap records
     const fresh = [];
-    for (const k of res) if (human(k) && !race.battle && this.records.lap(race.track, k)) fresh[0] = k;
+    for (const k of res) if (human(k) && [null, undefined, 'plain', 'double', 'steal'].includes(this.twist) && !race.battle && this.records.lap(race.track, k)) fresh[0] = k;
 
-    let final = false;
+    let final = false, note = '';
     if (cup) {
+      const old = res.slice().sort((a, b) => (cup.points.get(b.id) || 0) - (cup.points.get(a.id) || 0))[0], had = cup.points.get(old.id) || 0;
       for (const k of res) cup.points.set(k.id, (cup.points.get(k.id) || 0) + gained(k));
-      cup.played.push(race.track.id);
+      if (party && this.twist === 'steal' && had && old !== res[0]) {
+        const n = Math.min(5, had);
+        cup.points.set(old.id, cup.points.get(old.id) - n);
+        cup.points.set(res[0].id, cup.points.get(res[0].id) + n);
+        note = `גניבה! ${n} נקודות עברו: ${old.name} ← ${res[0].name}`;
+      }
+      cup.played.push(party ? cup.game : race.track.id);
+      if (this.play === 'shoot') for (const k of res) this.tally(k, 'aim', k.hits);
       cup.round++;
-      final = cup.round >= TRACKS.length;
+      final = cup.round >= cup.total;
     }
     const total = k => cup.points.get(k.id);
     const standing = cup ? res.slice().sort((a, b) => total(b) - total(a) || a.rank - b.rank) : null;
     const order = final ? standing : res;
+    this.finalRank = final ? new Map(standing.map((k, i) => [k.id, i + 1])) : null; // the phones show the place in the whole series
 
     // Who won, and the headline
     let title, winners = [res[0]];
     const classic = race.track === this.arena; // balloon battle
-    if (this.teamsOn()) {
-      let score = race.sides?.() || this.teamTotals(final ? total : classic ? k => k.balloons : race.teamValue ? k => race.teamValue(k) : gained);
+    if (final ? this.teams : this.teamsOn()) {
+      let score = final ? this.teamTotals(total) : race.sides?.() || this.teamTotals(classic ? k => k.balloons : race.teamValue ? k => race.teamValue(k) : gained);
       let lead = score[0] - score[1];
-      if (!lead && classic) { score = this.teamTotals(k => k.hits); lead = score[0] - score[1]; }
+      if (!lead && classic && !final) { score = this.teamTotals(k => k.hits); lead = score[0] - score[1]; }
       const t = lead > 0 ? 0 : lead < 0 ? 1 : res[0].team; // still tied: the best single driver decides
       if (!final) winners = res.filter(k => k.team === t);
-      title = `קבוצת ה${TEAMS[t].name} ${final ? 'לקחה את הגביע' : 'ניצחה'}!${classic ? '' : ` ${score[t]} מול ${score[1 - t]}`}`;
-      if (!lead && race.sides) { title = `תיקו! ${score[0]} מול ${score[1]}`; winners = []; }
+      title = `קבוצת ה${TEAMS[t].name} ${final ? (party ? 'לקחה את הערב' : 'לקחה את הגביע') : 'ניצחה'}!${classic && !final ? '' : ` ${score[t]} מול ${score[1 - t]}`}`;
+      if (!lead && race.sides && !final) { title = `תיקו! ${score[0]} מול ${score[1]}`; winners = []; }
     } else {
-      title = final ? `הגביע של ${order[0].name}!` : cup ? `מרוץ ${cup.round} מתוך ${TRACKS.length}: ${race.track.name}` : MINIS[this.mode] ? `${race.track.name}: המנצחים` : 'המנצחים';
+      title = final ? `${party ? 'הערב' : 'הגביע'} של ${order[0].name}!` : cup ? `${party ? 'משחק' : 'מרוץ'} ${cup.round} מתוך ${cup.total}: ${party ? MODES[cup.game].name : race.track.name}` : MINIS[this.play] ? `${race.track.name}: המנצחים` : 'המנצחים';
     }
     $('podium-title').textContent = title;
     if (res.length > 1) winners.filter(human).forEach(k => this.records.win(k.name));
+    if (res.length > 1) winners.forEach(k => this.tally(k, 'win'));
+    this.voice.say(this.teamsOn() || final ? title : `במקום הראשון: ${res[0].name}!`, true);
 
     const detail = k => {
       if (final) return `${total(k)} נקודות`;
@@ -2946,9 +3225,25 @@ class TvApp {
       return li;
     }));
     $('standings-title').hidden = !(cup && !final);
-    $('podium-record').hidden = !fresh.length;
-    if (fresh.length) $('podium-record').textContent = `שיא מסלול חדש! ${fresh[0].name} עם הקפה של ${fmtTime(fresh[0].best)}`;
-    $('btn-again').textContent = cup && !final ? 'למרוץ הבא' : cup ? 'גביע חדש' : 'שחקו שוב';
+    $('standings-title').textContent = party ? 'הניקוד עד עכשיו' : 'טבלת הגביע';
+    const people = race.karts.filter(human);
+    const awards = party && final ? giveAwards(cup.stats, people.length ? people : race.karts) : [];
+    $('awards').hidden = !awards.length;
+    $('awards').replaceChildren(...awards.map(a => {
+      const li = el('li'), cv = el('canvas');
+      li.style.setProperty('--kart', COLORS[a.who.color].main);
+      cv.width = 132;
+      cv.height = 100;
+      kartThumb(cv, a.who.color, -0.55, a.who.kart, a.who.char);
+      const text = el('div');
+      text.append(el('small', '', a.title), el('b', '', a.who.name), el('span', '', a.text));
+      li.append(cv, text);
+      return li;
+    }));
+    $('podium-record').hidden = !fresh.length && !note;
+    if (note) $('podium-record').textContent = note;
+    else if (fresh.length) $('podium-record').textContent = `שיא מסלול חדש! ${fresh[0].name} עם הקפה של ${fmtTime(fresh[0].best)}`;
+    $('btn-again').textContent = cup && !final ? (party ? 'למשחק הבא' : 'למרוץ הבא') : party ? 'עוד מסיבה' : cup ? 'גביע חדש' : 'שחקו שוב';
     const conf = $('confetti');
     conf.replaceChildren();
     for (let i = 0; i < 70; i++) {
@@ -2981,6 +3276,7 @@ class TvApp {
       if (now - this.hudAt > 120) { this.hudAt = now; this.updateBoard(); }
     }
     if (this.phase === 'vote') this.tickVote(now);
+    else if (this.phase === 'wheel') this.tickWheel(now);
     this.publishState();
     this.sendFeedback(now);
   }
@@ -3005,6 +3301,13 @@ class PhoneApp {
     this.taps = 0;
     this.tapAt = 0;
     this.aim = { x: 0.5, y: 0.5 };
+    this.seq = '';        // Simon: everything pressed this round
+    this.pick = -1;       // drawing: the chosen word
+    this.askRound = -1;
+    this.crowdUntil = 0;
+    this.face = null;     // selfie data URL, kept in this tab only
+    this.faceCv = null;
+    this.useFace = false;
     this.tiltOn = false;
     this.tiltSteer = 0;
     this.tilt = 0;
@@ -3015,6 +3318,7 @@ class PhoneApp {
     this.buildJoin();
     this.bindPad();
     this.bindMenu();
+    this.bindParty();
     this.blockGestures();
     this.netReady = createNet().then(n => {
       this.net = n;
@@ -3108,10 +3412,11 @@ class PhoneApp {
 
     const first = net.remove(`${this.base}/fb/${this.pid}`); // forget old "room full"
     this.send();
+    net.onConnection(c => { if (c && this.joined) this.sendFace(); });
     this.leaveRoom = net.presence(`${this.base}/players/${this.pid}`, () => this.me());
     this.unwatch = [
       net.watch(`${this.base}/state`, v => this.onState(v)),
-      net.watch(`${this.base}/host`, v => { this.hostOnline = !!v && v.online === true; this.watchHost(); this.refresh(); })
+      net.watch(`${this.base}/host`, v => { this.hostOnline = !!v && v.online === true; if (v?.id !== this.hostId) { this.hostId = v?.id; this.sendFace(); } this.watchHost(); this.refresh(); })
     ];
     Promise.resolve(first).then(() => {
       if (this.joined) this.unwatch.push(net.watch(`${this.base}/fb/${this.pid}`, v => this.onFeedback(v)));
@@ -3119,7 +3424,13 @@ class PhoneApp {
     if (!this.awake) { this.awake = true; keepAwake(); }
   }
 
-  me() { return { name: this.name, color: this.color, kart: this.kart, char: this.char, online: true }; }
+  me() { return { name: this.name, color: this.color, kart: this.kart, char: this.char, face: this.useFace && !!this.face, online: true }; }
+  // The TV deletes the picture as soon as it has it; if either side vanishes, the server does.
+  sendFace() {
+    if (!this.useFace || !this.face || !this.joined) return;
+    this.net.tidy(`${this.base}/faces/${this.pid}`);
+    this.net.set(`${this.base}/faces/${this.pid}`, this.face);
+  }
   cmd(act, v = 0) {
     if (!this.joined) return;
     // A key per tap: reusing one could lose a tap to the TV's removal of the last one.
@@ -3155,6 +3466,8 @@ class PhoneApp {
     this.segMode = gameGrid($('m-mode'), i => this.cmd('mode', i));
     this.segLevel = segment($('m-level'), LEVELS.map(l => l.name), i => this.cmd('level', i));
     $('m-teams').addEventListener('click', () => this.cmd('teams', this.room.teams ? 0 : 1));
+    this.segLen = segment($('m-len'), PARTY_LENGTHS.map(n => `${n} משחקים`), i => this.cmd('len', i));
+    $('m-wheel').addEventListener('click', () => this.cmd('wheel', this.room.wheel ? 0 : 1));
     $('m-less').addEventListener('click', () => this.cmd('bots', -1));
     $('m-more').addEventListener('click', () => this.cmd('bots', 1));
     $('m-start').addEventListener('click', () => this.cmd('start'));
@@ -3170,6 +3483,8 @@ class PhoneApp {
         cv.height = 100;
         b.append(cv, ...label(i));
         b.addEventListener('click', () => {
+          if (key === 'char' && i === CHARS.length) { this.openSelfie(); return; }
+          if (key === 'char') this.useFace = false;
           this[key] = i;
           localStore.set('kp-' + key, i);
           this.net.set(`${this.base}/players/${this.pid}`, this.me());
@@ -3179,15 +3494,16 @@ class PhoneApp {
       }));
     };
     picker('m-karts', KARTS, 'kart', i => [el('b', '', KARTS[i].name), el('small', '', KARTS[i].hint)]);
-    picker('m-chars', CHARS, 'char', i => [el('b', '', CHARS[i])]);
+    picker('m-chars', [...CHARS, ''], 'char', i => [el('b', '', CHARS[i] || 'סלפי')]);
   }
   drawPickers() {
     const color = this.fb?.color ?? this.color;
-    const key = [color, this.kart, this.char].join();
+    const key = [color, this.kart, this.char, this.useFace, (this.face || '').length].join();
+    const char = this.useFace && this.faceCv ? this.faceCv : this.char;
     if (key === this.drawn) return;
     this.drawn = key;
     [...$('m-karts').children].forEach((b, i) => {
-      kartThumb(b.firstChild, color, -0.55, i, this.char);
+      kartThumb(b.firstChild, color, -0.55, i, char);
       b.setAttribute('aria-pressed', String(i === this.kart));
     });
     [...$('m-chars').children].forEach((b, i) => {
@@ -3197,18 +3513,30 @@ class PhoneApp {
         c.save();
         c.translate(cv.width / 2 - 4, cv.height / 2);
         c.scale(3.5, 3.5);
-        driverHead(c, i, COLORS[color]);
+        if (i < CHARS.length) driverHead(c, i, COLORS[color]);
+        else if (this.faceCv) c.drawImage(this.faceCv, -12, -12, 24, 24);
+        else { // a camera
+          c.fillStyle = '#fff8e7';
+          roundRect(c, -12, -7, 24, 16, 3);
+          c.fill();
+          c.fillRect(-5, -10, 10, 5);
+          c.fillStyle = '#1d2038';
+          c.beginPath();
+          c.arc(0, 1, 5.5, 0, TAU);
+          c.fill();
+        }
         c.restore();
       };
       cv.oncontextrestored = paint;
       paint();
-      b.setAttribute('aria-pressed', String(i === this.char));
+      b.setAttribute('aria-pressed', String(this.useFace ? i === CHARS.length : i === this.char));
     });
   }
   refreshMenu() {
     const r = this.room, host = this.isHost(), lobby = this.phase === 'lobby';
     $('m-host').hidden = !(lobby && host);
     $('m-me').hidden = !lobby;
+    $('m-start').disabled = !!r.block;
     $('m-end').hidden = !(this.phase === 'podium' && host);
     $('m-vote').hidden = this.phase !== 'vote';
     if (lobby) {
@@ -3216,7 +3544,11 @@ class PhoneApp {
       this.segLevel(r.level);
       $('m-teams').setAttribute('aria-pressed', String(!!r.teams));
       $('m-teams').disabled = !!MODES[r.mode]?.teams;
-      $('m-hint').textContent = MODES[r.mode]?.how || '';
+      $('m-hint').textContent = r.block || MODES[r.mode]?.how || '';
+      $('m-len-row').hidden = r.mode !== 'party';
+      this.segLen(PARTY_LENGTHS.indexOf(r.len));
+      $('m-wheel').disabled = !r.canWheel;
+      $('m-wheel').setAttribute('aria-pressed', String(!!r.wheel));
       $('m-bots').textContent = r.bots ?? 0;
       const team = TEAMS[this.fb?.team];
       $('m-side').hidden = !r.teams || !team;
@@ -3226,18 +3558,14 @@ class PhoneApp {
       }
       this.drawPickers();
     }
-    $('m-next').textContent = r.mode === 'cup' ? (r.last ? 'גביע חדש' : 'למרוץ הבא') : 'שחקו שוב';
+    $('m-next').textContent = r.mode === 'party' ? (r.last ? 'עוד מסיבה' : 'למשחק הבא') : r.mode === 'cup' ? (r.last ? 'גביע חדש' : 'למרוץ הבא') : 'שחקו שוב';
     if (this.phase === 'vote') {
       if (this.voteKey !== r.vote) {
         this.voteKey = r.vote;
         $('m-vote').replaceChildren(...(r.vote || '').split(',').map((id, i) => {
-          const def = TRACKS.find(t => t.id === id), b = el('button', 'track-card');
-          if (!def) return b;
-          const cv = el('canvas');
-          cv.width = 240;
-          cv.height = 163;
-          trackThumb(cv, buildTrack(def));
-          b.append(cv, el('b', '', def.name));
+          const def = TRACKS.find(t => t.id === id);
+          if (!def && !MODES[id]) return el('button', 'track-card');
+          const b = voteCard(def ? buildTrack(def) : { id, name: MODES[id].name }, 240, 163);
           b.addEventListener('click', () => { this.myVote = i; this.cmd('vote', i); this.refresh(); });
           return b;
         }));
@@ -3254,7 +3582,10 @@ class PhoneApp {
     this.joined = false;
     this.unwatch.forEach(f => f());
     this.leaving = Promise.resolve(this.leaveRoom());
-    this.net.remove(`${this.base}/inputs/${this.pid}`);
+    for (const n of ['inputs', 'faces']) this.net.remove(`${this.base}/${n}/${this.pid}`);
+    this.closeSelfie();
+    this.face = this.faceCv = null;
+    this.useFace = false;
     this.setTilt(false);
     document.body.dataset.screen = 'join';
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -3275,6 +3606,7 @@ class PhoneApp {
       else if (v.ev === 'crown') this.buzz([40, 40, 40], 'boost');
       else if (v.ev === 'bomb') this.buzz([90, 40, 90, 40, 90], 'hit');
       else if (v.ev === 'score') this.buzz([30]);
+      else if (v.ev === 'rush') this.buzz([60, 40, 60], 'boost');
       else if (v.ev === 'early') this.buzz([300], 'hit');
       else if (v.ev === 'pickup') this.buzz([25]);
       else if (v.ev === 'finish') this.buzz([80, 60, 80, 60, 200], 'boost');
@@ -3290,7 +3622,7 @@ class PhoneApp {
     void b.offsetWidth;
     b.classList.add('flash-' + flash);
   }
-  status(t) { $('status').textContent = $('menu-status').textContent = t; }
+  status(t) { $('status').textContent = $('menu-status').textContent = $('crowd-status').textContent = t; }
   paint() {
     const c = COLORS[this.fb?.color ?? this.color] || COLORS[0];
     document.body.style.setProperty('--kart', c.main);
@@ -3300,14 +3632,17 @@ class PhoneApp {
     if (!this.joined) return;
     const f = this.fb;
     this.paint();
-    const live = this.phase === 'countdown' || this.phase === 'race', game = MODES[this.room.mode];
-    const mini = this.room.mode in MODES && !['race', 'cup', 'battle'].includes(this.room.mode);
+    const live = this.phase === 'countdown' || this.phase === 'race', id = this.room.game || this.room.mode, game = MODES[id];
+    const mini = !!game && !['race', 'cup', 'battle', 'party'].includes(id), twist = this.room.twist && !this.room.twist.startsWith('בלי') ? this.room.twist : '';
+    const crowd = this.phase === 'race' && !!this.room.crowd && !!f && (!f.racing || f.out || f.done);
     document.body.dataset.pad = game?.pad || 'drive';
     $('btn-tap').textContent = game?.btn || '';
-    const screen = live && f?.racing ? 'pad' : 'menu';
+    const screen = crowd ? 'crowd' : live && f?.racing ? 'pad' : 'menu';
     if (document.body.dataset.screen !== screen) {
       document.body.dataset.screen = screen;
       this.taps = 0; // every game counts from zero
+      this.askRound = -1;
+      this.closeSelfie();
       this.aim = { x: 0.5, y: 0.5 };
       $('aim-dot').style.left = $('aim-dot').style.top = '50%';
       this.lastSent = '';
@@ -3315,13 +3650,17 @@ class PhoneApp {
     }
     document.body.classList.toggle('inked', live && !!f?.ink);
     this.refreshMenu();
+    this.refreshParty(f?.x || {});
+    if (crowd) this.refreshCrowd();
     const boss = this.room.hostName || 'הטלוויזיה', place = f?.rank ? `סיימתם במקום ה${RANK_HE[f.rank]}!` : '';
     if (!this.hostOnline) this.status('הטלוויזיה התנתקה. מחכים שתחזור…');
     else if (this.phase === 'lobby') this.status(this.isHost() ? 'אתם מנהלים את המשחק. כשכולם בפנים, התחילו' : `${game ? `המשחק: ${game.name}. ` : ''}מחכים ל${boss}`);
-    else if (this.phase === 'vote') this.status(this.room.chosen >= 0 ? 'יוצאים לדרך!' : this.myVote >= 0 ? 'הצבעתם. אפשר עוד לשנות' : 'איפה מתחרים? בחרו מסלול');
+    else if (this.phase === 'vote') this.status(this.room.chosen >= 0 ? 'יוצאים לדרך!' : this.myVote >= 0 ? 'הצבעתם. אפשר עוד לשנות' : MODES[(this.room.vote || '').split(',')[0]] ? 'מה משחקים עכשיו? הצביעו' : 'איפה מתחרים? בחרו מסלול');
+    else if (this.phase === 'wheel') this.status(this.room.twist || 'הגלגל מסתובב…');
     else if (this.phase === 'podium') this.status(this.isHost() ? place || 'מה עכשיו?' : `${place} מחכים ל${boss}`.trim());
+    else if (crowd) this.status(f.done ? `${place} עכשיו אתם בקהל` : f.out ? 'אתם בחוץ, אבל הקהל קובע!' : 'המשחק כבר התחיל. בינתיים אתם בקהל');
     else if (!f?.racing) this.status('המשחק כבר התחיל. תצטרפו לסיבוב הבא');
-    else if (this.phase === 'countdown') this.status(mini ? game.how : 'לחצו "זינוק" בדיוק כשמופיע "סע!"');
+    else if (this.phase === 'countdown') this.status(mini ? `${game.how}${twist ? ` ${twist}` : ''}` : twist || 'לחצו "זינוק" בדיוק כשמופיע "סע!"');
     else if (f.text) this.status(f.text);
     else if (f.out) this.status('נגמרו הבלונים! צפו בטלוויזיה');
     else if (f.battle) this.status(`מקום ${f.rank} · בלונים: ${f.balloons}`);
@@ -3357,6 +3696,8 @@ class PhoneApp {
     if (kind === 'hold') doc = { hold: t.hold };
     else if (kind === 'tap') doc = { tap: this.taps, at: this.tapAt };
     else if (kind === 'aim') doc = { tap: this.taps, at: this.tapAt, ax: +this.aim.x.toFixed(3), ay: +this.aim.y.toFixed(3) };
+    else if (kind === 'simon') doc = { seq: this.seq, r: this.askRound };
+    else if (kind === 'draw') doc = { pick: this.pick, r: this.askRound };
     const key = JSON.stringify(doc);
     if (key === this.lastSent) return;
     this.lastSent = key;
@@ -3378,7 +3719,7 @@ class PhoneApp {
       void b.offsetWidth;
       b.classList.add('hit');
       navigator.vibrate?.(12);
-      if (this.room.mode === 'tug') this.sendSoon(130);
+      if ((this.room.game || this.room.mode) === 'tug') this.sendSoon(130);
       else this.send();
     });
     // Aiming works like a laptop touchpad: only the movement counts.
@@ -3396,6 +3737,191 @@ class PhoneApp {
       this.sendSoon(60);
     });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => pad.addEventListener(t, e => { if (e.pointerId === id) id = null; }));
+  }
+
+  /* --- Simon, drawing, audience, selfie --- */
+  bindParty() {
+    [...$('simon').children].forEach((b, i) => b.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      if (!this.fb?.x?.open || this.seq.length > 40) return;
+      this.seq += i;
+      b.classList.remove('hit');
+      void b.offsetWidth;
+      b.classList.add('hit');
+      navigator.vibrate?.(15);
+      this.send();
+    }));
+
+    // Drawing: shown here at once, sent to the TV in small pieces.
+    const cv = $('d-paper'), c = cv.getContext('2d');
+    const pens = ['#1b1d2a', '#e8362f', '#2f7df6', '#1fae58', '#ffc21f', '#ff8a1f', '#8a5a2f', '#ff74b8', '#a35bf5', '#ffffff'], sizes = [7, 18, 44];
+    let pen = 0, size = 0, id = null, last = null, buffer = [], timer = 0;
+    this.wipePaper = () => { c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); buffer = []; id = null; };
+    this.wipePaper();
+    const put = doc => {
+      this.inkNo = Math.max(Date.now() * 10, (this.inkNo || 0) + 1);
+      this.net.set(`${this.base}/ink/${this.inkNo}`, { by: this.pid, r: this.askRound, ...doc });
+    };
+    const flush = () => {
+      clearTimeout(timer);
+      timer = 0;
+      if (buffer.length < 2) return;
+      put({ c: pens[pen], w: sizes[size], p: buffer.join() });
+      buffer = buffer.slice(-2); // the next piece starts where this one ended
+    };
+    const at = e => { const b = cv.getBoundingClientRect(); return [e.clientX, e.clientY].map((v, i) => Math.round(clamp((v - (i ? b.top : b.left)) / (i ? b.height : b.width), 0, 1) * 1000)); };
+    const move = e => {
+      const p = at(e);
+      c.strokeStyle = pens[pen];
+      c.lineWidth = sizes[size];
+      c.lineCap = c.lineJoin = 'round';
+      c.beginPath();
+      c.moveTo(last[0] * cv.width / 1000, last[1] * cv.height / 1000);
+      c.lineTo(p[0] * cv.width / 1000 + 0.1, p[1] * cv.height / 1000);
+      c.stroke();
+      last = p;
+      buffer.push(...p);
+      timer ||= setTimeout(flush, 90);
+    };
+    cv.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      if (id !== null || this.fb?.x?.role !== 'draw') return;
+      capture(cv, e);
+      id = e.pointerId;
+      last = at(e);
+      buffer = [];
+      move(e);
+    });
+    cv.addEventListener('pointermove', e => { if (e.pointerId === id) (e.getCoalescedEvents?.() || [e]).concat(e).slice(-6).forEach(move); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => cv.addEventListener(t, e => { if (e.pointerId === id) { flush(); buffer = []; id = null; } }));
+    const mark = () => {
+      [...$('d-colors').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === pen)));
+      [...$('d-sizes').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === size)));
+    };
+    $('d-colors').replaceChildren(...pens.map((p, i) => {
+      const b = el('button');
+      b.style.background = p;
+      b.setAttribute('aria-label', i === pens.length - 1 ? 'מחק' : `צבע ${i + 1}`);
+      if (i === pens.length - 1) b.textContent = 'מחק';
+      b.addEventListener('click', () => { flush(); buffer = []; pen = i; if (i === pens.length - 1 && !size) size = 1; mark(); });
+      return b;
+    }));
+    $('d-sizes').replaceChildren(...sizes.map((s, i) => {
+      const b = el('button'), dot = el('i');
+      dot.style.width = dot.style.height = `${6 + i * 8}px`;
+      b.append(dot);
+      b.setAttribute('aria-label', `עובי ${i + 1}`);
+      b.addEventListener('click', () => { flush(); buffer = []; size = i; mark(); });
+      return b;
+    }));
+    mark();
+    $('d-clear').addEventListener('click', () => { this.wipePaper(); put({ clear: true }); });
+    $('d-guess').addEventListener('submit', e => {
+      e.preventDefault();
+      const text = $('d-text').value.trim();
+      $('d-text').value = '';
+      if (text) this.cmd('guess', text.slice(0, 20));
+    });
+
+    $('selfie-shoot').addEventListener('click', () => this.shootSelfie());
+    $('selfie-cancel').addEventListener('click', () => this.closeSelfie());
+    $('selfie-file').addEventListener('change', async e => {
+      const f = e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { this.takeFace(img, img.naturalWidth, img.naturalHeight, false); URL.revokeObjectURL(img.src); };
+      img.src = URL.createObjectURL(f);
+    });
+  }
+  refreshParty(x) {
+    if (x.r !== undefined && x.r !== this.askRound) { // a new round
+      this.askRound = x.r;
+      this.seq = '';
+      this.pick = -1;
+      this.wipePaper();
+      $('d-text').value = '';
+    }
+    $('simon').classList.toggle('closed', !x.open);
+    const role = x.role || 'wait', box = $('sketch');
+    if (box.dataset.role !== role) {
+      box.dataset.role = role;
+      if (role !== 'guess') $('d-text').blur();
+    }
+    if (role === 'pick' && this.wordsKey !== x.words) {
+      this.wordsKey = x.words;
+      $('d-words').replaceChildren(...x.words.split(',').map((w, i) => {
+        const b = el('button', 'go', w);
+        b.addEventListener('click', () => { this.pick = i; this.send(); });
+        return b;
+      }));
+    }
+  }
+  refreshCrowd() {
+    const wait = this.crowdUntil - Date.now(), list = $('crowd-list');
+    list.classList.toggle('cool', wait > 0);
+    if (wait > 0) { clearTimeout(this.crowdTimer); this.crowdTimer = setTimeout(() => this.refresh(), wait + 30); }
+    if (this.crowdKey === this.room.crowd) return;
+    this.crowdKey = this.room.crowd;
+    list.replaceChildren(...JSON.parse(this.room.crowd).map(([i, name, color]) => {
+      const li = el('li');
+      li.style.setProperty('--kart', COLORS[color].main);
+      const act = (what, html, label) => {
+        const b = el('button');
+        b.innerHTML = html;
+        b.append(label);
+        b.addEventListener('click', () => {
+          if (Date.now() < this.crowdUntil) return;
+          this.crowdUntil = Date.now() + 3800;
+          this.cmd(what, i);
+          navigator.vibrate?.(20);
+          this.refresh();
+        });
+        return b;
+      };
+      li.append(el('b', '', name), act('banana', iconSvg('banana'), 'בננה'), act('push', iconSvg('turbo'), 'דחיפה'));
+      return li;
+    }));
+  }
+  async openSelfie() {
+    if (!navigator.mediaDevices?.getUserMedia) { $('selfie-file').click(); return; }
+    $('selfie').hidden = false;
+    $('selfie-shoot').disabled = true;
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 640 } } });
+      if ($('selfie').hidden) { s.getTracks().forEach(t => t.stop()); return; }
+      this.camera = s;
+      $('selfie-video').srcObject = s;
+      await $('selfie-video').play();
+      $('selfie-shoot').disabled = false;
+    } catch {
+      this.closeSelfie();
+      this.status('אין גישה למצלמה. אשרו אותה בהגדרות הדפדפן ונסו שוב');
+    }
+  }
+  closeSelfie() {
+    this.camera?.getTracks().forEach(t => t.stop());
+    this.camera = null;
+    $('selfie-video').srcObject = null;
+    $('selfie').hidden = true;
+  }
+  shootSelfie() {
+    const v = $('selfie-video');
+    if (v.videoWidth) this.takeFace(v, v.videoWidth, v.videoHeight, true);
+  }
+  // Crops the circle that the guide shows (76% of the short side) to a tiny JPEG.
+  async takeFace(src, w, h, mirror) {
+    const cv = el('canvas'), c = cv.getContext('2d'), s = Math.min(w, h) * 0.76;
+    cv.width = cv.height = FACE;
+    if (mirror) { c.translate(FACE, 0); c.scale(-1, 1); }
+    c.drawImage(src, (w - s) / 2, (h - s) / 2, s, s, 0, 0, FACE, FACE);
+    this.face = cv.toDataURL('image/jpeg', 0.8);
+    this.faceCv = await loadFace(this.face);
+    this.useFace = !!this.faceCv;
+    this.closeSelfie();
+    this.sendFace();
+    this.net.set(`${this.base}/players/${this.pid}`, this.me());
+    this.drawPickers();
   }
 
   bindPad() {
@@ -3460,7 +3986,7 @@ class PhoneApp {
       this.showAuto();
       this.send();
     });
-    $('btn-leave').addEventListener('click', () => this.leave());
+    for (const id of ['btn-leave', 'crowd-leave']) $(id).addEventListener('click', () => this.leave());
     $('btn-portrait-ok').addEventListener('click', () => document.body.classList.add('portrait-ok'));
     this.showAuto();
   }

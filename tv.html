@@ -7,9 +7,10 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23fff' d='M0 0h8v8H0z'/><path d='M0 0h4v4H0zM4 4h4v4H4z'/></svg>">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="game.js?v=3" defer></script>
-  <script src="minigames.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="game.js?v=4" defer></script>
+  <script src="minigames.js?v=4" defer></script>
+  <script src="party.js?v=4" defer></script>
 </head>
 <body data-page="tv" data-phase="lobby">
   <canvas id="game" aria-label="מסלול המרוצים"></canvas>
@@ -33,8 +34,10 @@
       <div role="group" aria-label="בחירת משחק" id="opt-mode"></div>
       <p id="mode-hint" aria-live="polite"></p>
       <div class="options">
+        <div id="len-box"><div role="group" aria-label="אורך המסיבה" id="opt-len"></div></div>
         <div class="with-label"><span>נהגי המחשב</span><div role="group" aria-label="רמת נהגי המחשב" id="opt-level"></div></div>
         <button id="opt-teams" class="toggle" aria-pressed="false">קבוצות</button>
+        <button id="opt-wheel" class="toggle" aria-pressed="false">גלגל הפתעות</button>
       </div>
       <div class="actions">
         <button id="btn-start" class="go" disabled>התחלת מרוץ</button>
@@ -66,16 +69,26 @@
     <p id="vote-time" role="status"></p>
   </section>
 
+  <!-- Surprise wheel -->
+  <section id="wheel" aria-labelledby="wheel-title">
+    <h2 id="wheel-title"></h2>
+    <div class="wheel-box"><canvas id="wheel-cv" width="720" height="720"></canvas></div>
+    <p id="wheel-result" role="status"></p>
+    <p id="wheel-hint"></p>
+  </section>
+
   <!-- Race HUD -->
   <div id="hud">
     <aside>
       <p class="lap-box" id="lap-box"></p>
       <p id="round-info"></p>
+      <p id="series"></p>
       <ol id="board"></ol>
       <button id="btn-quit">יציאה ללובי</button>
     </aside>
     <p id="deadline" hidden></p>
-    <div id="howto" hidden><p id="howto-text"></p></div>
+    <div id="howto"><p id="howto-text"></p><p id="howto-twist"></p></div>
+    <p id="feed"></p>
     <div id="big" aria-live="assertive"></div>
   </div>
 
@@ -87,6 +100,7 @@
     <p id="podium-record" hidden></p>
     <h3 id="standings-title" hidden>טבלת הגביע</h3>
     <ul id="podium-rest"></ul>
+    <ul id="awards" hidden></ul>
     <div class="actions">
       <button id="btn-again" class="go">שחקו שוב</button>
       <button id="btn-lobby">חזרה ללובי</button>
@@ -97,6 +111,7 @@
   <div class="corner">
     <button id="btn-sound" aria-pressed="true">צליל פועל</button>
     <button id="btn-music" aria-pressed="true">מוזיקה פועלת</button>
+    <button id="btn-voice" aria-pressed="true">קריין פועל</button>
     <button id="btn-full">מסך מלא</button>
   </div>
 </body>

@@ -134,6 +134,7 @@ const STAGES = {
 class MiniGame extends Race {
   constructor(stage, entrants, opts, seconds) {
     super(stage, entrants, opts);
+    this.lives = false;     // no balloons to lose here
     this.now = opts.now || (() => Date.now());
     this.countdown = 6;     // time to read the rules
     this.deadline = seconds;
@@ -187,7 +188,7 @@ class MiniGame extends Race {
     if (!k.item || k.out || this.phase !== 'race') return;
     k.item = null;
     k.recharge = this.dash;
-    this.boost(k, 0.6, 'turbo');
+    this.boost(k, 0.6, 'dash');
   }
 
   /* --- ranking: still in > left last; then score; then hits --- */
@@ -344,6 +345,7 @@ class Crown extends MiniGame {
     const k = this.near(w, this.karts);
     if (k && Math.hypot(k.x - w.x, k.y - w.y) < 62) this.give(k);
   }
+  lights() { return [...super.lights(), { x: this.crown.x, y: this.crown.y, r: 200 }]; }
   boardText(k) { return `${k.score.toFixed(1)}`; }
   podiumText(k) { return `${k.score.toFixed(1)} שניות עם הכתר`; }
   liveText(k) { return this.crown.by === k ? 'הכתר אצלכם! ברחו!' : `מקום ${k.rank} · ${k.score.toFixed(0)} שניות`; }
@@ -509,10 +511,10 @@ class Soccer extends MiniGame {
     b.spin += (b.vx * dt) / BALL_R;
     for (const k of this.karts) {
       const dx = b.x - k.x, dy = b.y - k.y, d = Math.hypot(dx, dy) || 1;
-      if (d > BALL_R + KART_R) continue;
+      if (d > BALL_R + KART_R * this.size) continue;
       const nx = dx / d, ny = dy / d, rel = (k.vx - b.vx) * nx + (k.vy - b.vy) * ny;
-      b.x = k.x + nx * (BALL_R + KART_R);
-      b.y = k.y + ny * (BALL_R + KART_R);
+      b.x = k.x + nx * (BALL_R + KART_R * this.size);
+      b.y = k.y + ny * (BALL_R + KART_R * this.size);
       if (rel <= 0) continue;
       const kick = rel * 1.35 + 45;
       b.vx += nx * kick;
@@ -565,6 +567,7 @@ class Soccer extends MiniGame {
     this.order.forEach((k, i) => { k.rank = i + 1; });
   }
   sides() { return this.goals; }
+  lights() { return [...super.lights(), { x: this.ball.x, y: this.ball.y, r: 260 }]; }
   headline() { return `${TEAMS[0].name} ${this.goals[0]} : ${this.goals[1]} ${TEAMS[1].name}`; }
   subline() { return this.clock(); }
   boardText(k) { return k.score ? '⚽'.repeat(Math.min(3, k.score)) : ''; }
@@ -733,6 +736,7 @@ class Paint extends MiniGame {
 /* ===================== REACTION GAMES ===================================== */
 class QuickGame extends MiniGame {
   constructor(s, e, o, seconds) { super(s, e, o, seconds); this.dash = 0; }
+  get crowdOk() { return false; }
   get lv() { return LEVELS.indexOf(this.level); }
   auto(k) { return k.bot || k.offline; }
   press(k) { this.tap(k, 1, 0); }
@@ -1130,6 +1134,7 @@ class Gallery extends QuickGame {
     k.aim.y = y;
     if ((k.botUse -= dt) <= 0) { this.tap(k, 1); k.goal = null; }
   }
+  lights() { return [...super.lights(), ...this.karts.map(k => ({ ...k.aim, r: 330 }))]; }
   liveText(k) { return `${k.score} נקודות. גוררים כדי לכוון`; }
   podiumText(k) { return `${k.score} נקודות, ${k.hits} פגיעות`; }
   drawUnder(c, alpha, t) {
