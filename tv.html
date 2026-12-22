@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>קארט פארטי - מסך טלוויזיה</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23fff' d='M0 0h8v8H0z'/><path d='M0 0h4v4H0zM4 4h4v4H4z'/></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body data-page="tv" data-phase="lobby">
+  <canvas id="game" aria-label="מסלול המרוצים"></canvas>
+
+  <!-- Lobby -->
+  <main id="lobby">
+    <section class="join" aria-labelledby="join-title">
+      <h2 id="join-title">סרקו והצטרפו</h2>
+      <div id="qr">טוען…</div>
+      <p class="code-label">קוד החדר</p>
+      <p id="room-code" dir="ltr">----</p>
+      <a id="join-link" dir="auto" target="_blank" rel="noopener"></a>
+    </section>
+
+    <section class="garage">
+      <header>
+        <h1>קארט פארטי</h1>
+        <p><span id="player-count">0 מתוך 8</span> על קו הזינוק</p>
+      </header>
+      <ul id="players"></ul>
+      <div class="actions">
+        <button id="btn-start" class="go" disabled>התחלת מרוץ</button>
+        <div class="stepper" role="group" aria-label="נהגי מחשב">
+          <span>נהגי מחשב</span>
+          <button id="bots-less" aria-label="פחות נהגי מחשב">−</button>
+          <output id="bots-count">0</output>
+          <button id="bots-more" aria-label="עוד נהגי מחשב">+</button>
+        </div>
+        <button id="btn-keyboard" class="toggle" aria-pressed="false">מצב בדיקה במקלדת</button>
+      </div>
+      <div id="kb-help" hidden>
+        <span><kbd>→</kbd> <kbd>←</kbd> היגוי</span>
+        <span><kbd>↓</kbd> בלם ורוורס</span>
+        <span><kbd>רווח</kbd> שימוש בפריט</span>
+        <span><kbd>Z</kbd> או <kbd>Shift</kbd> דריפט</span>
+        <label><input type="checkbox" id="kb-auto" checked> גז אוטומטי (בלי זה: <kbd>↑</kbd>)</label>
+      </div>
+    </section>
+  </main>
+
+  <!-- Race HUD -->
+  <div id="hud">
+    <aside>
+      <p class="lap-box">הקפה <b><span id="lap-now">1</span>/3</b></p>
+      <ol id="board"></ol>
+      <button id="btn-quit">יציאה ללובי</button>
+    </aside>
+    <p id="deadline" hidden></p>
+    <div id="big" aria-live="assertive"></div>
+  </div>
+
+  <!-- Podium -->
+  <section id="podium" aria-labelledby="podium-title">
+    <div id="confetti" aria-hidden="true"></div>
+    <h2 id="podium-title">המנצחים</h2>
+    <div id="podium-stage"></div>
+    <ul id="podium-rest"></ul>
+    <div class="actions">
+      <button id="btn-again" class="go">שחקו שוב</button>
+      <button id="btn-lobby">חזרה ללובי</button>
+    </div>
+  </section>
+
+  <p id="notice" role="status" hidden></p>
+  <div class="corner">
+    <button id="btn-sound" aria-pressed="true">צליל פועל</button>
+    <button id="btn-full">מסך מלא</button>
+  </div>
+</body>
+</html>

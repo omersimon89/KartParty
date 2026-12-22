@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2038">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="screen-orientation" content="landscape">
+  <title>קארט פארטי - שלט</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23fff' d='M0 0h8v8H0z'/><path d='M0 0h4v4H0zM4 4h4v4H4z'/></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body data-page="phone" data-screen="join">
+
+  <!-- Join -->
+  <main id="join">
+    <form id="join-form" novalidate>
+      <h1>קארט פארטי</h1>
+      <div class="fields">
+        <label>קוד החדר
+          <input id="in-room" dir="ltr" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" enterkeyhint="next">
+        </label>
+        <label>כינוי
+          <input id="in-name" maxlength="12" autocomplete="nickname" placeholder="איך קוראים לכם?" enterkeyhint="go">
+        </label>
+      </div>
+      <fieldset>
+        <legend>צבע הקארט</legend>
+        <div id="colors"></div>
+      </fieldset>
+      <p id="join-error" role="alert"></p>
+      <button id="btn-join" class="go">הצטרפות למרוץ</button>
+      <p id="local-note" hidden>מצב מקומי: השלט הזה יכול להתחבר רק ללשונית טלוויזיה באותו דפדפן.</p>
+    </form>
+  </main>
+
+  <!-- Controller. Physical left/right matter here, so the pad itself is LTR. -->
+  <main id="pad" dir="ltr">
+    <header dir="rtl">
+      <b id="my-name"></b>
+      <span id="status" role="status"></span>
+      <div class="tools">
+        <button id="btn-calibrate" hidden>כיול מחדש</button>
+        <button id="btn-tilt" class="toggle" aria-pressed="false">הטיה</button>
+        <button id="btn-auto" class="toggle" aria-pressed="true">גז אוטומטי</button>
+        <button id="btn-leave">יציאה</button>
+      </div>
+    </header>
+
+    <div id="steer" role="group" aria-label="היגוי">
+      <div id="steer-l"><svg viewBox="0 0 60 60" aria-label="שמאלה"><path d="M42 6L14 30l28 24z"/></svg></div>
+      <div id="steer-r"><svg viewBox="0 0 60 60" aria-label="ימינה"><path d="M18 6l28 24-28 24z"/></svg></div>
+      <div id="tilt-meter" aria-hidden="true"><i id="tilt-dot"></i></div>
+    </div>
+
+    <div id="actions">
+      <button id="btn-item" data-item="">
+        <span id="item-icon"></span>
+        <span id="item-label" dir="rtl">אין פריט</span>
+      </button>
+      <button id="btn-drift">דריפט</button>
+      <button id="btn-brake">בלם</button>
+      <button id="btn-gas">גז</button>
+    </div>
+  </main>
+
+  <div id="rotate">
+    <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="26" y="10" width="28" height="52" rx="5"/><path d="M62 30c8 14 0 32-16 38m0 0l9 3m-9-3l3-9"/></svg>
+    <p>סובבו את הטלפון לרוחב</p>
+    <button id="btn-portrait-ok">להמשיך לאורך</button>
+  </div>
+</body>
+</html>
