@@ -17,13 +17,13 @@
 // Firebase console -> Project settings -> Your apps -> Web app -> SDK config.
 // `databaseURL` is required (create a Realtime Database first).
 const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT.firebaseapp.com',
-  databaseURL: 'https://YOUR_PROJECT-default-rtdb.firebaseio.com',
-  projectId: 'YOUR_PROJECT',
-  storageBucket: 'YOUR_PROJECT.appspot.com',
-  messagingSenderId: 'YOUR_SENDER_ID',
-  appId: 'YOUR_APP_ID'
+  apiKey: 'AIzaSyAXR-PgMYeN-AwM8IU5rlPXx7Y94BXcs7U',
+  authDomain: 'kartparty-cb028.firebaseapp.com',
+  databaseURL: 'https://kartparty-cb028-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'kartparty-cb028',
+  storageBucket: 'kartparty-cb028.firebasestorage.app',
+  messagingSenderId: '988920144568',
+  appId: '1:988920144568:web:3ca812857e929a12fa4a4d'
 };
 
 /* ===================== 2. CONSTANTS & HELPERS ============================= */

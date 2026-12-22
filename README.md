@@ -13,6 +13,8 @@
 
 ## הפעלה עם טלפונים
 
+המשחק כבר מחובר ל-Firebase: פותחים את `https://omersimon89.github.io/KartParty/tv.html` וסורקים. השלבים הבאים נחוצים רק למי שרוצה להשתמש בפרויקט Firebase משלו.
+
 1. ב-[Firebase Console](https://console.firebase.google.com) צרו פרויקט, ובתוכו **Realtime Database**.
 2. ב-Project settings, תחת Your apps, הוסיפו אפליקציית Web והעתיקו את `firebaseConfig`.
 3. הדביקו אותו בראש `game.js` במקום הערכים לדוגמה. חובה לכלול את `databaseURL`.
