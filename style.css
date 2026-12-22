@@ -350,6 +350,8 @@ body[data-screen='menu'] #menu { display: flex; }
 #m-hint { font-weight: 700; color: var(--muted); }
 .picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 .picker button { background: var(--ink-2); border: 3px solid transparent; border-radius: 12px; padding: 6px 4px 9px; display: grid; justify-items: center; gap: 2px; }
+#m-chars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#m-chars b { font-size: 14px; white-space: nowrap; }
 .picker canvas { width: min(100%, 88px); }
 .picker small { color: var(--muted); font-size: 13px; }
 .picker [aria-pressed='true'] { border-color: var(--kart); background: var(--ink-3); }
@@ -357,6 +359,7 @@ body[data-screen='menu'] #menu { display: flex; }
 @media (orientation: landscape) and (max-height: 520px) {
   #menu > * { max-width: 760px; }
   .picker { grid-template-columns: repeat(7, 1fr); }
+  #m-chars { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   #menu .games { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   #m-karts { grid-template-columns: repeat(3, 1fr); }
   #m-vote { grid-template-columns: repeat(4, 1fr); }

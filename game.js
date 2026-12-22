@@ -95,7 +95,7 @@ const KARTS = [
   { name: 'כבד', hint: 'הודף את כולם', max: 1.01, accel: 0.92, turn: 0.98, mass: 1.9, spin: 0.7, charge: 0.95 },
   { name: 'זריז', hint: 'תאוצה ופניות', max: 1.005, accel: 1.3, turn: 1.12, mass: 0.7, spin: 1, charge: 1.3 }
 ];
-const CHARS = ['נהג', 'חתול', 'דינוזאור', 'רובוט', 'פינגווין', 'חייזר'];
+const CHARS = ['נהג', 'חתול', 'דינוזאור', 'רובוט', 'פינגווין', 'חייזר', 'פנדה', 'ארנב', 'צפרדע', 'אריה', 'חד-קרן', 'כריש', 'נינג\'ה', 'פיראט', 'ליצן'];
 const TEAMS = [{ name: 'אדומים', color: '#ff5a4d' }, { name: 'כחולים', color: '#4a9bff' }];
 /* Every game on the home screen. `pad` is the phone layout it needs:
    drive (steering), tap / hold (one big button), aim (drag + fire). */
@@ -1416,6 +1416,104 @@ function driverHead(c, char, col) {
       c.fill();
       dot(-6, 10 * s, 2.6, '#ff74b8');
     }
+  } else if (char === 6) { // panda
+    for (const s of [-1, 1]) dot(-4, 8.5 * s, 4.2, '#1b1d2a');
+    dot(0, 0, 9.8, '#fff');
+    for (const s of [-1, 1]) {
+      c.fillStyle = '#1b1d2a';
+      c.beginPath();
+      c.ellipse(4, 4.4 * s, 3.6, 2.7, 0.5 * s, 0, TAU);
+      c.fill();
+      dot(4.8, 4.2 * s, 1.1, '#fff');
+    }
+    dot(8.6, 0, 1.9, '#1b1d2a');
+  } else if (char === 7) { // rabbit
+    for (const s of [-1, 1]) {
+      for (const [rx, ry, f] of [[9, 3.6, '#fff'], [6.5, 1.8, '#ff9dbb']]) {
+        c.fillStyle = f;
+        c.beginPath();
+        c.ellipse(-10, 5.5 * s, rx, ry, -0.3 * s, 0, TAU);
+        c.fill();
+      }
+    }
+    dot(0, 0, 9.3, '#fff');
+    for (const s of [-1, 1]) dot(5.5, 4.4 * s, 1.9, '#1b1d2a');
+    dot(8.6, 0, 2, '#ff6f9c');
+  } else if (char === 8) { // frog
+    c.fillStyle = '#35b04a';
+    c.beginPath();
+    c.ellipse(0, 0, 9, 11.5, 0, 0, TAU);
+    c.fill();
+    c.strokeStyle = '#14602a';
+    c.lineWidth = 1.8;
+    c.beginPath();
+    c.arc(-2, 0, 9, -0.75, 0.75);
+    c.stroke();
+    for (const s of [-1, 1]) { dot(2, 7.5 * s, 4.6, '#35b04a'); dot(2.8, 7.5 * s, 3.4, '#fff'); dot(4, 7.5 * s, 1.8, '#1b1d2a'); }
+  } else if (char === 9) { // lion
+    for (let i = 0; i < 10; i++) dot(-1 + 8.5 * Math.cos(i * TAU / 10), 8.5 * Math.sin(i * TAU / 10), 4.4, i % 2 ? '#a4500f' : '#c46a1a');
+    dot(1, 0, 8, '#ffc94d');
+    dot(7, 0, 3.6, '#fff3e0');
+    dot(9, 0, 1.8, '#5b2c12');
+    dot(4, -4, 1.7, '#1b1d2a');
+    dot(4, 4, 1.7, '#1b1d2a');
+  } else if (char === 10) { // unicorn
+    for (const s of [-1, 1]) tri([[-5, 4 * s], [-3, 12 * s], [2, 6 * s]], '#fff');
+    c.fillStyle = '#fff';
+    roundRect(c, -9, -7.5, 21, 15, 7);
+    c.fill();
+    ['#ff5fa2', '#ffc21f', '#43c6f5', '#a35bf5'].forEach((f, i) => dot(-12 + i * 3.6, 0, 3.6, f));
+    tri([[3, -2.6], [17, 0], [3, 2.6]], '#ffb51f');
+    dot(5, -5, 1.7, '#1b1d2a');
+    dot(5, 5, 1.7, '#1b1d2a');
+  } else if (char === 11) { // shark
+    for (const s of [-1, 1]) tri([[-5, 6 * s], [-9, 14 * s], [3, 7 * s]], '#4d7391');
+    c.fillStyle = '#6f9dbf';
+    c.beginPath();
+    c.moveTo(16, 0);
+    c.quadraticCurveTo(8, -10, -9, -7);
+    c.lineTo(-9, 7);
+    c.quadraticCurveTo(8, 10, 16, 0);
+    c.fill();
+    tri([[-10, -2.2], [3, 0], [-10, 2.2]], '#33546e');
+    for (const s of [-1, 1]) { dot(6, 4.4 * s, 2.3, '#fff'); dot(6.6, 4.4 * s, 1.3, '#1b1d2a'); }
+  } else if (char === 12) { // ninja
+    tri([[-7, 0], [-17, -7], [-14, 0]], '#e8362f');
+    tri([[-7, 0], [-17, 6], [-13, 1]], '#b3221d');
+    dot(0, 0, 10.6, '#9aa1cc'); // light rim, so the hood shows on dark tiles
+    dot(0, 0, 9.2, '#2a2d42');
+    c.fillStyle = '#e8362f';
+    c.fillRect(-4, -9, 3.4, 18);
+    c.fillStyle = '#f2c39b';
+    roundRect(c, 2.5, -7, 5, 14, 2.5);
+    c.fill();
+    dot(5.2, -3.6, 1.6, '#1b1d2a');
+    dot(5.2, 3.6, 1.6, '#1b1d2a');
+  } else if (char === 13) { // pirate
+    dot(3, 0, 8.6, '#f2c39b');
+    dot(7, -4, 2.8, '#1b1d2a');
+    dot(7.5, 4, 1.6, '#1b1d2a');
+    c.fillStyle = '#1b1d2a';
+    c.beginPath();
+    c.moveTo(4, -14);
+    c.quadraticCurveTo(5, 0, 4, 14);
+    c.quadraticCurveTo(-14, 10, -13, 0);
+    c.quadraticCurveTo(-14, -10, 4, -14);
+    c.fill();
+    c.strokeStyle = '#ffc21f';
+    c.lineWidth = 1.6;
+    c.stroke();
+    dot(-3.5, 0, 3.4, '#fff');
+    dot(-2.6, -1.3, 0.9, '#1b1d2a');
+    dot(-2.6, 1.3, 0.9, '#1b1d2a');
+  } else if (char === 14) { // clown
+    for (const s of [-1, 1]) { dot(-3, 9 * s, 4.8, '#ff4fa0'); dot(-7, 6 * s, 4.4, '#43c6f5'); }
+    dot(0, 0, 9, '#fff3e6');
+    dot(-4, 0, 4.6, '#ffc21f');
+    dot(-4, 0, 2, '#a35bf5');
+    dot(4, -4.6, 1.8, '#1b1d2a');
+    dot(4, 4.6, 1.8, '#1b1d2a');
+    dot(8.6, 0, 3.3, '#f0312b');
   } else { // racing helmet
     dot(0, 0, 9.5, '#fff');
     c.fillStyle = col.main;
