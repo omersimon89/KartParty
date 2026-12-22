@@ -484,7 +484,8 @@ class Soccer extends MiniGame {
     this.ball = this.newBall();
     this.frame.w += 260;
   }
-  newBall() { return { x: CX, y: CY, ox: CX, oy: CY, vx: 0, vy: 0, spin: 0, last: null }; }
+  newBall() { return { x: CX, y: CY, ox: CX, oy: CY, vx: 0, vy: 0, spin: 0, last: null, r: BALL_R }; }
+  goalY() { return CY; } // the middle of a side's goal
   // Red defends the left goal, blue the right one.
   spot(team, slot) {
     const s = team ? 1 : -1;
@@ -501,20 +502,21 @@ class Soccer extends MiniGame {
     if (this.ball) { this.ball.ox = this.ball.x; this.ball.oy = this.ball.y; }
     super.step(dt);
   }
-  tick(dt) {
-    const b = this.ball, A = this.track.arena;
+  tick(dt) { this.roll(this.ball, dt); }
+  roll(b, dt) {
+    const A = this.track.arena, R = b.r, team = b.x > CX ? 1 : 0;
     const f = Math.exp(-0.42 * dt);
     b.vx *= f;
     b.vy *= f;
     b.x += b.vx * dt;
     b.y += b.vy * dt;
-    b.spin += (b.vx * dt) / BALL_R;
+    b.spin += (b.vx * dt) / R;
     for (const k of this.karts) {
       const dx = b.x - k.x, dy = b.y - k.y, d = Math.hypot(dx, dy) || 1;
-      if (d > BALL_R + KART_R * this.size) continue;
+      if (d > R + KART_R * this.size) continue;
       const nx = dx / d, ny = dy / d, rel = (k.vx - b.vx) * nx + (k.vy - b.vy) * ny;
-      b.x = k.x + nx * (BALL_R + KART_R * this.size);
-      b.y = k.y + ny * (BALL_R + KART_R * this.size);
+      b.x = k.x + nx * (R + KART_R * this.size);
+      b.y = k.y + ny * (R + KART_R * this.size);
       if (rel <= 0) continue;
       const kick = rel * 1.35 + 45;
       b.vx += nx * kick;
@@ -527,12 +529,12 @@ class Soccer extends MiniGame {
     }
     const v = Math.hypot(b.vx, b.vy);
     if (v > 1150) { b.vx *= 1150 / v; b.vy *= 1150 / v; }
-    const mouth = Math.abs(b.y - CY) < GOAL - BALL_R * 0.6;
-    if (mouth && (b.x < A.x0 + BALL_R || b.x > A.x1 - BALL_R)) {
-      if (b.x < A.x0 - 15 || b.x > A.x1 + 15) this.goal(b.x < CX ? 1 : 0);
+    const mouth = Math.abs(b.y - this.goalY(team)) < GOAL - R * 0.6;
+    if (mouth && (b.x < A.x0 + R || b.x > A.x1 - R)) {
+      if (b.x < A.x0 - 15 || b.x > A.x1 + 15) this.goal(b.x < CX ? 1 : 0, b);
       return;
     }
-    const c = this.track.contact(b.x, b.y, BALL_R);
+    const c = this.track.contact(b.x, b.y, R);
     if (c) {
       b.x -= c.nx * c.over;
       b.y -= c.ny * c.over;
@@ -560,6 +562,7 @@ class Soccer extends MiniGame {
     }
   }
   isOver() { return Math.max(...this.goals) >= GOALS_TO_WIN; }
+  target() { return this.ball; }
   updateRanks() {
     const g = this.goals || [0, 0], lead = g[0] === g[1] ? -1 : g[0] > g[1] ? 0 : 1;
     this.leadProg = 0;
@@ -574,14 +577,14 @@ class Soccer extends MiniGame {
   podiumText(k) { return k.score === 1 ? 'גול אחד' : `${k.score} גולים`; }
   liveText(k) { return `${TEAMS[k.team].name}: ${this.goals[k.team]} מול ${this.goals[1 - k.team]}`; }
   thinkBattle(k) {
-    const b = this.ball, A = this.track.arena, goalX = k.team ? A.x0 : A.x1, ownX = k.team ? A.x1 : A.x0;
+    const b = this.target(k), A = this.track.arena, goalX = k.team ? A.x0 : A.x1, ownX = k.team ? A.x1 : A.x0;
     const mates = this.karts.filter(o => o.team === k.team);
     const px = b.x + b.vx * 0.3, py = b.y + b.vy * 0.3;
     // The last one of a bigger team stays home unless the ball comes close.
     if (mates.length > 1 && k === mates[mates.length - 1] && Math.abs(b.x - ownX) > 900) {
       return this.driveTo(k, ownX + Math.sign(CX - ownX) * 330 + Math.sin(this.time * 1.3) * 120, CY + clamp(b.y - CY, -260, 260));
     }
-    const gx = goalX - px, gy = CY - py, gd = Math.hypot(gx, gy) || 1;
+    const gx = goalX - px, gy = this.goalY(1 - k.team) - py, gd = Math.hypot(gx, gy) || 1;
     const behind = ((k.x - px) * gx + (k.y - py) * gy) / gd; // negative = we are behind the ball
     if (k.use) k.use = behind < -60 && Math.hypot(b.x - k.x, b.y - k.y) < 420;
     if (behind < -25) {
@@ -594,7 +597,7 @@ class Soccer extends MiniGame {
   drawUnder(c) {
     const A = this.track.arena;
     for (const [x, s, t] of [[A.x0, -1, 0], [A.x1, 1, 1]]) {
-      const l = s < 0 ? x - 125 : x - 16;
+      const CY = this.goalY(t), l = s < 0 ? x - 125 : x - 16;
       c.fillStyle = '#3f9a4c';
       c.fillRect(l, CY - GOAL, 141, GOAL * 2);
       c.strokeStyle = 'rgba(255,255,255,.45)';

@@ -7,10 +7,11 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23fff' d='M0 0h8v8H0z'/><path d='M0 0h4v4H0zM4 4h4v4H4z'/></svg>">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="game.js?v=5" defer></script>
-  <script src="minigames.js?v=5" defer></script>
-  <script src="party.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="game.js?v=6" defer></script>
+  <script src="minigames.js?v=6" defer></script>
+  <script src="party.js?v=6" defer></script>
+  <script src="more.js?v=6" defer></script>
 </head>
 <body data-page="tv" data-phase="lobby">
   <canvas id="game" aria-label="מסלול המרוצים"></canvas>
@@ -38,6 +39,7 @@
         <div class="with-label"><span>נהגי המחשב</span><div role="group" aria-label="רמת נהגי המחשב" id="opt-level"></div></div>
         <button id="opt-teams" class="toggle" aria-pressed="false">קבוצות</button>
         <button id="opt-wheel" class="toggle" aria-pressed="false">גלגל הפתעות</button>
+        <button id="opt-pool"></button>
       </div>
       <div class="actions">
         <button id="btn-start" class="go" disabled>התחלת מרוץ</button>
@@ -57,6 +59,7 @@
         <label><input type="checkbox" id="kb-auto" checked> גז אוטומטי (בלי זה: <kbd>↑</kbd>)</label>
         <label>קארט <select id="kb-kart"></select></label>
         <label>דמות <select id="kb-char"></select></label>
+        <label>כובע <select id="kb-hat"></select></label>
       </div>
       <div id="records-box" hidden><b>שיאים</b><ul id="records"></ul></div>
     </section>
@@ -103,12 +106,43 @@
     <ul id="awards" hidden></ul>
     <div class="actions">
       <button id="btn-again" class="go">שחקו שוב</button>
+      <button id="btn-recap" hidden>תמונת סיכום</button>
       <button id="btn-lobby">חזרה ללובי</button>
     </div>
   </section>
 
+  <div id="reactions" aria-hidden="true"></div>
+
+  <!-- Which games join the party vote -->
+  <div id="pool" class="sheet" role="dialog" aria-label="המשחקים במסיבה" hidden>
+    <h2>אילו משחקים נכנסים להצבעה?</h2>
+    <div id="pool-sets" class="sets"></div>
+    <div id="pool-grid"></div>
+    <button id="pool-close" class="go">סיימנו</button>
+  </div>
+
+  <!-- Champions of past parties -->
+  <div id="champs" class="sheet" role="dialog" aria-label="טבלת אלופים" hidden>
+    <h2>טבלת האלופים</h2>
+    <p id="champs-empty">עוד אין אלופים. מי שינצח במסיבה שלמה ייכנס לכאן.</p>
+    <ol id="champs-list"></ol>
+    <div class="actions"><button id="champs-close" class="go">סגירה</button><button id="champs-reset">איפוס הטבלה</button></div>
+  </div>
+
+  <!-- Summary picture -->
+  <div id="recap" class="sheet" role="dialog" aria-label="תמונת סיכום" hidden>
+    <canvas id="recap-cv"></canvas>
+    <div class="sheet-side">
+      <label id="recap-face-row"><input type="checkbox" id="recap-face"> <span id="recap-face-text"></span></label>
+      <button id="recap-share" class="go">שיתוף</button>
+      <button id="recap-save">שמירת התמונה</button>
+      <button id="recap-close">סגירה</button>
+    </div>
+  </div>
+
   <p id="notice" role="status" hidden></p>
   <div class="corner">
+    <button id="btn-champs">טבלת אלופים</button>
     <button id="btn-sound" aria-pressed="true">צליל פועל</button>
     <button id="btn-music" aria-pressed="true">מוזיקה פועלת</button>
     <button id="btn-voice" aria-pressed="true">קריין פועל</button>

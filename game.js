@@ -82,6 +82,16 @@ const ITEMS = {
     name: 'ברק',
     svg: `<path d="M37 3L11 36h15l-6 25 32-36H36z" fill="#ffe14a" stroke="#c07a00" stroke-width="4" stroke-linejoin="round"/>`
   },
+  magnet: {
+    name: 'מגנט',
+    svg: `<path d="M10 8h15v25a7 7 0 0014 0V8h15v25a22 22 0 01-44 0z" fill="#f0413a" stroke="#7d1512" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M10 8h15v12H10zM39 8h15v12H39z" fill="#eef1fb" stroke="#7d1512" stroke-width="3.5" stroke-linejoin="round"/>`
+  },
+  ghost: {
+    name: 'רוח רפאים',
+    svg: `<path d="M12 56V28C12 14 20 6 32 6s20 8 20 22v28l-7-6-6 6-7-6-7 6-6-6z" fill="#f3f0ff" stroke="#6d5bb0" stroke-width="3.5" stroke-linejoin="round"/>
+          <ellipse cx="25" cy="27" rx="4" ry="6" fill="#2a2140"/><ellipse cx="39" cy="27" rx="4" ry="6" fill="#2a2140"/><ellipse cx="32" cy="39" rx="4" ry="5" fill="#2a2140"/>`
+  },
   ink: {
     name: 'דיו',
     svg: `<path d="M32 5c12 0 19 9 19 20 0 6-2 10-2 14 0 6 8 6 8 11 0 6-9 6-12 1-2 7-9 9-13 3-4 6-11 4-13-3-3 5-12 5-12-1 0-5 8-5 8-11 0-4-2-8-2-14C13 14 20 5 32 5z" fill="#2a2140" stroke="#8f6bd8" stroke-width="3.5" stroke-linejoin="round"/>
@@ -96,6 +106,9 @@ const KARTS = [
   { name: 'זריז', hint: 'תאוצה ופניות', max: 1.005, accel: 1.3, turn: 1.12, mass: 0.7, spin: 1, charge: 1.3 }
 ];
 const CHARS = ['נהג', 'חתול', 'דינוזאור', 'רובוט', 'פינגווין', 'חייזר', 'פנדה', 'ארנב', 'צפרדע', 'אריה', 'חד-קרן', 'כריש', 'נינג\'ה', 'פיראט', 'ליצן'];
+const HATS = ['בלי', 'כתר', 'משקפי שמש', 'כובע מסיבה', 'צילינדר', 'כובע מצחייה', 'הילה', 'פרח'];
+const REACTIONS = ['😂', '🔥', '😱', '👏', '😡', '❤️'];
+const CUP_RACES = 4;
 const TEAMS = [{ name: 'אדומים', color: '#ff5a4d' }, { name: 'כחולים', color: '#4a9bff' }];
 /* Every game on the home screen. `pad` is the phone layout it needs:
    drive (steering), tap / hold (one big button), aim (drag + fire). */
@@ -116,12 +129,18 @@ const MODES = {
     svg: '<circle cx="28" cy="38" r="20" fill="#11131f" stroke="#fff" stroke-width="3"/><path d="M40 22c4-8 9-8 13-5" fill="none" stroke="#d9b27a" stroke-width="5" stroke-linecap="round"/><path d="M54 7v6M54 21v5M61 15h-4M47 9l3 3M60 22l-3-2" stroke="#ffd23f" stroke-width="3.5" stroke-linecap="round"/><circle cx="21" cy="31" r="5" fill="#fff" opacity=".7"/>' },
   soccer: { name: 'כדורגל', pad: 'drive', teams: true, how: 'אדומים מול כחולים. הראשונים שמגיעים לשלושה גולים מנצחים.',
     svg: '<circle cx="32" cy="32" r="25" fill="#fff" stroke="#1b1d2a" stroke-width="3"/><path d="M32 21l10 7.5-4 12H26l-4-12zM32 7v14M42 28.5l14-4M38 40.5l8 12M26 40.5l-8 12M22 28.5l-14-4" fill="#1b1d2a" stroke="#1b1d2a" stroke-width="3" stroke-linejoin="round"/>' },
+  snack: { name: 'כדורגל־חטיפים', pad: 'drive', teams: true, how: 'כמה כדורים יחד ושערים שזזים. כדור הזהב שווה שלוש!',
+    svg: '<circle cx="24" cy="38" r="20" fill="#d9924e" stroke="#7a4518" stroke-width="3"/><path d="M6 36c0-26 36-26 36 0-5 6-8-1-12 3s-7-2-11 2-8-1-13-5z" fill="#ff74b8"/><circle cx="24" cy="38" r="6" fill="#26305e"/><path d="M14 28l4 3M30 27l3-4M36 34l3 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="49" cy="17" r="12" fill="#ffd23f" stroke="#8a5a00" stroke-width="3"/><path d="M49 10l2 5 5 .5-4 3.5 1.5 5-4.5-3-4.5 3 1.5-5-4-3.5 5-.5z" fill="#fff"/>' },
+  zombie: { name: 'תופסת זומבים', pad: 'drive', how: 'הזומבי תופס בנגיעה, וכל מי שנתפס מצטרף אליו. ברחו!',
+    svg: '<path d="M12 30C12 14 20 6 32 6s20 8 20 24-6 28-20 28-20-12-20-28z" fill="#7fc45a" stroke="#2f5a22" stroke-width="3"/><path d="M12 24c2-14 12-20 24-18l-6 9 9-3 3 8 9-2" fill="#3a2f4d"/><circle cx="24" cy="31" r="7" fill="#fff"/><circle cx="42" cy="31" r="5" fill="#fff"/><circle cx="25" cy="32" r="2.5"/><circle cx="42" cy="31" r="2"/><path d="M22 46h20M26 43v6M32 43v6M38 43v6" stroke="#2f5a22" stroke-width="3" stroke-linecap="round"/>' },
   paint: { name: 'צובעים את הרצפה', pad: 'drive', how: 'כל נסיעה משאירה צבע. מי שצבע הכי הרבה רצפה מנצח.',
     svg: '<rect x="8" y="8" width="42" height="18" rx="5" fill="#ff74b8"/><path d="M50 16h7v14H32v8" fill="none" stroke="#fff" stroke-width="4"/><rect x="27" y="38" width="10" height="20" rx="4" fill="#ffd02e"/><path d="M12 26v12M20 26v7" stroke="#ff74b8" stroke-width="6" stroke-linecap="round"/>' },
   light: { name: 'רמזור', pad: 'hold', btn: 'החזיקו כדי לנסוע', how: 'החזיקו את הכפתור כדי לנסוע, ועזבו לפני האדום. מי שנתפס נזרק אחורה.',
     svg: '<rect x="18" y="3" width="28" height="58" rx="10" fill="#11131f" stroke="#fff" stroke-width="2.5"/><circle cx="32" cy="15" r="7" fill="#ff3b30"/><circle cx="32" cy="32" r="7" fill="#ffd23f"/><circle cx="32" cy="49" r="7" fill="#34d058"/>' },
   west: { name: 'מערב פרוע', pad: 'tap', btn: 'אש!', how: 'חכו למילה "אש!" ורק אז לחצו. מילים דומות הן מלכודת!',
     svg: '<ellipse cx="32" cy="44" rx="29" ry="9" fill="#8a5a2f"/><path d="M16 43c0-20 4-30 10-30 3 0 4 3 6 3s3-3 6-3c6 0 10 10 10 30-8 5-24 5-32 0z" fill="#b87846"/><path d="M16 38c9 5 23 5 32 0" fill="none" stroke="#e8362f" stroke-width="5"/>' },
+  clock: { name: 'בול בזמן', pad: 'tap', btn: 'עצור!', how: 'השעון מתחיל לרוץ ואז נעלם. עצרו אותו הכי קרוב לזמן שמופיע במסך!',
+    svg: '<path d="M26 3h12v9H26z" fill="#ffd23f"/><path d="M50 14l6 6" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="36" r="24" fill="#fff" stroke="#e8362f" stroke-width="5"/><path d="M32 36V20" stroke="#1b1d2a" stroke-width="5" stroke-linecap="round"/><path d="M32 36l11 7" stroke="#e8362f" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="36" r="4" fill="#1b1d2a"/>' },
   tug: { name: 'משיכת חבל', pad: 'tap', teams: true, btn: 'למשוך!', how: 'קבוצה מול קבוצה. תופפו על הכפתור הכי מהר שאפשר!',
     svg: '<path d="M4 32h56" stroke="#d9b27a" stroke-width="8" stroke-linecap="round"/><path d="M14 28l5 8M24 28l5 8M38 28l5 8M48 28l5 8" stroke="#8a6238" stroke-width="3"/><path d="M26 32h12l-6 18z" fill="#e8362f"/><path d="M12 14l-8 7 8 7M52 14l8 7-8 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -4)"/>' },
   shoot: { name: 'קליעה למטרה', pad: 'aim', btn: 'אש!', how: 'גררו אצבע כדי לכוון ולחצו לירות. זהב שווה 3, פצצה מורידה 2.',
@@ -434,6 +453,9 @@ class Sfx {
       case 'hit': this.noise(0.4, { from: 1800, to: 200, vol: 0.5 }); this.tone(640, 0.7, { type: 'sawtooth', vol: 0.18, to: 90 }); break;
       case 'lightning': this.noise(0.9, { from: 5000, to: 120, vol: 0.6 }); this.tone(1600, 0.5, { type: 'sawtooth', vol: 0.16, to: 60 }); break;
       case 'star': [784, 988, 1175, 1568, 1175, 1568].forEach((f, i) => this.tone(f, 0.12, { vol: 0.13, delay: i * 0.08 })); break;
+      case 'magnet': this.tone(120, 0.5, { type: 'sawtooth', vol: 0.16, to: 420 }); this.tone(240, 0.5, { vol: 0.12, to: 840 }); break;
+      case 'ghost': this.tone(700, 0.7, { type: 'sine', vol: 0.25, to: 280 }); this.tone(1050, 0.6, { type: 'sine', vol: 0.12, to: 420, delay: 0.08 }); break;
+      case 'react': this.tone(620, 0.07, { type: 'sine', vol: 0.16, to: 900 }); break;
       case 'shield': this.tone(330, 0.4, { type: 'triangle', vol: 0.3, to: 990 }); break;
       case 'block': this.tone(1400, 0.25, { type: 'triangle', vol: 0.3, to: 500 }); break;
       case 'ink': this.noise(0.35, { from: 500, to: 180, vol: 0.6, q: 2 }); break;
@@ -552,6 +574,21 @@ const THEMES = {
     wall: ['#ff3fa4', '#27d8ff'], kerb: ['#ffd23f', '#16182a'], dots: ['#232750', '#232750', '#2a2f5e', '#ffd23f', '#27d8ff'],
     water: null, decor: 'city', dust: 'rgba(140,150,210,.5)', grip: 1.05, offroad: 0.55, root: 3
   },
+  volcano: {
+    ground: '#3b2a30', verge: '#5b4140', road: '#4b4650', road2: '#55505b', line: 'rgba(255,190,110,.5)',
+    wall: ['#ffb13d', '#8f2415'], kerb: ['#ffd9a0', '#d9421f'], dots: ['#2c1f25', '#2c1f25', '#523a3f', '#ff7a2b', '#6a4a48'],
+    water: ['#1f1418', '#ff5a1f', '#ffc33d'], decor: 'volcano', dust: 'rgba(90,70,70,.7)', grip: 0.95, offroad: 0.45, root: 2
+  },
+  beach: {
+    ground: '#f0d596', verge: '#f8e6b8', road: '#7b6f78', road2: '#877a83', line: 'rgba(255,255,255,.55)',
+    wall: ['#ffffff', '#ff6f61'], kerb: ['#fff', '#1fb5c9'], dots: ['#e0c07a', '#e0c07a', '#fff3cf', '#ffb3a8', '#d9b56a'],
+    water: ['#ffffff', '#2fb7d6', '#5fd3e6'], decor: 'beach', dust: 'rgba(240,215,160,.8)', grip: 0.95, offroad: 0.42, root: 4
+  },
+  cosmos: {
+    ground: '#0d0e26', verge: '#2b2560', road: '#3a3570', road2: '#443e80', line: 'rgba(120,240,255,.6)',
+    wall: ['#7cf5ff', '#b04dff'], kerb: ['#ff5fd2', '#201a4d'], dots: ['#ffffff', '#ffffff', '#5c66b8', '#ffd23f', '#2a2f5e'],
+    water: null, decor: 'planets', dust: 'rgba(150,140,255,.6)', grip: 0.75, offroad: 0.55, root: 6
+  },
   arena: {
     ground: '#6b3fa0', verge: '#3e4266', road: '#474b70', road2: '#4f5479', line: 'rgba(255,255,255,.16)',
     wall: ['#ffd23f', '#e8362f'], kerb: ['#ffd23f', '#e8362f'], dots: ['#7a4bb3', '#7a4bb3', '#5b338c', '#ffd23f', '#ff74b8'],
@@ -593,6 +630,30 @@ const TRACKS = [
       [2690, 1180], [2350, 1500], [2010, 1180], [2000, 640], [1660, 360], [1320, 640], [1310, 1180], [1010, 1480],
       [560, 1540], [320, 1800], [540, 2070], [1000, 2100]
     ]
+  },
+  { // lava bombs fall on the road
+    id: 'volcano', name: 'הר געש', theme: 'volcano', gimmick: 'lava', slicks: [[0.36, -42]],
+    points: [
+      [1500, 2080], [2150, 2080], [2780, 2070], [3240, 1880], [3340, 1430], [3300, 900], [3060, 480], [2620, 330], [2230, 560],
+      [2190, 980], [2480, 1290], [2440, 1640], [2050, 1720], [1650, 1600], [1560, 1180], [1620, 760], [1330, 430], [860, 330],
+      [420, 520], [300, 940], [560, 1250], [960, 1360], [960, 1660], [560, 1650], [290, 1850], [480, 2080], [980, 2080]
+    ]
+  },
+  { // crabs walk across the road
+    id: 'beach', name: 'חוף הסרטנים', theme: 'beach', gimmick: 'crabs', slicks: [[0.6, 44]],
+    points: [
+      [1500, 2100], [2200, 2100], [2900, 2090], [3300, 1850], [3260, 1450], [2850, 1290], [2420, 1400], [2020, 1560], [1640, 1390],
+      [1700, 1010], [2110, 860], [2600, 900], [3080, 820], [3330, 540], [3040, 270], [2500, 300], [1950, 390], [1400, 300], [860, 280],
+      [400, 470], [330, 900], [700, 1110], [1120, 1190], [1180, 1560], [800, 1680], [380, 1660], [260, 1920], [520, 2100], [1000, 2100]
+    ]
+  },
+  { // black holes pull karts sideways
+    id: 'cosmos', name: 'מסלול החלל', theme: 'cosmos', gimmick: 'wells', slicks: [],
+    points: [
+      [1500, 2100], [2200, 2100], [2850, 2090], [3290, 1870], [3320, 1440], [2960, 1200], [2500, 1290], [2220, 1590], [1830, 1640],
+      [1560, 1370], [1700, 1010], [2100, 850], [2620, 800], [3110, 740], [3300, 430], [2920, 250], [2350, 330], [1800, 440], [1300, 300],
+      [760, 270], [340, 480], [310, 980], [320, 1500], [480, 1880], [640, 2060], [1000, 2100]
+    ]
   }
 ];
 
@@ -627,7 +688,7 @@ function buildTrack(def) {
     pts[i].ty = (b.y - a.y) / l;
   }
   const track = {
-    id: def.id, name: def.name, theme: THEMES[def.theme], pts, N, ds, length,
+    id: def.id, name: def.name, theme: THEMES[def.theme], gimmick: def.gimmick, pts, N, ds, length,
     at(i) { return pts[((i % N) + N) % N]; },
     // Nearest centre-line sample; `hint` limits the search to the neighbourhood.
     nearest(x, y, hint) {
@@ -748,6 +809,10 @@ class Race {
     this.shells = [];
     this.hazards = [];
     this.boxes = track.boxes.map(b => ({ x: b.x, y: b.y, wait: 0, born: -1 }));
+    // What makes the track special: crabs, black holes or lava bombs, all { x, y, r }.
+    this.perils = track.gimmick === 'crabs' ? [0.2, 0.39, 0.585, 0.78, 0.9].map((f, i) => ({ s: f * track.length, t: i * 1.7, r: 25, x: 0, y: 0 }))
+      : track.gimmick === 'wells' ? [[0.17, 62], [0.4, -62], [0.62, 62], [0.82, -62]].map(([f, lat]) => ({ ...track.place(f * track.length, lat), r: 24 })) : [];
+    this.nextLava = 3;
     this.karts = entrants.map((e, i) => this.makeKart(e, i, entrants.length));
     this.updateRanks();
   }
@@ -758,14 +823,14 @@ class Race {
       : -70 - Math.floor(i / 2) * 85 - (i % 2) * 30;
     const p = this.battle ? this.track.start(i, n) : this.track.place(s, i % 2 ? 48 : -48);
     return {
-      id: e.id, name: e.name, color: e.color, kart: e.kart || 0, char: e.char || 0, team: e.team ?? null,
+      id: e.id, name: e.name, color: e.color, kart: e.kart || 0, char: e.char || 0, hat: e.hat || 0, team: e.team ?? null,
       type: KARTS[e.kart || 0], bot: !!e.bot, phone: !!e.phone, offline: false,
       x: p.x, y: p.y, a: p.a, ox: p.x, oy: p.y, oa: p.a, vx: 0, vy: 0, vf: 0,
       idx: p.idx, s, lat: 0, prog: s, rank: i + 1, lap: 1, onGrass: false,
       lapAt: 0, lapClean: true, best: null,
       input: { steer: 0, drift: false, brake: false, gas: true }, use: false,
       steer: 0, drift: 0, charge: 0, boost: 0, spin: 0, spinDur: 1, safe: 0, padWait: 0,
-      star: 0, shield: 0, shrink: 0, ink: 0, stall: 0, tried: false, perfect: false,
+      star: 0, shield: 0, shrink: 0, ink: 0, stall: 0, ghost: 0, magnet: 0, magTo: null, pulled: 0, tried: false, perfect: false,
       balloons: this.battle ? BALLOONS : 0, hits: 0, score: 0, out: 0,
       item: null, roll: 0, finished: 0, stuck: 0, wrong: 0, bumpWait: 0,
       botLat: rand(-50, 50), botWait: 0, botUse: 0, botGoal: null,
@@ -848,17 +913,19 @@ class Race {
     this.updateBoxes(dt);
     this.updateShells(dt);
     this.updateHazards(dt);
+    this.updatePerils(dt);
     if (this.phase === 'race' && !this.demo) this.checkEnd();
   }
 
   /* --- driving --- */
   updateKart(k, dt) {
-    for (const t of ['boost', 'safe', 'padWait', 'bumpWait', 'star', 'shield', 'shrink', 'ink', 'stall']) k[t] = Math.max(0, k[t] - dt);
+    for (const t of ['boost', 'safe', 'padWait', 'bumpWait', 'star', 'shield', 'shrink', 'ink', 'stall', 'ghost', 'magnet', 'pulled']) k[t] = Math.max(0, k[t] - dt);
     if (k.offline) k.lapClean = false;
     if (k.roll > 0) {
       k.roll -= dt;
       if (k.roll <= 0) { k.roll = 0; k.item = this.rollItem(k); this.emit('item', k); }
     }
+    if (k.magnet > 0) this.pull(k, dt);
     const inp = this.isAuto(k) ? this.think(k, dt) : k.input;
 
     if (k.spin > 0) {
@@ -879,10 +946,10 @@ class Race {
 
     // Engine. Karts that trail far behind get up to 6% extra to keep it a party.
     const T = k.type, theme = this.track.theme;
-    const boosting = k.boost > 0, slowed = k.onGrass && !boosting && !k.star;
+    const boosting = k.boost > 0, slowed = k.onGrass && !boosting && !k.star && !k.ghost;
     const catchUp = this.battle ? 1 : 1 + 0.06 * clamp((this.leadProg - k.prog) / 2500, 0, 1);
     const max = PHY.maxSpeed * T.max * k.perf * catchUp * this.paceOf(k) * this.pace * (this.battle ? 0.86 : 1) * (boosting ? PHY.boostMul : 1) *
-      (slowed ? theme.offroad : 1) * (k.star ? 1.17 : 1) * (k.shrink ? 0.68 : 1) * (k.stall ? 0.25 : 1);
+      (slowed ? theme.offroad : 1) * (k.star ? 1.17 : 1) * (k.shrink ? 0.68 : 1) * (k.stall ? 0.25 : 1) * (k.magnet ? 1.24 : 1) * (k.pulled ? 0.85 : 1);
     if (inp.brake) {
       vf = vf > 0 ? Math.max(0, vf - PHY.brake * dt) - 1 : Math.max(-PHY.reverse, vf - 350 * dt);
     } else if (inp.gas || boosting) {
@@ -1015,7 +1082,7 @@ class Race {
       for (let j = i + 1; j < ks.length; j++) {
         const a = ks[i], b = ks[j];
         const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
-        if (d2 >= R * R) continue;
+        if (d2 >= R * R || a.ghost || b.ghost) continue;
         this.touch(a, b);
         if (a.star && !b.star) this.hit(b, 1.1, 'star', a);
         if (b.star && !a.star) this.hit(a, 1.1, 'star', b);
@@ -1045,7 +1112,7 @@ class Race {
 
   /* Returns true when the attack is used up (it landed, or a shield ate it). */
   hit(k, dur, src, by = null) {
-    if (k.out || k.spin > 0 || k.safe > 0 || k.star > 0) return false;
+    if (k.out || k.spin > 0 || k.safe > 0 || k.star > 0 || k.ghost > 0) return false;
     if (by && by !== k && this.sameTeam(k, by)) return false;
     if (k.shield > 0) {
       if (src === 'slick') return false;
@@ -1079,7 +1146,7 @@ class Race {
     const n = this.karts.length, r = n > 1 ? (k.rank - 1) / (n - 1) : 0;
     const calm = this.time - this.lightningAt > 20;
     const w = this.battle ? {
-      turbo: 0.14, green: 0.34, red: 0.2, banana: 0.2, shield: 0.16, star: 0.06, lightning: calm ? 0.04 : 0, ink: 0.08
+      turbo: 0.14, green: 0.34, red: 0.2, banana: 0.2, shield: 0.16, star: 0.06, lightning: calm ? 0.04 : 0, ink: 0.08, magnet: 0.09, ghost: 0.09
     } : {
       turbo: 0.2 + 0.25 * r,
       green: 0.25,
@@ -1088,7 +1155,9 @@ class Race {
       shield: 0.2 - 0.08 * r,
       star: Math.max(0, r - 0.4) * 0.35,
       lightning: calm ? Math.max(0, r - 0.5) * 0.24 : 0,
-      ink: k.rank === 1 ? 0 : 0.13
+      ink: k.rank === 1 ? 0 : 0.13,
+      magnet: k.rank === 1 ? 0 : 0.16,
+      ghost: 0.1
     };
     let x = Math.random() * Object.values(w).reduce((a, b) => a + b, 0);
     for (const id in w) if ((x -= w[id]) < 0) return id === 'banana' && Math.random() < 0.4 ? 'oil' : id;
@@ -1106,13 +1175,22 @@ class Race {
       this.boost(k, 1.7, 'turbo');
     } else if (item === 'shield') {
       k.shield = 12;
+    } else if (item === 'ghost') {
+      k.ghost = 5;
+      k.ink = 0;
+    } else if (item === 'magnet') {
+      const all = this.rivals(k).filter(o => !o.ghost && !o.star), far = o => Math.hypot(o.x - k.x, o.y - k.y);
+      const t = this.battle ? all.sort((a, b) => far(a) - far(b))[0] : all.filter(o => o.prog > k.prog).sort((a, b) => a.prog - b.prog)[0];
+      if (!t) this.boost(k, 0.8, 'turbo');
+      else if (t.shield > 0) { t.shield = 0; this.emit('block', t); }
+      else { k.magnet = 4.5; k.magTo = t; }
     } else if (item === 'star') {
       k.star = 6.5;
       k.shrink = k.ink = 0;
     } else if (item === 'lightning') {
       this.lightningAt = this.time;
       for (const o of this.rivals(k)) {
-        if (this.hit(o, 0.6, 'lightning', k) && o.spin > 0) { o.shrink = 4.5; o.item = null; }
+        if (this.hit(o, 0.6, 'lightning', k) && o.spin > 0) { o.shrink = 7; o.item = null; }
       }
     } else if (item === 'ink') {
       const all = this.rivals(k), ahead = all.filter(o => o.rank < k.rank);
@@ -1135,6 +1213,153 @@ class Race {
       }
       const x = k.x + fx * 40, y = k.y + fy * 40;
       this.shells.push({ type: item, x, y, ox: x, oy: y, vx: fx * speed, vy: fy * speed, speed, owner: k, target: target || null, age: 0, bounces: 0, idx: k.idx });
+    }
+  }
+
+  /* The magnet drags both karts together; on contact it grabs the other one's item. */
+  pull(k, dt) {
+    const t = k.magTo, dx = t.x - k.x, dy = t.y - k.y, d = Math.hypot(dx, dy) || 1;
+    if (t.out || t.finished || t.ghost || t.star || (!this.battle && t.prog < k.prog)) { k.magnet = 0; return; }
+    t.pulled = 0.1;
+    if (this.battle || d < 260) { k.vx += (dx / d) * 420 * dt; k.vy += (dy / d) * 420 * dt; }
+    if (d > KART_R * 2 * this.size + 14) return;
+    k.magnet = 0;
+    if (t.item && !k.item && !k.roll) {
+      k.item = t.item;
+      k.botUse = rand(...this.level.use);
+      t.item = null;
+      this.emit('item', k);
+    }
+  }
+
+  /* --- the special obstacle of the track --- */
+  updatePerils(dt) {
+    const kind = this.track.gimmick;
+    if (!kind) return;
+    if (kind === 'crabs') {
+      for (const p of this.perils) {
+        p.t += dt;
+        // Walk across, rest at the edge, walk back.
+        const w = clamp(Math.sin(p.t * 0.85) * 1.25, -1, 1);
+        const at = this.track.place(p.s, w * 128);
+        p.walking = Math.abs(w) < 1;
+        Object.assign(p, { x: at.x, y: at.y });
+      }
+    } else if (kind === 'wells') {
+      for (const p of this.perils) {
+        for (const k of this.karts) {
+          const dx = p.x - k.x, dy = p.y - k.y, d = Math.hypot(dx, dy) || 1;
+          if (d > 210 || k.safe > 0 || k.star || k.ghost || k.shield) continue;
+          const f = 620 * (1 - d / 210) * dt;
+          k.vx += (dx / d) * f;
+          k.vy += (dy / d) * f;
+        }
+      }
+    } else {
+      if ((this.nextLava -= dt) <= 0) {
+        // Somewhere ahead of a random kart, far enough to see it coming.
+        const live = this.karts.filter(k => !k.finished), k = live[Math.floor(rand(0, live.length))];
+        this.nextLava = rand(2.2, 3.8);
+        if (k) this.perils.push({ ...this.track.place(k.s + rand(420, 800), rand(-78, 78)), r: 44, fall: 1.4, left: 2.2 });
+      }
+      for (const p of this.perils) {
+        if (p.fall > 0) {
+          if ((p.fall -= dt) <= 0) { p.fall = 0; this.emit('spark', null, { x: p.x, y: p.y, n: 26, speed: 340, colors: ['#ffc33d', '#ff5a1f', '#3b2a30'] }); }
+        } else p.left -= dt;
+      }
+      this.perils = this.perils.filter(p => p.left > 0);
+    }
+    for (const p of this.perils) {
+      if (p.fall > 0) continue;
+      for (const k of this.karts) if (!k.finished && (k.x - p.x) ** 2 + (k.y - p.y) ** 2 < (p.r + 12) ** 2) this.hit(k, 0.8, 'slick');
+    }
+  }
+  drawUnder(c, alpha, t) {
+    const kind = this.track.gimmick;
+    for (const p of this.perils) {
+      c.save();
+      c.translate(p.x, p.y);
+      if (kind === 'wells') {
+        const g = c.createRadialGradient(0, 0, 14, 0, 0, 120);
+        g.addColorStop(0, 'rgba(0,0,0,.95)');
+        g.addColorStop(0.35, 'rgba(120,40,220,.75)');
+        g.addColorStop(1, 'rgba(120,40,220,0)');
+        c.fillStyle = g;
+        c.beginPath();
+        c.arc(0, 0, 120, 0, TAU);
+        c.fill();
+        c.rotate(-t * 2.4);
+        c.lineWidth = 6;
+        c.lineCap = 'round';
+        for (let i = 0; i < 3; i++) {
+          c.strokeStyle = ['#7cf5ff', '#ff5fd2', '#fff'][i];
+          c.beginPath();
+          for (let j = 0; j <= 14; j++) { const a = (i / 3) * TAU + j * 0.17, r = 30 + j * 4.6; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+          c.stroke();
+        }
+        c.fillStyle = '#05040f';
+        c.beginPath();
+        c.arc(0, 0, 25, 0, TAU);
+        c.fill();
+      } else if (kind === 'crabs') {
+        const step = p.walking ? Math.sin(p.t * 22) * 4 : 0;
+        c.fillStyle = 'rgba(20,20,40,.3)';
+        c.beginPath();
+        c.ellipse(4, 12, 32, 17, 0, 0, TAU);
+        c.fill();
+        c.strokeStyle = '#a3261c';
+        c.lineWidth = 6;
+        c.lineCap = 'round';
+        c.beginPath();
+        for (const x of [-1, 1]) for (const i of [0, 1, 2]) { c.moveTo(x * 18, i * 7 - 2); c.lineTo(x * (35 + step * (i % 2 ? 1 : -1)), i * 10 + 2); }
+        for (const x of [-1, 1]) { c.moveTo(x * 20, -8); c.lineTo(x * 31, -22); }
+        c.stroke();
+        c.fillStyle = '#f0503c';
+        c.beginPath();
+        c.ellipse(0, 0, 26, 19, 0, 0, TAU);
+        for (const x of [-1, 1]) { c.moveTo(x * 33 + 11, -27); c.arc(x * 33, -27, 11, 0, TAU); }
+        c.fill();
+        for (const x of [-8, 8]) {
+          c.fillStyle = '#fff';
+          c.beginPath();
+          c.arc(x, -14, 6.5, 0, TAU);
+          c.fill();
+          c.fillStyle = '#1b1d2a';
+          c.beginPath();
+          c.arc(x, -13, 3, 0, TAU);
+          c.fill();
+        }
+      } else if (p.fall > 0) { // the shadow warns
+        c.fillStyle = `rgba(20,8,10,${0.25 + 0.4 * (1 - p.fall / 1.4)})`;
+        c.strokeStyle = `rgba(255,${Math.sin(t * 20) > 0 ? 200 : 90},40,.95)`;
+        c.lineWidth = 6;
+        c.beginPath();
+        c.arc(0, 0, p.r + p.fall * 28, 0, TAU);
+        c.fill();
+        c.stroke();
+      } else {
+        const k = Math.min(1, p.left * 1.6);
+        for (const [q, f] of [[1.15, '#241519'], [1, '#e8421a'], [0.68, '#ff9a2e'], [0.36, '#ffe27a']]) {
+          c.fillStyle = f;
+          c.beginPath();
+          c.ellipse(0, 0, p.r * q * k * (1 + 0.05 * Math.sin(t * 7 + q * 9)), p.r * q * k * 0.85, 0, 0, TAU);
+          c.fill();
+        }
+      }
+      c.restore();
+    }
+  }
+  drawOver(c) {
+    for (const p of this.perils) {
+      if (!(p.fall > 0)) continue;
+      const y = p.y - p.fall * 950;
+      c.fillStyle = 'rgba(255,140,40,.5)';
+      c.beginPath();
+      c.moveTo(p.x - 24, y);
+      c.lineTo(p.x, y - 130);
+      c.lineTo(p.x + 24, y);
+      c.fill();
+      for (const [q, f] of [[30, '#3b2226'], [24, '#e8421a'], [13, '#ffc33d']]) { c.fillStyle = f; c.beginPath(); c.arc(p.x, y, q, 0, TAU); c.fill(); }
     }
   }
 
@@ -1203,7 +1428,7 @@ class Race {
       }
       for (const k of this.karts) {
         if (s.dead) break;
-        if (k.out || this.sameTeam(k, s.owner) && k !== s.owner) continue;
+        if (k.out || k.ghost || this.sameTeam(k, s.owner) && k !== s.owner) continue;
         if (k === s.owner && (s.type === 'red' || s.age < 0.5)) continue;
         if ((k.x - s.x) ** 2 + (k.y - s.y) ** 2 < 34 * 34) {
           this.hit(k, 1.2, s.type, s.owner);
@@ -1286,10 +1511,10 @@ class Race {
     if (k.botWait <= 0) { k.botWait = rand(1.5, 3.5); k.botLat = rand(-60, 60); }
     let lat = k.botLat;
     const L = this.track.length;
-    for (const h of this.hazards.concat(this.track.slicks)) {
+    for (const h of this.hazards.concat(this.track.slicks, this.perils)) {
       if (Math.abs(h.x - k.x) > 280 || Math.abs(h.y - k.y) > 280) continue;
       const loc = this.track.locate(h.x, h.y, k.idx), ahead = (loc.s - k.s + L) % L;
-      if (ahead < 270 && Math.abs(loc.lat - lat) < 52) lat = loc.lat + (loc.lat > 0 ? -62 : 62);
+      if (ahead < 270 && Math.abs(loc.lat - lat) < Math.max(52, (h.r || 0) + 34)) lat = loc.lat + (loc.lat > 0 ? -1 : 1) * Math.max(62, (h.r || 0) + 40);
     }
     const p = this.track.place(k.s + 100 + Math.max(0, k.vf) * 0.3, clamp(lat, -80, 80));
     const diff = wrapAngle(Math.atan2(p.y - k.y, p.x - k.x) - k.a);
@@ -1367,7 +1592,19 @@ function kartBody(c, type) {
 function driverHead(c, char, col) {
   const dot = (x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
   const tri = (pts, f) => { c.fillStyle = f; c.beginPath(); pts.forEach(p => c.lineTo(p[0], p[1])); c.closePath(); c.fill(); };
-  if (char === 1) { // cat
+  if (char === -1) { // zombie
+    dot(0, 0, 9.8, '#7fc45a');
+    c.fillStyle = '#3a2f4d';
+    c.beginPath();
+    c.arc(0, 0, 9.8, 1.9, TAU - 1.6);
+    c.fill();
+    dot(4.5, -4, 3.4, '#fff');
+    dot(4.5, 4.2, 2.5, '#fff');
+    dot(5.4, -4, 1.3, '#c4221c');
+    dot(5.2, 4.2, 1.1, '#c4221c');
+    c.fillStyle = '#c4221c';
+    c.fillRect(8, -2, 1.8, 4);
+  } else if (char === 1) { // cat
     for (const s of [-1, 1]) { tri([[-3, 5 * s], [5, 14 * s], [7, 4 * s]], '#f59a3c'); tri([[0, 6.5 * s], [4.5, 11.5 * s], [5.5, 5.5 * s]], '#ffd0dc'); }
     dot(0, 0, 9.5, '#f59a3c');
     c.fillStyle = '#c96a16';
@@ -1528,8 +1765,77 @@ function driverHead(c, char, col) {
   }
 }
 
+/* Hats always stand upright. 0,0 is the top of the head. `face` is the radius of a
+   selfie, whose hats sit higher. Sunglasses on a drawn head turn with it instead. */
+function drawHat(c, hat, face = 0) {
+  const poly = (f, ...p) => { c.fillStyle = f; c.beginPath(); p.forEach(q => c.lineTo(q[0], q[1])); c.closePath(); c.fill(); c.stroke(); };
+  const oval = (f, x, y, rx, ry) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); c.fill(); c.stroke(); };
+  c.save();
+  if (face) c.scale(1.35, 1.35);
+  c.lineJoin = 'round';
+  c.lineWidth = 1.4;
+  c.strokeStyle = '#1b1d2a';
+  if (hat === 1) {
+    poly('#ffd23f', [-9, 1], [-10.5, -11], [-4.5, -5.5], [0, -13.5], [4.5, -5.5], [10.5, -11], [9, 1]);
+    for (const x of [-5, 0, 5]) { c.fillStyle = x ? '#2f7df6' : '#f0413a'; c.beginPath(); c.arc(x, -2, 1.5, 0, TAU); c.fill(); }
+  } else if (hat === 2) { // seen from the front, on a selfie
+    const y = (face * 0.9) / 1.35;
+    c.fillStyle = '#14151f';
+    c.beginPath();
+    c.roundRect(-10, y - 3, 8.5, 6.5, 2.5);
+    c.roundRect(1.5, y - 3, 8.5, 6.5, 2.5);
+    c.rect(-2, y - 2, 4, 1.8);
+    c.fill();
+    c.fillStyle = 'rgba(255,255,255,.55)';
+    c.fillRect(-8, y - 2, 2.5, 1.6);
+    c.fillRect(3.5, y - 2, 2.5, 1.6);
+  } else if (hat === 3) {
+    poly('#ff5fa2', [-7.5, 1], [0, -18], [7.5, 1]);
+    c.save();
+    c.clip();
+    c.fillStyle = '#ffe14a';
+    c.fillRect(-9, -4, 18, 2.6);
+    c.fillRect(-9, -10, 18, 2.6);
+    c.restore();
+    oval('#5ce1ff', 0, -18, 3, 3);
+  } else if (hat === 4) {
+    oval('#20222f', 0, 0, 12, 3.4);
+    c.fillStyle = '#20222f';
+    c.beginPath();
+    c.roundRect(-7.5, -15, 15, 15, 2);
+    c.fill();
+    c.stroke();
+    c.fillStyle = '#e8362f';
+    c.fillRect(-7.5, -5, 15, 3.4);
+    c.fillStyle = '#3b3e52';
+    c.fillRect(-5, -13, 2.4, 7);
+  } else if (hat === 5) {
+    c.fillStyle = '#2f7df6';
+    c.beginPath();
+    c.arc(0, 0, 9, Math.PI, TAU);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    oval('#1d4fa8', 7, 0, 8.5, 2.4);
+    oval('#ffd23f', 0, -9, 1.6, 1.6);
+  } else if (hat === 6) {
+    for (const [w, f] of [[4.4, '#8a5a00'], [2.8, '#ffe66b']]) {
+      c.strokeStyle = f;
+      c.lineWidth = w;
+      c.beginPath();
+      c.ellipse(0, -8, 9.5, 3.4, 0, 0, TAU);
+      c.stroke();
+    }
+  } else if (hat === 7) {
+    c.lineWidth = 1;
+    for (let i = 0; i < 6; i++) oval('#ff74b8', 4 + Math.cos(i * TAU / 6) * 4.4, -3 + Math.sin(i * TAU / 6) * 4.4, 3.1, 3.1);
+    oval('#ffd23f', 4, -3, 2.9, 2.9);
+  }
+  c.restore();
+}
+
 /* Stacks rotated layers at increasing height -> chunky 2.5D look. */
-function drawKart(c, colorIdx, angle, steer = 0, S = 1, type = 0, char = 0) {
+function drawKart(c, colorIdx, angle, steer = 0, S = 1, type = 0, char = 0, hat = 0) {
   const col = COLORS[colorIdx] || COLORS[0];
   const layer = (h, fn) => {
     c.save();
@@ -1582,7 +1888,29 @@ function drawKart(c, colorIdx, angle, steer = 0, S = 1, type = 0, char = 0) {
     if (type === 0) { c.fillStyle = col.dark; c.fillRect(-29, -15, 6, 30); }
   });
   layer(top + 4, () => { c.fillStyle = col.dark; c.beginPath(); c.arc(-7, 0, 9, 0, TAU); c.fill(); });
-  if (typeof char === 'number') layer(top + 9, () => { c.translate(-7, 0); driverHead(c, char, col); });
+  if (typeof char === 'number') {
+    layer(top + 9, () => {
+      c.translate(-7, 0);
+      driverHead(c, char, col);
+      if (hat !== 2) return;
+      c.fillStyle = '#14151f';
+      c.beginPath();
+      c.roundRect(2, -9, 6, 8, 2.5);
+      c.roundRect(2, 1, 6, 8, 2.5);
+      c.rect(4, -2, 2.4, 4);
+      c.fill();
+      c.fillStyle = 'rgba(255,255,255,.6)';
+      c.fillRect(5.5, -7, 1.5, 3);
+      c.fillRect(5.5, 3, 1.5, 3);
+    });
+    if (hat && hat !== 2) {
+      c.save();
+      c.translate(-7 * Math.cos(angle) * S, -7 * Math.sin(angle) * S - (top + 14) * S);
+      c.scale(S, S);
+      drawHat(c, hat);
+      c.restore();
+    }
+  }
   else { // a selfie always stands upright, whichever way the kart points
     c.save();
     c.translate(-7 * Math.cos(angle) * S, -7 * Math.sin(angle) * S - (top + 10) * S);
@@ -1591,17 +1919,19 @@ function drawKart(c, colorIdx, angle, steer = 0, S = 1, type = 0, char = 0) {
     c.arc(0, 0, 17 * S, 0, TAU);
     c.fill();
     c.drawImage(char, -15.5 * S, -15.5 * S, 31 * S, 31 * S);
+    if (hat) { c.scale(S, S); c.translate(0, -13); drawHat(c, hat, 12); }
     c.restore();
   }
 }
 
-function kartThumb(canvas, colorIdx, angle = -0.55, type = 0, char = 0) {
+function kartThumb(canvas, colorIdx, angle = -0.55, type = 0, char = 0, hat = 0) {
   const w = canvas.width, h = canvas.height, c = canvas.getContext('2d');
-  canvas.oncontextrestored = () => kartThumb(canvas, colorIdx, angle, type, char);
+  canvas.oncontextrestored = () => kartThumb(canvas, colorIdx, angle, type, char, hat);
   c.clearRect(0, 0, w, h);
   c.save();
-  c.translate(w / 2, h * 0.58);
-  drawKart(c, colorIdx, angle, 0, Math.min(w / 82, h / 66), type, char);
+  const tall = hat && hat !== 2; // room for the hat
+  c.translate(w / 2, h * (tall ? 0.68 : 0.58));
+  drawKart(c, colorIdx, angle, 0, Math.min(w / 82, h / 66) * (tall ? 0.86 : 1), type, char, hat);
   c.restore();
 }
 
@@ -1965,6 +2295,87 @@ const DECOR = {
     c.fillStyle = t.v > 0.5 ? '#ff3fa4' : '#27d8ff';
     c.fillRect(x - w, y + d - h - 3, w * 2, 4);
   },
+  volcano(c, t) {
+    const { x, y, r } = t;
+    blobShadow(c, t);
+    if (t.v < 0.62) { DECOR.rock(c, t, ['#241a20', '#40303a', '#5b4650']); return; }
+    c.fillStyle = '#2c1f25'; // a small smoking cone
+    c.beginPath();
+    c.moveTo(x - r * 1.1, y + r * 0.6); c.lineTo(x - r * 0.35, y - r); c.lineTo(x + r * 0.35, y - r); c.lineTo(x + r * 1.1, y + r * 0.6);
+    c.fill();
+    c.fillStyle = '#4a343b';
+    c.beginPath();
+    c.moveTo(x - r * 1.1, y + r * 0.6); c.lineTo(x - r * 0.35, y - r); c.lineTo(x, y - r); c.lineTo(x - r * 0.1, y + r * 0.6);
+    c.fill();
+    c.fillStyle = '#ff6a1f';
+    c.beginPath();
+    c.ellipse(x, y - r, r * 0.35, r * 0.13, 0, 0, TAU);
+    c.moveTo(x - 4, y - r); c.lineTo(x + r * 0.3, y - r * 0.1); c.lineTo(x + 6, y - r);
+    c.fill();
+  },
+  rock(c, { x, y, r }, cols) {
+    cols.forEach((f, i) => {
+      c.fillStyle = f;
+      c.beginPath();
+      c.ellipse(x - i * r * 0.1, y - i * r * 0.2, r * (0.9 - i * 0.22), r * (0.62 - i * 0.15), 0.2, 0, TAU);
+      c.fill();
+    });
+  },
+  beach(c, t) {
+    const { x, y, r } = t;
+    blobShadow(c, t);
+    if (t.v < 0.4) { // parasol
+      for (let i = 0; i < 8; i++) {
+        c.fillStyle = i % 2 ? '#fff' : ['#ff6f61', '#1fb5c9', '#ffb51f'][Math.floor(t.v * 7.4)];
+        c.beginPath();
+        c.moveTo(x, y - 8);
+        c.arc(x, y - 8, r * 0.95, (i / 8) * TAU, ((i + 1) / 8) * TAU);
+        c.fill();
+      }
+      c.fillStyle = '#fff';
+      c.beginPath();
+      c.arc(x, y - 8, 5, 0, TAU);
+      c.fill();
+      return;
+    }
+    c.strokeStyle = '#8a5f35'; // palm
+    c.lineWidth = r * 0.22;
+    c.beginPath();
+    c.moveTo(x, y + r * 0.6);
+    c.quadraticCurveTo(x + r * 0.2, y - r * 0.2, x - r * 0.05, y - r * 0.8);
+    c.stroke();
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * TAU + t.v * 3;
+      c.fillStyle = i % 2 ? '#2f9a4a' : '#45b85c';
+      c.beginPath();
+      c.ellipse(x + Math.cos(a) * r * 0.55, y - r * 0.8 + Math.sin(a) * r * 0.42, r * 0.62, r * 0.17, a * 0.85, 0, TAU);
+      c.fill();
+    }
+    c.fillStyle = '#7a4a22';
+    c.beginPath();
+    c.arc(x - 4, y - r * 0.76, r * 0.12, 0, TAU);
+    c.arc(x + 6, y - r * 0.72, r * 0.12, 0, TAU);
+    c.fill();
+  },
+  planets(c, t) {
+    const { x, y } = t, r = t.r * 0.8;
+    if (t.v < 0.45) { DECOR.rock(c, { x, y, r: t.r * 0.8 }, ['#2c2a55', '#4a4680', '#6d67a8']); return; }
+    const [a, b] = [['#ff8a5c', '#c4503a'], ['#5ce1ff', '#2a7fc0'], ['#ffd23f', '#c98a1f'], ['#c78bff', '#7a3fd0']][Math.floor(t.v * 37) % 4];
+    c.fillStyle = b;
+    c.beginPath();
+    c.arc(x, y, r, 0, TAU);
+    c.fill();
+    c.fillStyle = a;
+    c.beginPath();
+    c.arc(x - r * 0.18, y - r * 0.18, r * 0.8, 0, TAU);
+    c.fill();
+    if (t.v < 0.7) return;
+    c.strokeStyle = 'rgba(255,255,255,.75)';
+    c.lineWidth = r * 0.16;
+    c.beginPath();
+    c.ellipse(x, y, r * 1.55, r * 0.45, -0.35, -0.35, Math.PI + 0.35);
+    c.stroke();
+  },
   crowd(c, t) {
     const col = COLORS[Math.floor(t.v * 7.99)];
     blobShadow(c, t, 0.6);
@@ -2183,13 +2594,28 @@ class Renderer {
     }
     const ks = race.karts.filter(k => !k.out).sort((a, b) => a.y - b.y);
     for (const k of ks) {
+      if (!k.magnet) continue;
+      c.lineCap = 'round';
+      c.setLineDash([16, 18]);
+      c.lineDashOffset = this.t * 160;
+      for (const [w, f] of [[13, 'rgba(240,65,58,.45)'], [5, '#fff']]) {
+        c.lineWidth = w;
+        c.strokeStyle = f;
+        c.beginPath();
+        c.moveTo(k.x, k.y);
+        c.lineTo(k.magTo.x, k.magTo.y);
+        c.stroke();
+      }
+      c.setLineDash([]);
+    }
+    for (const k of ks) {
       const x = lerp(k.ox, k.x, alpha), y = lerp(k.oy, k.y, alpha) - 24 * S * Math.min(1, (k.air || 0) * 5);
       let a = k.oa + wrapAngle(k.a - k.oa) * alpha + k.drift * 0.32;
       if (k.spin > 0) a += (1 - k.spin / k.spinDur) * TAU * (k.spinDur > 1 ? 3 : 2);
       c.save();
       c.translate(x, y);
       if (k.safe > 0 && k.spin <= 0 && Math.sin(this.t * 30) > 0.2) c.globalAlpha = 0.5;
-      const size = S * race.size * (k.shrink > 0 ? 0.62 : 1);
+      const size = S * race.size * (k.shrink > 0 ? 0.5 : 1);
       if (k.team !== null) {
         c.strokeStyle = TEAMS[k.team].color;
         c.lineWidth = 6 * S;
@@ -2203,7 +2629,8 @@ class Renderer {
         c.arc(0, -4 * S, 42 * S, 0, TAU);
         c.fill();
       }
-      drawKart(c, k.color, a, k.steer, size, k.kart, k.char);
+      if (k.ghost > 0) c.globalAlpha = k.ghost > 1.2 || Math.sin(this.t * 22) > 0 ? 0.38 : 0.75;
+      drawKart(c, k.color, a, k.steer, size, k.kart, k.char, k.hat);
       if (k.shield > 0 && (k.shield > 2 || Math.sin(this.t * 20) > 0)) {
         c.fillStyle = 'rgba(90,200,255,.25)';
         c.strokeStyle = '#a5e4ff';
@@ -2243,7 +2670,7 @@ class Renderer {
     }
     c.globalAlpha = 1;
     race.drawOver?.(c, alpha, this.t, S);
-    for (const k of ks) k.tall = k.balloons > 0 || race.crown?.by === k || race.holder === k;
+    for (const k of ks) k.tall = k.balloons > 0 || (k.hat > 0 && k.hat !== 2) || race.crown?.by === k || race.holder === k;
     this.hideItems = !!race.dash; // everybody always has the dash button
     if (!race.demo) this.drawLabels(ks, alpha, S);
     if (race.dark && race.phase !== 'countdown') this.drawDark(race, T.vw);
@@ -2418,6 +2845,155 @@ function voteCard(o, w, h) {
   return b;
 }
 
+/* Tiles that switch games in and out of the party. Returns a painter: list of ids -> marks. */
+const PARTY_GAMES = MODE_IDS.filter(id => id !== 'party' && id !== 'cup');
+const POOL_SETS = [['הכול', () => true], ['רק נהיגה', id => MODES[id].pad === 'drive'], ['בלי נהיגה', id => MODES[id].pad !== 'drive']];
+function poolGrid(box, sets, pick) {
+  const tiles = PARTY_GAMES.map((id, i) => {
+    const b = el('button');
+    b.type = 'button';
+    b.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${MODES[id].svg}</svg>`;
+    b.append(el('span', '', MODES[id].name));
+    b.addEventListener('click', () => pick(i));
+    return b;
+  });
+  box.classList.add('games', 'pool');
+  box.replaceChildren(...tiles);
+  sets.replaceChildren(...POOL_SETS.map(([name], i) => {
+    const b = el('button', '', name);
+    b.type = 'button';
+    b.addEventListener('click', () => pick(-1 - i));
+    return b;
+  }));
+  return ids => tiles.forEach((b, i) => b.setAttribute('aria-pressed', String(ids.includes(PARTY_GAMES[i]))));
+}
+
+/* --- the summary picture --------------------------------------------------
+   d: { title, sub, date, rows: [{ id, n: name, c: color, k: kart, h: char, t: hat, p: points }],
+        awards: [{ i: row index, title, text }] }.  faces: Map(id -> selfie canvas) or null */
+function drawRecap(cv, d, faces) {
+  const extra = Math.ceil(Math.max(0, d.rows.length - 3) / 3) * 70 + Math.ceil(d.awards.length / 2) * 156;
+  const W = cv.width = 1080, H = cv.height = 880 + Math.max(60, extra + 18), c = cv.getContext('2d');
+  const text = (str, x, y, size, color, max = 900, font = 'Rubik', align = 'center') => {
+    c.font = `${font === 'Rubik' ? 900 : 700} ${size}px ${font}, Arial, sans-serif`;
+    const w = c.measureText(str).width;
+    if (w > max) c.font = c.font.replace(/[\d.]+px/, `${size * max / w}px`);
+    c.textAlign = align;
+    c.fillStyle = color;
+    c.fillText(str, x, y);
+  };
+  const kart = (row, x, y, S, a) => {
+    c.save();
+    c.translate(x, y);
+    drawKart(c, row.c, a, 0, S, row.k, faces?.get(row.id) || row.h, row.t);
+    c.restore();
+  };
+  c.direction = 'rtl';
+  c.textBaseline = 'middle';
+  c.fillStyle = '#1d2038';
+  c.fillRect(0, 0, W, H);
+  c.save(); // slanted light stripes
+  c.rotate(-0.35);
+  c.fillStyle = 'rgba(255,255,255,.035)';
+  for (let x = -800; x < W + 400; x += 150) c.fillRect(x, -200, 75, H + 800);
+  c.restore();
+  for (let i = 0; i < 54; i++) { c.fillStyle = i % 2 ? '#fff' : '#e8362f'; c.fillRect(i * 40, 0, 40, 26); c.fillRect(i * 40, H - 26, 40, 26); }
+  for (let i = 0; i < 70; i++) {
+    c.save();
+    c.translate((i * 397) % W, 320 + ((i * 251) % 380));
+    c.rotate(i);
+    c.fillStyle = COLORS[i % 8].main;
+    c.fillRect(-7, -11, 14, 22);
+    c.restore();
+  }
+  text('קארט פארטי', W / 2, 92, 74, '#fff8e7', 900, 'Karantina');
+  text(d.title, W / 2, 192, 118, '#ffd23f', 980, 'Karantina');
+  text(`${d.sub} · ${d.date}`, W / 2, 272, 34, '#b9bddb');
+  const top = 730;
+  for (const [i, x, h] of [[1, W / 2 + 310, 145], [2, W / 2 - 310, 105], [0, W / 2, 205]]) {
+    const row = d.rows[i];
+    if (!row) continue;
+    c.fillStyle = COLORS[row.c].main;
+    c.beginPath();
+    c.roundRect(x - 148, top - h, 296, h, [24, 24, 0, 0]);
+    c.fill();
+    text(String(i + 1), x, top - h / 2 + 6, 92, '#1d2038');
+    kart(row, x + 6, top - h - 105, i ? 2.3 : 2.8, i === 2 ? -2.6 : -0.55);
+    c.lineJoin = 'round';
+    text(row.n, x, top + 40, 46, '#fff8e7', 290);
+    text(`${row.p} נקודות`, x, top + 86, 30, '#b9bddb', 290);
+  }
+  const rest = d.rows.slice(3);
+  rest.forEach((row, i) => {
+    const cols = Math.min(3, rest.length), line = Math.floor(i / 3), inLine = Math.min(3, rest.length - line * 3);
+    const x = W / 2 + ((inLine - 1) / 2 - (i % 3)) * 330, y = 890 + line * 70;
+    c.fillStyle = '#2b2f4e';
+    roundRect(c, x - 155, y - 30, 310, 60, 14);
+    c.fill();
+    c.fillStyle = COLORS[row.c].main;
+    c.fillRect(x - 141, y + 23, 282, 6);
+    text(`${i + 4}. ${row.n} · ${row.p}`, x, y - 2, 28, '#fff8e7', 280);
+  });
+  const y0 = 878 + Math.ceil(rest.length / 3) * 70;
+  d.awards.forEach((a, i) => {
+    const row = d.rows[a.i], x = W / 2 + (i % 2 ? -1 : 1) * 250, y = y0 + 65 + Math.floor(i / 2) * 156;
+    c.fillStyle = '#fff8e7';
+    roundRect(c, x - 236, y - 68, 472, 138, 20);
+    c.fill();
+    c.fillStyle = COLORS[row.c].main;
+    c.fillRect(x + 214, y - 48, 10, 98);
+    kart(row, x + 142, y + 22, 1.5, -0.55);
+    text(a.title, x + 72, y - 38, 32, '#a3271f', 285, 'Rubik', 'right');
+    text(row.n, x + 72, y + 4, 38, '#1d2038', 285, 'Rubik', 'right');
+    text(a.text, x + 72, y + 42, 26, '#4a4f73', 285, 'Rubik', 'right');
+  });
+}
+/* The picture on a sheet of its own, with sharing and saving. Selfies are left
+   out until somebody ticks the box. */
+class RecapView {
+  constructor(label) {
+    $('recap-face-text').textContent = label;
+    $('recap-close').addEventListener('click', () => this.close());
+    $('recap-face').addEventListener('change', () => this.paint());
+    $('recap-share').addEventListener('click', async () => {
+      try { await navigator.share({ files: [this.file] }); } catch { /* closed without sharing */ }
+    });
+    $('recap-save').addEventListener('click', () => {
+      const a = el('a'), url = URL.createObjectURL(this.file);
+      a.href = url;
+      a.download = this.file.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    });
+  }
+  open(data, faces) {
+    this.data = data;
+    this.faces = faces;
+    $('recap-face').checked = false;
+    $('recap-face-row').hidden = !data.rows.some(r => faces.has(r.id));
+    $('recap').hidden = false;
+    this.paint();
+  }
+  async paint() {
+    const cv = $('recap-cv'), n = this.job = (this.job || 0) + 1;
+    $('recap-share').disabled = $('recap-save').disabled = true;
+    await Promise.all(['900 40px Rubik', '700 40px Karantina'].map(f => document.fonts.load(f, 'א').catch(() => {})));
+    if (n !== this.job || !this.data) return;
+    drawRecap(cv, this.data, $('recap-face').checked ? this.faces : null);
+    const blob = await new Promise(ok => cv.toBlob(ok, 'image/png'));
+    if (n !== this.job || !blob) return;
+    this.file = new File([blob], 'kart-party.png', { type: 'image/png' });
+    $('recap-save').disabled = $('recap-share').disabled = false;
+    $('recap-share').hidden = !navigator.canShare?.({ files: [this.file] });
+  }
+  close() {
+    this.job = (this.job || 0) + 1;
+    this.data = this.faces = this.file = null;
+    $('recap').hidden = true;
+    $('recap-cv').width = 1; // no selfie stays behind
+  }
+}
+
 /* Best clean lap per track and wins per name, kept in this browser. */
 class Records {
   constructor() {
@@ -2425,8 +3001,9 @@ class Records {
     try { d = JSON.parse(localStore.get('kp-records')); } catch { /* start over */ }
     this.laps = d?.laps || {};
     this.wins = d?.wins || {};
+    this.champs = d?.champs || {}; // name -> { w: evenings won, n: evenings played }
   }
-  save() { localStore.set('kp-records', JSON.stringify({ laps: this.laps, wins: this.wins })); }
+  save() { localStore.set('kp-records', JSON.stringify({ laps: this.laps, wins: this.wins, champs: this.champs })); }
   lap(track, k) {
     if (k.best === null || (this.laps[track.id] && this.laps[track.id].time <= k.best)) return false;
     this.laps[track.id] = { time: k.best, name: k.name };
@@ -2437,6 +3014,15 @@ class Records {
     this.wins[name] = (Object.hasOwn(this.wins, name) ? this.wins[name] : 0) + 1;
     this.save();
   }
+  // One finished party: everybody played, some of them won.
+  evening(names, winners) {
+    for (const name of new Set(names)) {
+      const c = Object.hasOwn(this.champs, name) ? this.champs[name] : { w: 0, n: 0 };
+      this.champs[name] = { w: c.w + (winners.includes(name) ? 1 : 0), n: c.n + 1 };
+    }
+    this.save();
+  }
+  table() { return Object.entries(this.champs).sort((a, b) => b[1].w - a[1].w || a[1].n - b[1].n); }
   top(n) { return Object.entries(this.wins).sort((a, b) => b[1] - a[1]).slice(0, n); }
 }
 
@@ -2458,6 +3044,9 @@ class TvApp {
     this.twist = null;     // the surprise of this round
     this.wheels = { party: true, other: false };
     this.len = PARTY_LENGTHS[0];
+    this.skip = new Set(PARTY_GAMES.filter(id => (localStore.get('kp-skip') || '').split(',').includes(id))); // games left out of the party
+    if (this.skip.size === PARTY_GAMES.length) this.skip.clear();
+    this.recap = null;     // what the summary picture shows
     this.faces = new Map(); // pid -> selfie canvas, only ever kept in memory
     this.players = new Map();  // phones: pid -> player
     this.inputs = new Map();   // latest raw input docs
@@ -2540,6 +3129,7 @@ class TvApp {
     const host = this.host();
     const doc = {
       phase: this.phase, mode: this.mode, game: this.play, len: this.len, wheel: this.wheelOn(), canWheel: this.canWheel(), block: this.blocked(),
+      pool: this.pool().join(), recap: this.phase === 'podium' && this.recap ? JSON.stringify(this.recap) : '',
       twist: this.twist ? `${TWISTS[this.twist].name}: ${TWISTS[this.twist].hint}` : '', crowd: this.crowdList(), teams: this.teamsOn(), level: this.level, bots: this.bots,
       host: host?.id || '', hostName: host?.name || '',
       round: this.cup ? this.cup.round : 0, last: !this.cup || this.cup.round >= this.cup.total,
@@ -2557,7 +3147,38 @@ class TvApp {
   wheelOn() { return this.canWheel() && this.wheels[this.mode === 'party' ? 'party' : 'other']; }
   phones() { return [...this.players.values()].filter(p => p.online).length; }
   // Why the chosen game cannot start, or ''.
-  blocked() { return this.mode === 'draw' && !this.phones() ? 'בשביל לצייר צריך לפחות טלפון אחד מחובר' : ''; }
+  blocked() {
+    if (this.mode === 'party' && !this.playable().length) return 'ציור וניחוש לבד צריך שני טלפונים מחוברים. הוסיפו עוד משחק למסיבה';
+    return this.mode === 'draw' && !this.phones() ? 'בשביל לצייר צריך לפחות טלפון אחד מחובר' : '';
+  }
+  pool() { return PARTY_GAMES.filter(id => !this.skip.has(id)); }
+  playable() { return this.pool().filter(id => id !== 'draw' || this.phones() > 1); }
+  // i: a game to switch, or -1, -2... for a ready-made set.
+  setPool(i) {
+    if (i < 0) {
+      const set = POOL_SETS[-1 - i];
+      if (set) this.skip = new Set(PARTY_GAMES.filter(id => !set[1](id)));
+    } else if (PARTY_GAMES[i]) {
+      const id = PARTY_GAMES[i];
+      if (!this.skip.delete(id) && this.pool().length > 1) this.skip.add(id);
+    }
+    localStore.set('kp-skip', [...this.skip].join());
+  }
+
+  /* An emoji from a phone floats up the screen. */
+  react(p, i) {
+    const now = performance.now(), box = $('reactions');
+    if (!REACTIONS[i] || now < (p.reactAt || 0) || box.children.length > 30) return;
+    p.reactAt = now + 450;
+    const d = el('div', '', REACTIONS[i]);
+    d.append(el('b', '', p.name));
+    d.style.left = rand(3, this.inRace() ? 72 : 92) + '%';
+    d.style.setProperty('--kart', COLORS[p.color].main);
+    d.style.setProperty('--sway', rand(-3, 3) + 'em');
+    setTimeout(() => d.remove(), 3000);
+    box.append(d);
+    this.sfx.play('react');
+  }
 
   /* --- audience --- */
   crowdList() {
@@ -2628,6 +3249,7 @@ class TvApp {
     const p = this.players.get(id);
     if (!p || !p.online) return;
     if (v.act === 'vote') return this.castVote(id, Number(v.v));
+    if (v.act === 'react') return this.react(p, Number(v.v));
     if (v.act === 'push' || v.act === 'banana') return this.crowdAct(p, v.act, Number(v.v));
     if (v.act === 'guess') { if (this.phase === 'race') this.race.guess?.(this.race.karts.find(k => k.id === id), v.v); return; }
     if (v.act === 'team' && this.phase === 'lobby' && this.teamsOn()) { p.team = 1 - p.team; this.renderPlayers(); return; }
@@ -2646,6 +3268,7 @@ class TvApp {
     else if (name === 'level' && LEVELS[v]) this.level = v;
     else if (name === 'teams') this.teams = v === 1;
     else if (name === 'len' && PARTY_LENGTHS[v]) this.len = PARTY_LENGTHS[v];
+    else if (name === 'pool') this.setPool(v);
     else if (name === 'wheel') this.wheels[this.mode === 'party' ? 'party' : 'other'] = v === 1;
     else if (name === 'bots') this.bots = clamp(this.bots + Math.sign(v || 0), 0, this.freeSlots());
     this.renderPlayers();
@@ -2677,6 +3300,7 @@ class TvApp {
     p.name = cleanName(v.name);
     p.kart = clamp(Math.floor(Number(v.kart)) || 0, 0, KARTS.length - 1);
     p.char = clamp(Math.floor(Number(v.char)) || 0, 0, CHARS.length - 1);
+    p.hat = clamp(Math.floor(Number(v.hat)) || 0, 0, HATS.length - 1);
     p.face = v.face === true;
     if (!p.face) this.faces.delete(id);
     p.online = v.online === true;
@@ -2781,9 +3405,26 @@ class TvApp {
     click('opt-wheel', () => this.setOption('wheel', this.wheelOn() ? 0 : 1));
     click('btn-voice', () => { this.voice.setOn(!this.voice.on); this.showSound(); if (this.voice.on) this.voice.say('שלום! אני הקריין', true); });
     this.voice.onChange = () => this.showSound();
+    this.markPool = poolGrid($('pool-grid'), $('pool-sets'), i => this.setOption('pool', i));
+    click('opt-pool', () => this.sheet('pool', true));
+    click('pool-close', () => this.sheet('pool', false));
+    click('btn-champs', () => { this.renderChamps(); this.sheet('champs', true); });
+    click('champs-close', () => this.sheet('champs', false));
+    click('champs-reset', () => {
+      const b = $('champs-reset');
+      if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'בטוח? לחצו שוב למחיקה'; return; }
+      this.records.champs = {};
+      this.records.save();
+      this.renderChamps();
+    });
+    this.recapView = new RecapView('לצרף את הסלפים לתמונה');
+    click('btn-recap', () => this.recapView.open(this.recap, this.faces));
+    addEventListener('keydown', e => { if (e.key === 'Escape') this.closeSheets(); });
     click('opt-teams', () => this.setOption('teams', this.teams ? 0 : 1));
     KARTS.forEach((k, i) => $('kb-kart').add(new Option(k.name, i)));
     CHARS.forEach((n, i) => $('kb-char').add(new Option(n, i)));
+    HATS.forEach((n, i) => $('kb-hat').add(new Option(n, i)));
+    $('kb-hat').addEventListener('change', () => this.renderPlayers());
     $('kb-kart').addEventListener('change', () => this.renderPlayers());
     $('kb-char').addEventListener('change', () => this.renderPlayers());
     // Browsers keep sound locked until somebody touches this page once.
@@ -2860,6 +3501,28 @@ class TvApp {
     k.input.hold = !!K.Space;
   }
 
+  sheet(id, open) {
+    $(id).hidden = !open;
+    if (open) $(id).querySelector('button').focus({ preventScroll: true });
+  }
+  closeSheets() {
+    this.sheet('pool', false);
+    this.sheet('champs', false);
+    this.recapView.close();
+  }
+  renderChamps() {
+    const rows = this.records.table().filter(r => r[1].w).slice(0, 10), reset = $('champs-reset');
+    delete reset.dataset.sure;
+    reset.textContent = 'איפוס הטבלה';
+    reset.hidden = !rows.length;
+    $('champs-empty').hidden = !!rows.length;
+    $('champs-list').replaceChildren(...rows.map(([name, c], i) => {
+      const li = el('li');
+      li.append(el('i', '', i + 1), el('b', '', name), el('span', '', `${c.w === 1 ? 'ניצחון אחד' : `${c.w} ניצחונות`} · ${c.n === 1 ? 'מסיבה אחת' : `${c.n} מסיבות`}`));
+      return li;
+    }));
+  }
+
   notice(msg) { $('notice').textContent = msg; $('notice').hidden = !msg; }
   freeSlots() { return MAX_KARTS - this.players.size - (this.keyboard ? 1 : 0); }
 
@@ -2892,10 +3555,10 @@ class TvApp {
   entrants() {
     this.bots = clamp(this.bots, 0, this.freeSlots());
     const free = this.unusedColors();
-    const list = [...this.players.values()].map(p => ({ id: p.id, name: p.name, color: p.color, kart: p.kart, char: this.charOf(p), team: p.team, phone: true, off: !p.online }));
+    const list = [...this.players.values()].map(p => ({ id: p.id, name: p.name, color: p.color, kart: p.kart, char: this.charOf(p), hat: p.hat, team: p.team, phone: true, off: !p.online }));
     const add = e => list.push({ color: free.shift(), team: this.smallerTeam(list), ...e });
-    if (this.keyboard) add({ id: 'kb', name: 'מקלדת', kart: +$('kb-kart').value, char: +$('kb-char').value });
-    for (let i = 0; i < this.bots; i++) add({ id: 'bot' + i, name: BOT_NAMES[i], kart: i % 3, char: (i * 2 + 1 + Math.floor(i / 3)) % CHARS.length, bot: true });
+    if (this.keyboard) add({ id: 'kb', name: 'מקלדת', kart: +$('kb-kart').value, char: +$('kb-char').value, hat: +$('kb-hat').value });
+    for (let i = 0; i < this.bots; i++) add({ id: 'bot' + i, name: BOT_NAMES[i], kart: i % 3, char: (i * 2 + 1 + Math.floor(i / 3)) % CHARS.length, hat: i % 2 ? 0 : (i * 3 + 3) % HATS.length, bot: true });
     // Nobody to play against: the last one changes sides.
     if (list.length > 1 && list.every(e => e.team === list[0].team)) list[list.length - 1].team = 1 - list[0].team;
     if (!this.teamsOn()) list.forEach(e => { e.team = null; });
@@ -2913,7 +3576,7 @@ class TvApp {
       const cv = el('canvas');
       cv.width = 150;
       cv.height = 110;
-      kartThumb(cv, p.color, -0.55, p.kart, p.char);
+      kartThumb(cv, p.color, -0.55, p.kart, p.char, p.hat);
       li.append(cv, el('b', '', p.name));
       const tag = p.off ? 'מתחבר מחדש…' : p.team !== null ? TEAMS[p.team].name : p.bot ? 'מחשב' : p.id === this.host()?.id ? 'מנהל' : '';
       if (tag) li.append(el('small', '', tag));
@@ -2928,7 +3591,9 @@ class TvApp {
     $('btn-start').disabled = !list.length || !!block;
     $('btn-start').textContent = party ? 'מתחילים מסיבה' : `משחקים ${MODES[this.mode].name}`;
     $('mode-hint').textContent = block || MODES[this.mode].how;
-    $('len-box').hidden = !party;
+    $('len-box').hidden = $('opt-pool').hidden = !party;
+    $('opt-pool').textContent = `משחקים בהצבעה: ${this.pool().length} מתוך ${PARTY_GAMES.length}`;
+    this.markPool(this.pool());
     this.segLen(PARTY_LENGTHS.indexOf(this.len));
     $('opt-wheel').disabled = !this.canWheel();
     $('opt-wheel').setAttribute('aria-pressed', String(this.wheelOn()));
@@ -2957,6 +3622,7 @@ class TvApp {
   /* --- phases --- */
   setPhase(p) {
     this.phase = p;
+    this.closeSheets();
     document.body.dataset.phase = p;
     this.publishState();
   }
@@ -2966,7 +3632,7 @@ class TvApp {
     this.cup = this.vote = this.wheel = this.twist = null;
     const track = this.tracks[Math.floor(rand(0, this.tracks.length))];
     this.view.setTrack(track);
-    this.race = new Race(track, COLORS.slice(0, 6).map((_, i) => ({ id: 'demo' + i, name: '', color: i, kart: i % 3, char: i, bot: true })), { demo: true, onEvent: (t, k, d) => this.view.onEvent(t, k, d) });
+    this.race = new Race(track, COLORS.slice(0, 6).map((_, i) => ({ id: 'demo' + i, name: '', color: i, kart: i % 3, char: i, hat: i, bot: true })), { demo: true, onEvent: (t, k, d) => this.view.onEvent(t, k, d) });
     this.view.clear();
     this.view.hudFraction = 0;
     this.view.snap(this.race);
@@ -2985,7 +3651,7 @@ class TvApp {
     if (drivers < 2 && (this.mode !== 'race' || this.teams)) this.bots++;
     const party = this.mode === 'party';
     this.cup = party || this.mode === 'cup'
-      ? { party, total: party ? this.len : TRACKS.length, round: 0, played: [], points: new Map(), stats: new Map(), game: null } : null;
+      ? { party, total: party ? this.len : CUP_RACES, round: 0, played: [], points: new Map(), stats: new Map(), game: null } : null;
     this.nextRound();
   }
   next() {
@@ -2999,21 +3665,25 @@ class TvApp {
     if (!this.cup?.party) { this.spin(() => this.toStage()); return; }
     const cup = this.cup;
     cup.game = null;
-    const all = MODE_IDS.filter(id => id !== 'party' && id !== 'cup' && (id !== 'draw' || this.phones() > 1));
+    // Phones may have left since the start, so the drawing game can drop out.
+    const some = this.playable(), all = some.length ? some : PARTY_GAMES.filter(id => id !== 'draw');
     let pool = all.filter(id => !cup.played.includes(id));
-    if (pool.length < 3) pool = all.filter(id => id !== cup.played.at(-1));
+    if (pool.length < Math.min(3, all.length)) pool = all.filter(id => id !== cup.played.at(-1));
+    if (!pool.length) pool = all;
     const options = pool.sort(() => Math.random() - 0.5).slice(0, 3).map(id => ({ id, name: MODES[id].name }));
-    this.showVote(options, `משחק ${cup.round + 1} מתוך ${cup.total}: מה משחקים?`, o => {
+    const go = o => {
       cup.game = o.id;
       this.spin(() => this.toStage());
-    });
+    };
+    if (options.length === 1) go(options[0]);
+    else this.showVote(options, `משחק ${cup.round + 1} מתוך ${cup.total}: מה משחקים?`, go);
   }
   toStage() {
     const id = this.play;
     if (id === 'battle') { this.startRace(this.arena); return; }
     if (MINIS[id]) { this.startRace(this.stages[id] ||= STAGES[id]()); return; }
     if (this.cup?.party) { this.startRace(this.tracks[Math.floor(rand(0, this.tracks.length))]); return; }
-    const options = this.tracks.filter(t => !this.cup?.played.includes(t.id));
+    const options = this.tracks.filter(t => !this.cup?.played.includes(t.id)).sort(() => Math.random() - 0.5).slice(0, 4);
     const title = this.cup ? `גביע, מרוץ ${this.cup.round + 1} מתוך ${this.cup.total}: איפה מתחרים?` : 'איפה מתחרים?';
     if (options.length === 1) this.startRace(options[0]);
     else this.showVote(options, title, t => this.startRace(t));
@@ -3153,7 +3823,7 @@ class TvApp {
       const p = this.players.get(k.id);
       if (p) { p.ev = type === 'boost' && d === 'start' ? 'start' : type; p.n++; }
     }
-    if (['out', 'early', 'boost', 'guess'].includes(type)) this.tally(k, type);
+    if (['out', 'early', 'boost', 'guess', 'bite', 'bull'].includes(type)) this.tally(k, type);
     else if (type === 'hit') this.tally(k, 'bump');
     else if (type === 'bump') { this.tally(k, 'bump'); this.tally(d.other, 'bump'); }
     switch (type) {
@@ -3161,7 +3831,7 @@ class TvApp {
       case 'wipe': this.net?.remove(`rooms/${this.room}/ink`); break;
       case 'count': this.big(String(d)); this.sfx.play('beep'); break;
       case 'go': this.big('סע!', 'go'); this.sfx.play('go'); this.setPhase('race'); break;
-      case 'use': this.sfx.play(d === 'red' || d === 'green' ? 'shell' : d === 'banana' || d === 'oil' ? 'drop' : ['star', 'shield', 'lightning'].includes(d) ? d : ''); break;
+      case 'use': this.sfx.play(d === 'red' || d === 'green' ? 'shell' : d === 'banana' || d === 'oil' ? 'drop' : ['star', 'shield', 'lightning', 'magnet', 'ghost'].includes(d) ? d : ''); break;
       case 'bump': if (human || !d.other.bot) this.sfx.play('bump'); break;
       case 'wall': if (human) this.sfx.play('bump'); break;
       case 'boost': case 'pickup': case 'item': if (human) this.sfx.play(type); break;
@@ -3291,6 +3961,10 @@ class TvApp {
       title = final ? `${party ? 'הערב' : 'הגביע'} של ${order[0].name}!` : cup ? `${party ? 'משחק' : 'מרוץ'} ${cup.round} מתוך ${cup.total}: ${party ? MODES[cup.game].name : race.track.name}` : MINIS[this.play] ? `${race.track.name}: המנצחים` : 'המנצחים';
     }
     $('podium-title').textContent = title;
+    if (party && final) {
+      const best = this.teams ? order.filter(k => title.includes(TEAMS[k.team].name)) : [order[0]];
+      this.records.evening(res.filter(human).map(k => k.name), best.filter(human).map(k => k.name));
+    }
     if (res.length > 1) winners.filter(human).forEach(k => this.records.win(k.name));
     if (res.length > 1) winners.forEach(k => this.tally(k, 'win'));
     this.voice.say(this.teamsOn() || final ? title : `במקום הראשון: ${res[0].name}!`, true);
@@ -3310,7 +3984,7 @@ class TvApp {
       const cv = el('canvas');
       cv.width = 300;
       cv.height = 220;
-      kartThumb(cv, k.color, i === 0 ? -0.55 : i === 1 ? -0.35 : -2.7, k.kart, k.char);
+      kartThumb(cv, k.color, i === 0 ? -0.55 : i === 1 ? -0.35 : -2.7, k.kart, k.char, k.hat);
       div.append(cv, el('b', '', k.name), el('span', '', detail(k)), el('div', 'block', i + 1));
       stage.append(div);
     }
@@ -3332,12 +4006,19 @@ class TvApp {
       li.style.setProperty('--kart', COLORS[a.who.color].main);
       cv.width = 132;
       cv.height = 100;
-      kartThumb(cv, a.who.color, -0.55, a.who.kart, a.who.char);
+      kartThumb(cv, a.who.color, -0.55, a.who.kart, a.who.char, a.who.hat);
       const text = el('div');
       text.append(el('small', '', a.title), el('b', '', a.who.name), el('span', '', a.text));
       li.append(cv, text);
       return li;
     }));
+    // Selfies never go into this: it travels to the phones.
+    this.recap = final ? {
+      title, sub: party ? `מסיבה של ${cup.total} משחקים` : `גביע של ${cup.total} מרוצים`, date: new Date().toLocaleDateString('he-IL'),
+      rows: order.map(k => ({ id: k.id, n: k.name, c: k.color, k: k.kart, h: typeof k.char === 'number' ? k.char : this.players.get(k.id)?.char || 0, t: k.hat, p: total(k) })),
+      awards: awards.map(a => ({ i: order.indexOf(a.who), title: a.title, text: a.text }))
+    } : null;
+    $('btn-recap').hidden = !final;
     $('podium-record').hidden = !fresh.length && !note;
     if (note) $('podium-record').textContent = note;
     else if (fresh.length) $('podium-record').textContent = `שיא מסלול חדש! ${fresh[0].name} עם הקפה של ${fmtTime(fresh[0].best)}`;
@@ -3391,6 +4072,7 @@ class PhoneApp {
     this.myVote = -1;
     this.kart = clamp(Number(localStore.get('kp-kart')) || 0, 0, KARTS.length - 1);
     this.char = clamp(Number(localStore.get('kp-char')) || 0, 0, CHARS.length - 1);
+    this.hat = clamp(Number(localStore.get('kp-hat')) || 0, 0, HATS.length - 1);
     this.hostOnline = true;
     this.fb = null;
     this.evSeen = null;
@@ -3522,7 +4204,7 @@ class PhoneApp {
     if (!this.awake) { this.awake = true; keepAwake(); }
   }
 
-  me() { return { name: this.name, color: this.color, kart: this.kart, char: this.char, face: this.useFace && !!this.face, online: true }; }
+  me() { return { name: this.name, color: this.color, kart: this.kart, char: this.char, hat: this.hat, face: this.useFace && !!this.face, online: true }; }
   // The TV deletes the picture as soon as it has it; if either side vanishes, the server does.
   sendFace() {
     if (!this.useFace || !this.face || !this.joined) return;
@@ -3566,6 +4248,28 @@ class PhoneApp {
     $('m-teams').addEventListener('click', () => this.cmd('teams', this.room.teams ? 0 : 1));
     this.segLen = segment($('m-len'), PARTY_LENGTHS.map(n => `${n} משחקים`), i => this.cmd('len', i));
     $('m-wheel').addEventListener('click', () => this.cmd('wheel', this.room.wheel ? 0 : 1));
+    this.markPool = poolGrid($('m-pool-grid'), $('m-pool-sets'), i => this.cmd('pool', i));
+    $('m-pool-btn').addEventListener('click', () => { this.poolOpen = !this.poolOpen; this.refresh(); });
+    this.recapView = new RecapView('לצרף את הסלפי שלי');
+    $('m-recap').addEventListener('click', () => {
+      if (this.room.recap) this.recapView.open(JSON.parse(this.room.recap), new Map(this.faceCv && this.useFace ? [[this.pid, this.faceCv]] : []));
+    });
+    $('reacts').append(...REACTIONS.map((e, i) => {
+      const b = el('button', '', e);
+      b.setAttribute('aria-label', 'תגובה ' + e);
+      b.addEventListener('click', () => {
+        if (Date.now() < (this.reactAt || 0)) return;
+        this.reactAt = Date.now() + 500;
+        this.cmd('react', i);
+        navigator.vibrate?.(12);
+        document.body.classList.remove('reacting');
+        b.classList.remove('hit');
+        void b.offsetWidth;
+        b.classList.add('hit');
+      });
+      return b;
+    }));
+    $('btn-react').addEventListener('click', () => document.body.classList.toggle('reacting'));
     $('m-less').addEventListener('click', () => this.cmd('bots', -1));
     $('m-more').addEventListener('click', () => this.cmd('bots', 1));
     $('m-start').addEventListener('click', () => this.cmd('start'));
@@ -3592,17 +4296,22 @@ class PhoneApp {
       }));
     };
     picker('m-karts', KARTS, 'kart', i => [el('b', '', KARTS[i].name), el('small', '', KARTS[i].hint)]);
+    picker('m-hats', HATS, 'hat', i => [el('b', '', HATS[i])]);
     picker('m-chars', [...CHARS, ''], 'char', i => [el('b', '', CHARS[i] || 'סלפי')]);
   }
   drawPickers() {
     const color = this.fb?.color ?? this.color;
-    const key = [color, this.kart, this.char, this.useFace, (this.face || '').length].join();
+    const key = [color, this.kart, this.char, this.hat, this.useFace, (this.face || '').length].join();
     const char = this.useFace && this.faceCv ? this.faceCv : this.char;
     if (key === this.drawn) return;
     this.drawn = key;
     [...$('m-karts').children].forEach((b, i) => {
-      kartThumb(b.firstChild, color, -0.55, i, char);
+      kartThumb(b.firstChild, color, -0.55, i, char, this.hat);
       b.setAttribute('aria-pressed', String(i === this.kart));
+    });
+    [...$('m-hats').children].forEach((b, i) => {
+      kartThumb(b.firstChild, color, -0.55, this.kart, char, i);
+      b.setAttribute('aria-pressed', String(i === this.hat));
     });
     [...$('m-chars').children].forEach((b, i) => {
       const cv = b.firstChild, paint = () => {
@@ -3636,6 +4345,8 @@ class PhoneApp {
     $('m-me').hidden = !lobby;
     $('m-start').disabled = !!r.block;
     $('m-end').hidden = !(this.phase === 'podium' && host);
+    $('m-recap').hidden = !(this.phase === 'podium' && r.recap);
+    if (!r.recap && this.recapView.data) this.recapView.close();
     $('m-vote').hidden = this.phase !== 'vote';
     if (lobby) {
       this.segMode(MODE_IDS.indexOf(r.mode));
@@ -3643,7 +4354,12 @@ class PhoneApp {
       $('m-teams').setAttribute('aria-pressed', String(!!r.teams));
       $('m-teams').disabled = !!MODES[r.mode]?.teams;
       $('m-hint').textContent = r.block || MODES[r.mode]?.how || '';
-      $('m-len-row').hidden = r.mode !== 'party';
+      const pool = (r.pool || '').split(',');
+      $('m-len-row').hidden = $('m-pool-btn').hidden = r.mode !== 'party';
+      $('m-pool').hidden = r.mode !== 'party' || !this.poolOpen;
+      $('m-pool-btn').textContent = `משחקים בהצבעה: ${pool.length} מתוך ${PARTY_GAMES.length}`;
+      $('m-pool-btn').setAttribute('aria-expanded', String(!!this.poolOpen));
+      this.markPool(pool);
       this.segLen(PARTY_LENGTHS.indexOf(r.len));
       $('m-wheel').disabled = !r.canWheel;
       $('m-wheel').setAttribute('aria-pressed', String(!!r.wheel));
@@ -3682,6 +4398,7 @@ class PhoneApp {
     this.leaving = Promise.resolve(this.leaveRoom());
     for (const n of ['inputs', 'faces']) this.net.remove(`${this.base}/${n}/${this.pid}`);
     this.closeSelfie();
+    this.recapView.close();
     this.face = this.faceCv = null;
     this.useFace = false;
     this.setTilt(false);
@@ -3738,6 +4455,7 @@ class PhoneApp {
     const screen = crowd ? 'crowd' : live && f?.racing ? 'pad' : 'menu';
     if (document.body.dataset.screen !== screen) {
       document.body.dataset.screen = screen;
+      document.body.classList.remove('reacting');
       this.taps = 0; // every game counts from zero
       this.askRound = -1;
       this.closeSelfie();

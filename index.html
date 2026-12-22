@@ -11,8 +11,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23fff' d='M0 0h8v8H0z'/><path d='M0 0h4v4H0zM4 4h4v4H4z'/></svg>">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="game.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="game.js?v=6" defer></script>
 </head>
 <body data-page="phone" data-screen="join">
 
@@ -51,6 +51,8 @@
       <div id="m-mode" role="group" aria-label="בחירת משחק"></div>
       <p id="m-hint" aria-live="polite"></p>
       <div class="row" id="m-len-row"><span>אורך המסיבה</span><div id="m-len" role="group" aria-label="אורך המסיבה"></div></div>
+      <button id="m-pool-btn" aria-expanded="false"></button>
+      <div id="m-pool" hidden><div id="m-pool-sets" class="sets"></div><div id="m-pool-grid"></div></div>
       <button id="m-wheel" class="toggle" aria-pressed="false">גלגל הפתעות</button>
       <div class="row"><span>נהגי מחשב</span>
         <div class="stepper"><button id="m-less" aria-label="פחות נהגי מחשב">−</button><output id="m-bots">0</output><button id="m-more" aria-label="עוד נהגי מחשב">+</button></div>
@@ -64,8 +66,11 @@
       <div id="m-karts" class="picker"></div>
       <h2>הדמות שלי</h2>
       <div id="m-chars" class="picker"></div>
+      <h2>מה על הראש?</h2>
+      <div id="m-hats" class="picker"></div>
     </section>
     <section id="m-vote" hidden></section>
+    <button id="m-recap" hidden>תמונת סיכום לשיתוף</button>
     <section id="m-end" hidden>
       <button id="m-next" class="go">שחקו שוב</button>
       <button id="m-lobby">חזרה ללובי</button>
@@ -81,6 +86,7 @@
         <button id="btn-calibrate" hidden>כיול מחדש</button>
         <button id="btn-tilt" class="toggle" aria-pressed="false">הטיה</button>
         <button id="btn-auto" class="toggle" aria-pressed="true">גז אוטומטי</button>
+        <button id="btn-react" aria-label="תגובות">😂</button>
         <button id="btn-leave">יציאה</button>
       </div>
     </header>
@@ -123,6 +129,20 @@
     <p id="crowd-status" role="status"></p>
     <ul id="crowd-list"></ul>
   </main>
+
+  <!-- Reactions that fly over the TV -->
+  <div id="reacts" role="group" aria-label="תגובות"></div>
+
+  <!-- Summary picture -->
+  <div id="recap" class="sheet" role="dialog" aria-label="תמונת סיכום" hidden>
+    <canvas id="recap-cv"></canvas>
+    <div class="sheet-side">
+      <label id="recap-face-row"><input type="checkbox" id="recap-face"> <span id="recap-face-text"></span></label>
+      <button id="recap-share" class="go">שיתוף</button>
+      <button id="recap-save">שמירת התמונה</button>
+      <button id="recap-close">סגירה</button>
+    </div>
+  </div>
 
   <div id="selfie" role="dialog" aria-label="צילום סלפי" hidden>
     <div class="lens"><video id="selfie-video" playsinline muted></video></div>
