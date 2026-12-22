@@ -7,8 +7,9 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23fff' d='M0 0h8v8H0z'/><path d='M0 0h4v4H0zM4 4h4v4H4z'/></svg>">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script src="game.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="game.js?v=3" defer></script>
+  <script src="minigames.js?v=3" defer></script>
 </head>
 <body data-page="tv" data-phase="lobby">
   <canvas id="game" aria-label="מסלול המרוצים"></canvas>
@@ -29,8 +30,9 @@
         <p><span id="player-count">0 מתוך 8</span> על קו הזינוק</p>
       </header>
       <ul id="players"></ul>
+      <div role="group" aria-label="בחירת משחק" id="opt-mode"></div>
+      <p id="mode-hint" aria-live="polite"></p>
       <div class="options">
-        <div role="group" aria-label="סוג משחק" id="opt-mode"></div>
         <div class="with-label"><span>נהגי המחשב</span><div role="group" aria-label="רמת נהגי המחשב" id="opt-level"></div></div>
         <button id="opt-teams" class="toggle" aria-pressed="false">קבוצות</button>
       </div>
@@ -73,6 +75,7 @@
       <button id="btn-quit">יציאה ללובי</button>
     </aside>
     <p id="deadline" hidden></p>
+    <div id="howto" hidden><p id="howto-text"></p></div>
     <div id="big" aria-live="assertive"></div>
   </div>
 

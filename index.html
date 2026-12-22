@@ -11,8 +11,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23fff' d='M0 0h8v8H0z'/><path d='M0 0h4v4H0zM4 4h4v4H4z'/></svg>">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script src="game.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="game.js?v=3" defer></script>
 </head>
 <body data-page="phone" data-screen="join">
 
@@ -47,7 +47,9 @@
     <p id="menu-status" role="status"></p>
     <section id="m-host" hidden>
       <button id="m-start" class="go">מתחילים!</button>
-      <div id="m-mode" role="group" aria-label="סוג משחק"></div>
+      <h2>במה משחקים?</h2>
+      <div id="m-mode" role="group" aria-label="בחירת משחק"></div>
+      <p id="m-hint" aria-live="polite"></p>
       <div class="row"><span>נהגי מחשב</span>
         <div class="stepper"><button id="m-less" aria-label="פחות נהגי מחשב">−</button><output id="m-bots">0</output><button id="m-more" aria-label="עוד נהגי מחשב">+</button></div>
       </div>
@@ -96,6 +98,8 @@
       <button id="btn-brake">בלם</button>
       <button id="btn-gas">גז</button>
     </div>
+    <div id="aim" role="application" aria-label="משטח כיוון"><i id="aim-dot"></i><span dir="rtl">גררו כאן כדי לכוון</span></div>
+    <button id="btn-tap" dir="rtl"></button>
     <div id="ink" aria-hidden="true"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M20 8c30-14 40 10 62 4s30-14 52-4 48-6 54 16-14 22-8 40 0 32-28 30-24-14-46-6-34 10-54 2-46 4-48-22 12-20 8-34S2 16 20 8z"/><circle cx="12" cy="88" r="7"/><circle cx="190" cy="90" r="6"/><circle cx="96" cy="95" r="4"/></svg></div>
   </main>
 

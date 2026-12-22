@@ -98,9 +98,9 @@ body[data-phase='podium'] #podium { visibility: visible; }
 .garage header { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; margin-bottom: .6em; }
 .garage h1 { font-size: 6em; color: var(--yellow); text-shadow: 0 .05em 0 var(--red), 0 .09em 0 var(--ink); }
 .garage header p { font-size: 1.5em; font-weight: 700; }
-#players { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9em; }
+#players { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .5em; }
 .slot {
-  height: 8.6em;
+  height: 7.6em;
   border-radius: .8em;
   border: .16em dashed rgba(255, 248, 231, .4);
   background: rgba(29, 32, 56, .5);
@@ -112,9 +112,9 @@ body[data-phase='podium'] #podium { visibility: visible; }
 }
 .slot.taken { position: relative; border: 0; border-bottom: .5em solid var(--kart); background: var(--ink-2); color: var(--cream); animation: drop-in .35s cubic-bezier(.2, 1.4, .5, 1); }
 .slot.off { opacity: .5; }
-.slot canvas { height: 4.9em; }
-.slot b { font-size: 1.35em; max-width: 95%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.slot small { position: absolute; top: .6em; inset-inline-start: .8em; color: var(--muted); font-size: .9em; }
+.slot canvas { height: 3.9em; max-width: 100%; object-fit: contain; }
+.slot b { font-size: 1.05em; max-width: 95%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot small { position: absolute; top: .35em; inset-inline-start: .5em; color: var(--muted); font-size: .8em; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1em; margin-top: 1em; }
 .actions .go { font-size: 1.8em; padding: .6em 1.5em; }
 .stepper { display: flex; align-items: center; gap: .5em; background: var(--ink-2); border-radius: .6em; padding: .35em .9em; font-weight: 700; }
@@ -139,8 +139,14 @@ body:not([data-phase='lobby']) #notice { display: none; }
 .segment button { background: none; padding: .5em 1.1em; }
 .segment button:hover { background: var(--ink-3); }
 .segment [aria-pressed='true'] { background: var(--cream) !important; color: var(--ink); }
-.options { display: flex; flex-wrap: wrap; align-items: center; gap: .8em 1.4em; margin-top: 1em; }
-.options #opt-mode { font-size: 1.25em; }
+.options { display: flex; flex-wrap: wrap; align-items: center; gap: .8em 1.4em; margin-top: .6em; }
+.games { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6em; margin-top: 1em; }
+.games button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3em; padding: .55em .2em .5em; background: var(--ink-2); border: .2em solid transparent; border-radius: .8em; line-height: 1.1; }
+.games button:hover { background: var(--ink-3); }
+.games svg { width: 3.5em; height: 3.5em; }
+.games [aria-pressed='true'] { background: var(--cream); color: var(--ink); border-color: var(--yellow); }
+.games [aria-pressed='true']:hover { background: #fff; }
+#mode-hint { margin-top: .6em; font-size: 1.25em; font-weight: 700; min-height: 1.3em; }
 .with-label { display: flex; align-items: center; gap: .7em; font-weight: 700; }
 select { font: 700 1em var(--body); padding: .15em .4em; border-radius: .3em; border: 0; background: var(--cream); color: var(--ink); }
 #records-box { display: flex; align-items: baseline; gap: 1em; margin-top: 1em; }
@@ -217,6 +223,13 @@ select { font: 700 1em var(--body); padding: .15em .4em; border-radius: .3em; bo
 #big.small.pop { animation-duration: 2.2s; }
 #big.go { color: #7dff8a; }
 
+.lap-box.long { font-size: 2.1em; line-height: 1.5; }
+.lap-box { white-space: nowrap; }
+#board.mini li { grid-template-columns: 2.1em minmax(0, 1fr) 0 4.6em; }
+#board.mini .lap { direction: rtl; font-size: .95em; color: var(--cream); white-space: nowrap; }
+#howto { position: absolute; left: 0; width: 81%; top: 5%; display: flex; justify-content: center; visibility: hidden; }
+#howto p { max-width: 80%; background: var(--cream); color: var(--ink); font-size: 2.2em; font-weight: 900; line-height: 1.25; text-align: center; padding: .5em 1em; border-radius: .5em; }
+body[data-phase='countdown'] #howto { visibility: visible; }
 #round-info { text-align: center; font-weight: 700; color: var(--muted); margin-bottom: 1em; }
 
 /* Podium */
@@ -300,6 +313,11 @@ body[data-screen='menu'] #menu { display: flex; }
 #m-teams, #m-lobby { padding: 13px; }
 #m-side { background: var(--kart); color: var(--ink); padding: 13px; }
 #menu h2 { font-size: 30px; margin: 4px 0 8px; }
+#menu .games { grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+#menu .games button { font-size: 14px; padding: 9px 3px; border-width: 3px; }
+#menu .games svg { width: 42px; height: 42px; }
+#menu #m-host h2 { margin: 0 0 -4px; }
+#m-hint { font-weight: 700; color: var(--muted); }
 .picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 .picker button { background: var(--ink-2); border: 3px solid transparent; border-radius: 12px; padding: 6px 4px 9px; display: grid; justify-items: center; gap: 2px; }
 .picker canvas { width: min(100%, 88px); }
@@ -308,7 +326,7 @@ body[data-screen='menu'] #menu { display: flex; }
 #m-vote { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (orientation: landscape) and (max-height: 520px) {
   #menu > * { max-width: 760px; }
-  .picker { grid-template-columns: repeat(6, 1fr); }
+  .picker, #menu .games { grid-template-columns: repeat(6, 1fr); }
   #m-karts { grid-template-columns: repeat(3, 1fr); }
   #m-vote { grid-template-columns: repeat(4, 1fr); }
 }
@@ -356,6 +374,18 @@ body[data-screen='menu'] #menu { display: flex; }
 #btn-brake { background: #b32a25; }
 #btn-gas { display: none; background: #14803f; }
 #actions button.on { filter: brightness(1.35); box-shadow: inset 0 5px 0 rgba(0, 0, 0, .25); }
+/* Games without driving: one big button, or a touchpad with a trigger */
+#aim, #btn-tap { display: none; }
+body:not([data-pad='drive']) :is(#steer, #actions, #btn-tilt, #btn-auto, #btn-calibrate) { display: none; }
+body:is([data-pad='tap'], [data-pad='hold'], [data-pad='aim']) #btn-tap { display: block; }
+#btn-tap { grid-column: 1 / -1; border-radius: 26px; background: var(--kart); color: var(--ink); font-size: clamp(34px, 13vmin, 76px); font-weight: 900; box-shadow: inset 0 -12px 0 rgba(0, 0, 0, .25); }
+#btn-tap.on { box-shadow: inset 0 8px 0 rgba(0, 0, 0, .25); filter: brightness(1.15); }
+#btn-tap.hit { animation: tapped .16s ease-out; }
+@keyframes tapped { from { transform: scale(.96); } }
+[data-pad='aim'] #aim { display: grid; place-items: end center; position: relative; overflow: hidden; border-radius: 26px; background: var(--ink-2); border: 3px solid var(--ink-3); padding-bottom: 14px; color: var(--muted); font-weight: 700; }
+[data-pad='aim'] #btn-tap { grid-column: 2; }
+[data-pad='aim'] #pad { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+#aim-dot { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; border: 5px solid var(--kart); border-radius: 50%; }
 .manual-gas #actions { grid-template-columns: 1.3fr 1fr 1.3fr; }
 .manual-gas #btn-gas { display: block; }
 
@@ -368,13 +398,16 @@ body.flash-boost::after { background: #ffab2e; }
 
 #rotate { display: none; }
 @media (orientation: portrait) {
-  body[data-screen='pad']:not(.portrait-ok) #rotate {
+  body[data-screen='pad'][data-pad='drive']:not(.portrait-ok) #rotate {
     display: grid; place-content: center; justify-items: center; gap: 22px;
     position: fixed; inset: 0; z-index: 9; background: var(--ink); font-size: 24px; font-weight: 700;
   }
   #rotate svg { width: 130px; fill: none; stroke: var(--yellow); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
   #rotate button { font-size: 16px; }
   #pad { grid-template: auto minmax(0, 1.1fr) minmax(0, 1fr) / minmax(0, 1fr); }
+  body:is([data-pad='tap'], [data-pad='hold']) #pad { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  [data-pad='aim'] #pad { grid-template: auto minmax(0, 1.5fr) minmax(0, 1fr) / minmax(0, 1fr); }
+  [data-pad='aim'] #btn-tap { grid-column: 1; }
   #pad header { flex-wrap: wrap; }
   .tools { order: 3; width: 100%; }
   .tools button { flex: 1; }

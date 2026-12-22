@@ -97,7 +97,35 @@ const KARTS = [
 ];
 const CHARS = ['נהג', 'חתול', 'דינוזאור', 'רובוט', 'פינגווין', 'חייזר'];
 const TEAMS = [{ name: 'אדומים', color: '#ff5a4d' }, { name: 'כחולים', color: '#4a9bff' }];
-const MODES = { race: 'מרוץ', cup: 'גביע', battle: 'קרב' };
+/* Every game on the home screen. `pad` is the phone layout it needs:
+   drive (steering), tap / hold (one big button), aim (drag + fire). */
+const MODES = {
+  race: { name: 'מרוץ', pad: 'drive', how: 'שלוש הקפות במסלול שבוחרים בהצבעה.',
+    svg: '<path d="M12 6v54" stroke="#e8362f" stroke-width="6" stroke-linecap="round"/><path d="M16 8h38v28H16z" fill="#fff" stroke="#1b1d2a" stroke-width="3"/><path d="M16 8h9.5v9.3H16zM35 8h9.5v9.3H35zM25.5 17.3H35v9.3h-9.5zM44.5 17.3H54v9.3h-9.5zM16 26.7h9.5V36H16zM35 26.7h9.5V36H35z" fill="#1b1d2a"/>' },
+  cup: { name: 'גביע', pad: 'drive', how: 'ארבעה מסלולים ברצף, עם ניקוד מצטבר ומנצח אחד.',
+    svg: '<path d="M18 8h28v18c0 10-6 16-14 16s-14-6-14-16z" fill="#ffd23f"/><path d="M18 13H8c0 11 4 17 12 18M46 13h10c0 11-4 17-12 18" fill="none" stroke="#ffd23f" stroke-width="5"/><path d="M29 42h6v8h9v7H20v-7h9z" fill="#e0a800"/>' },
+  battle: { name: 'קרב בלונים', pad: 'drive', how: 'שלושה בלונים לכל אחד. פוצצו לאחרים ושמרו על שלכם.',
+    svg: '<path d="M22 34l9 24 11-24M32 28v30" fill="none" stroke="#fff" stroke-width="2.5"/><ellipse cx="20" cy="22" rx="11" ry="14" fill="#f0413a"/><ellipse cx="44" cy="22" rx="11" ry="14" fill="#2f7df6"/><ellipse cx="32" cy="17" rx="11" ry="14" fill="#ffd02e"/>' },
+  sumo: { name: 'סומו', pad: 'drive', how: 'דחפו את כולם מהפלטפורמה. היא הולכת ומתכווצת!',
+    svg: '<ellipse cx="32" cy="44" rx="28" ry="13" fill="#e8362f"/><ellipse cx="32" cy="41" rx="24" ry="10" fill="#f2dfb4"/><rect x="11" y="22" width="19" height="15" rx="4" fill="#2f7df6"/><rect x="34" y="22" width="19" height="15" rx="4" fill="#27c469"/><path d="M32 8v10M22 10l4 8M42 10l-4 8" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>' },
+  crown: { name: 'תפוס את הכתר', pad: 'drive', how: 'מי שמחזיק בכתר הכי הרבה זמן מנצח. געו במחזיק כדי לגנוב.',
+    svg: '<path d="M10 48L6 18l14 12L32 10l12 20 14-12-4 30z" fill="#ffd23f" stroke="#8a5a00" stroke-width="3" stroke-linejoin="round"/><path d="M10 52h44" stroke="#f0413a" stroke-width="6" stroke-linecap="round"/>' },
+  bomb: { name: 'פצצה מתקתקת', pad: 'drive', how: 'געו במישהו כדי להעביר לו את הפצצה, לפני שהיא מתפוצצת.',
+    svg: '<circle cx="28" cy="38" r="20" fill="#11131f" stroke="#fff" stroke-width="3"/><path d="M40 22c4-8 9-8 13-5" fill="none" stroke="#d9b27a" stroke-width="5" stroke-linecap="round"/><path d="M54 7v6M54 21v5M61 15h-4M47 9l3 3M60 22l-3-2" stroke="#ffd23f" stroke-width="3.5" stroke-linecap="round"/><circle cx="21" cy="31" r="5" fill="#fff" opacity=".7"/>' },
+  soccer: { name: 'כדורגל', pad: 'drive', teams: true, how: 'אדומים מול כחולים. הראשונים שמגיעים לשלושה גולים מנצחים.',
+    svg: '<circle cx="32" cy="32" r="25" fill="#fff" stroke="#1b1d2a" stroke-width="3"/><path d="M32 21l10 7.5-4 12H26l-4-12zM32 7v14M42 28.5l14-4M38 40.5l8 12M26 40.5l-8 12M22 28.5l-14-4" fill="#1b1d2a" stroke="#1b1d2a" stroke-width="3" stroke-linejoin="round"/>' },
+  paint: { name: 'צובעים את הרצפה', pad: 'drive', how: 'כל נסיעה משאירה צבע. מי שצבע הכי הרבה רצפה מנצח.',
+    svg: '<rect x="8" y="8" width="42" height="18" rx="5" fill="#ff74b8"/><path d="M50 16h7v14H32v8" fill="none" stroke="#fff" stroke-width="4"/><rect x="27" y="38" width="10" height="20" rx="4" fill="#ffd02e"/><path d="M12 26v12M20 26v7" stroke="#ff74b8" stroke-width="6" stroke-linecap="round"/>' },
+  light: { name: 'רמזור', pad: 'hold', btn: 'החזיקו כדי לנסוע', how: 'החזיקו את הכפתור כדי לנסוע, ועזבו לפני האדום. מי שנתפס נזרק אחורה.',
+    svg: '<rect x="18" y="3" width="28" height="58" rx="10" fill="#11131f" stroke="#fff" stroke-width="2.5"/><circle cx="32" cy="15" r="7" fill="#ff3b30"/><circle cx="32" cy="32" r="7" fill="#ffd23f"/><circle cx="32" cy="49" r="7" fill="#34d058"/>' },
+  west: { name: 'מערב פרוע', pad: 'tap', btn: 'אש!', how: 'חכו למילה "אש!" ורק אז לחצו. מילים דומות הן מלכודת!',
+    svg: '<ellipse cx="32" cy="44" rx="29" ry="9" fill="#8a5a2f"/><path d="M16 43c0-20 4-30 10-30 3 0 4 3 6 3s3-3 6-3c6 0 10 10 10 30-8 5-24 5-32 0z" fill="#b87846"/><path d="M16 38c9 5 23 5 32 0" fill="none" stroke="#e8362f" stroke-width="5"/>' },
+  tug: { name: 'משיכת חבל', pad: 'tap', teams: true, btn: 'למשוך!', how: 'קבוצה מול קבוצה. תופפו על הכפתור הכי מהר שאפשר!',
+    svg: '<path d="M4 32h56" stroke="#d9b27a" stroke-width="8" stroke-linecap="round"/><path d="M14 28l5 8M24 28l5 8M38 28l5 8M48 28l5 8" stroke="#8a6238" stroke-width="3"/><path d="M26 32h12l-6 18z" fill="#e8362f"/><path d="M12 14l-8 7 8 7M52 14l8 7-8 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -4)"/>' },
+  shoot: { name: 'קליעה למטרה', pad: 'aim', btn: 'אש!', how: 'גררו אצבע כדי לכוון ולחצו לירות. זהב שווה 3, פצצה מורידה 2.',
+    svg: '<circle cx="32" cy="32" r="26" fill="#fff"/><circle cx="32" cy="32" r="19" fill="#e8362f"/><circle cx="32" cy="32" r="12" fill="#fff"/><circle cx="32" cy="32" r="5" fill="#e8362f"/><path d="M32 1v14M32 49v14M1 32h14M49 32h14" stroke="#1b1d2a" stroke-width="4" stroke-linecap="round"/>' }
+};
+const MODE_IDS = Object.keys(MODES);
 const POINTS = [10, 8, 6, 5, 4, 3, 2, 1];
 
 const iconSvg = id => ITEMS[id]
@@ -141,6 +169,7 @@ function keepAwake() {
      rooms/CODE/state         { phase, mode, teams, level, bots, host, vote, ... }
      rooms/CODE/players/PID   { name, color, kart, char, online }
      rooms/CODE/inputs/PID    { steer, drift, brake, gas, useItem }   phone -> TV
+                              or { tap, at, hold, ax, ay } in games without driving
      rooms/CODE/cmds/PID-N    { act, v }   menu taps, removed once handled   phone -> TV
      rooms/CODE/fb/PID        { item, rank, lap, ev, n, ... }         TV -> phone  */
 
@@ -160,11 +189,14 @@ class FirebaseNet {
     this.connected = false;
     this.onError = () => {};
     this.connListeners = [];
+    this.offset = 0;
+    db.ref('.info/serverTimeOffset').on('value', s => { this.offset = Number(s.val()) || 0; });
     db.ref('.info/connected').on('value', s => {
       this.connected = s.val() === true;
       this.connListeners.forEach(f => f(this.connected));
     });
   }
+  now() { return Date.now() + this.offset; } // the same clock on every device
   onConnection(cb) { this.connListeners.push(cb); cb(this.connected); }
   set(path, v) { return this.db.ref(path).set(v).catch(e => this.onError(e)); }
   remove(path) { return this.db.ref(path).remove().catch(e => this.onError(e)); }
@@ -218,6 +250,7 @@ class LocalNet {
     });
   }
   notify(path, v) { this.subs.slice().forEach(s => s(path, v)); }
+  now() { return Date.now(); }
   onConnection(cb) { cb(true); }
   async set(path, v) {
     localStorage.setItem(this.prefix + path, JSON.stringify(v));
@@ -392,6 +425,10 @@ class Sfx {
       case 'ink': this.noise(0.35, { from: 500, to: 180, vol: 0.6, q: 2 }); break;
       case 'pop': this.noise(0.12, { from: 3000, to: 900, vol: 0.6 }); this.tone(900, 0.12, { vol: 0.2, to: 200 }); break;
       case 'out': [440, 349, 262].forEach((f, i) => this.tone(f, 0.22, { vol: 0.18, delay: i * 0.16 })); break;
+      case 'tick': this.tone(1250, 0.05, { vol: 0.2 }); break;
+      case 'shot': this.noise(0.16, { from: 2600, to: 300, vol: 0.45 }); this.tone(320, 0.09, { type: 'triangle', vol: 0.2, to: 90 }); break;
+      case 'boom': this.noise(0.9, { from: 900, to: 60, vol: 0.9 }); this.tone(120, 0.8, { type: 'sawtooth', vol: 0.3, to: 30 }); break;
+      case 'whistle': this.tone(2300, 0.18, { type: 'triangle', vol: 0.2, to: 2100 }); this.tone(2300, 0.5, { type: 'triangle', vol: 0.2, to: 1900, delay: 0.24 }); break;
       case 'early': this.tone(160, 0.4, { type: 'sawtooth', vol: 0.18, to: 70 }); break;
       case 'lap': this.tone(784, 0.12); this.tone(1175, 0.22, { delay: 0.11 }); break;
       case 'finish': [523, 659, 784, 1047, 784, 1047].forEach((f, i) => this.tone(f, 0.2, { vol: 0.2, delay: i * 0.12 })); break;
@@ -617,11 +654,12 @@ function buildTrack(def) {
 }
 
 /* Battle arena: a rounded rectangle with round tyre stacks to hide behind. */
-function buildArena() {
+function buildArena(over = {}) {
   const arena = {
     x0: 620, y0: 360, x1: 2980, y1: 2080, r: 260,
     blocks: [[1800, 1220, 130], [1180, 860, 85], [2420, 860, 85], [1180, 1580, 85], [2420, 1580, 85], [1800, 660, 60], [1800, 1780, 60]]
-      .map(([x, y, r]) => ({ x, y, r }))
+      .map(([x, y, r]) => ({ x, y, r })),
+    ...over
   };
   const spots = [[900, 1220], [2700, 1220], [1500, 560], [2100, 560], [1500, 1880], [2100, 1880], [1480, 1220], [2120, 1220], [900, 700], [2700, 1740], [2700, 700], [900, 1740]];
   return {
@@ -630,7 +668,7 @@ function buildArena() {
     slicks: [[2130, 880], [1470, 1560]].map(([x, y]) => ({ x, y, a: 0.4, r: 30 })),
     boxes: spots.map(([x, y]) => ({ x, y })),
     start(i, n) {
-      const t = (i / n) * TAU + 0.35, x = 1800 + Math.cos(t) * 1010, y = 1220 + Math.sin(t) * 690;
+      const t = (i / n) * TAU + 0.35, x = 1800 + Math.cos(t) * (arena.x1 - arena.x0) * 0.428, y = 1220 + Math.sin(t) * (arena.y1 - arena.y0) * 0.4;
       return { x, y, a: Math.atan2(1220 - y, 1800 - x), idx: 0 };
     },
     // Outward normal and depth when a circle touches the wall or a tyre stack.
@@ -665,7 +703,8 @@ class Race {
      onEvent(type, kart, data) */
   constructor(track, entrants, { onEvent = () => {}, demo = false, teams = false, level = 1 } = {}) {
     this.track = track;
-    this.battle = !!track.arena;
+    this.battle = !!track.arena; // free driving in an arena, no laps
+    this.shove = 1;              // how hard karts bounce off each other
     this.teams = teams;
     this.level = LEVELS[level];
     this.emit = onEvent;
@@ -699,12 +738,30 @@ class Race {
       input: { steer: 0, drift: false, brake: false, gas: true }, use: false,
       steer: 0, drift: 0, charge: 0, boost: 0, spin: 0, spinDur: 1, safe: 0, padWait: 0,
       star: 0, shield: 0, shrink: 0, ink: 0, stall: 0, tried: false, perfect: false,
-      balloons: this.battle ? BALLOONS : 0, hits: 0, out: 0,
+      balloons: this.battle ? BALLOONS : 0, hits: 0, score: 0, out: 0,
       item: null, roll: 0, finished: 0, stuck: 0, wrong: 0, bumpWait: 0,
       botLat: rand(-50, 50), botWait: 0, botUse: 0, botGoal: null,
       perf: e.bot ? rand(...this.level.perf) : 1
     };
   }
+
+  /* Hooks for the mini-games (minigames.js) */
+  touch() {}               // two karts are in contact
+  paceOf() { return 1; }   // extra speed factor
+  /* What the TV and the phones show about this game */
+  headline() {
+    if (!this.battle) return `הקפה ${clamp(Math.max(...this.karts.map(k => k.lap)), 1, LAPS)} מתוך ${LAPS}`;
+    const t = clamp(Math.ceil(this.phase === 'countdown' ? BATTLE_TIME : this.deadline - this.time), 0, BATTLE_TIME);
+    return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  }
+  subline() { return this.track.name; }
+  boardText(k) { return this.battle ? (k.out ? 'בחוץ' : '●'.repeat(k.balloons)) : k.finished ? 'סיים' : `${clamp(k.lap, 1, LAPS)}/${LAPS}`; }
+  podiumText(k) {
+    if (this.battle) return k.out ? `החזיק ${fmtTime(k.out)}` : `בלונים: ${k.balloons}`;
+    return k.finished ? fmtTime(k.finished) : 'לא סיים';
+  }
+  liveText() { return ''; }
+  hurry() { return this.battle && this.phase === 'race' && this.deadline - this.time < 30; }
 
   isAuto(k) { return k.bot || k.offline || k.finished > 0; }
   sameTeam(a, b) { return this.teams && a.team !== null && a.team === b.team; }
@@ -786,7 +843,7 @@ class Race {
     const T = k.type, theme = this.track.theme;
     const boosting = k.boost > 0, slowed = k.onGrass && !boosting && !k.star;
     const catchUp = this.battle ? 1 : 1 + 0.06 * clamp((this.leadProg - k.prog) / 2500, 0, 1);
-    const max = PHY.maxSpeed * T.max * k.perf * catchUp * (this.battle ? 0.86 : 1) * (boosting ? PHY.boostMul : 1) *
+    const max = PHY.maxSpeed * T.max * k.perf * catchUp * this.paceOf(k) * (this.battle ? 0.86 : 1) * (boosting ? PHY.boostMul : 1) *
       (slowed ? theme.offroad : 1) * (k.star ? 1.17 : 1) * (k.shrink ? 0.68 : 1) * (k.stall ? 0.25 : 1);
     if (inp.brake) {
       vf = vf > 0 ? Math.max(0, vf - PHY.brake * dt) - 1 : Math.max(-PHY.reverse, vf - 350 * dt);
@@ -921,6 +978,7 @@ class Race {
         const a = ks[i], b = ks[j];
         const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
         if (d2 >= R * R) continue;
+        this.touch(a, b);
         if (a.star && !b.star) this.hit(b, 1.1, 'star', a);
         if (b.star && !a.star) this.hit(a, 1.1, 'star', b);
         const d = Math.sqrt(d2) || 0.01, nx = d2 ? dx / d : 1, ny = d2 ? dy / d : 0;
@@ -931,7 +989,7 @@ class Race {
         b.x += nx * (R - d) * sb; b.y += ny * (R - d) * sb;
         const rel = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
         if (rel <= 0) continue;
-        const imp = (rel * 0.85 + 25) * 2; // bouncy, with a minimum kick
+        const imp = (rel * 0.85 + 25) * 2 * this.shove; // bouncy, with a minimum kick
         a.vx -= nx * imp * sa; a.vy -= ny * imp * sa;
         b.vx += nx * imp * sb; b.vy += ny * imp * sb;
         if (rel > 40 && a.bumpWait <= 0 && b.bumpWait <= 0) {
@@ -1490,6 +1548,8 @@ function paintScenery(c, track) {
     c.fill();
   }
 
+  if (track.paint) { track.paint(c, rnd); return; } // mini-games without a road
+
   // Ponds / oases / frozen lakes go wherever there is enough room.
   const ponds = [];
   if (T.water) {
@@ -1541,11 +1601,14 @@ function paintScenery(c, track) {
     // Checkerboard floor
     c.fillStyle = T.road2;
     for (let i = 0; i < 24; i++) for (let j = 0; j < 17; j++) if ((i + j) % 2) c.fillRect(A.x0 + i * 100, A.y0 + j * 104, 100, 104);
-    c.strokeStyle = 'rgba(255,210,63,.5)';
-    c.lineWidth = 12;
-    c.beginPath();
-    c.arc(1800, 1220, 300, 0, TAU);
-    c.stroke();
+    if (track.floor) track.floor(c, A);
+    else {
+      c.strokeStyle = 'rgba(255,210,63,.5)';
+      c.lineWidth = 12;
+      c.beginPath();
+      c.arc(1800, 1220, 300, 0, TAU);
+      c.stroke();
+    }
     c.restore();
     c.setLineDash([]);
     for (const b of A.blocks) {
@@ -1804,6 +1867,7 @@ class Renderer {
     const vw = this.cv.width * (1 - this.hudFraction), vh = this.cv.height;
     const fit = Math.min(vw / WORLD_W, vh / WORLD_H);
     if (race.demo) return { x: WORLD_W / 2, y: WORLD_H / 2, z: Math.max(this.cv.width / WORLD_W, vh / WORLD_H) * 1.02, vw };
+    if (race.frame) { const f = race.frame; return { x: f.x, y: f.y, z: Math.min(vw / f.w, vh / f.h), vw }; }
     let ks = race.karts.filter(k => !k.finished && !k.out);
     if (!ks.length) ks = race.karts;
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -1834,7 +1898,8 @@ class Renderer {
     }
   }
   onEvent(type, k, d) {
-    if (type === 'hit') this.burst(k.x, k.y, 22, ['#fff', '#ffd23f', '#ff7b2e'], 300, 8);
+    if (type === 'spark') this.burst(d.x, d.y, d.n, d.colors, d.speed, 8);
+    else if (type === 'hit') this.burst(k.x, k.y, 22, ['#fff', '#ffd23f', '#ff7b2e'], 300, 8);
     else if (type === 'bump') this.burst(d.x, d.y, 8, ['#fff', '#ffe58a'], 180, 4);
     else if (type === 'wall') this.burst(k.x, k.y, 7, ['#fff', '#c9cede'], 150, 4);
     else if (type === 'pickup' || type === 'smash') this.burst(d.x, d.y, 16, ['#ffd23f', '#5ce1ff', '#ff74b8', '#fff'], 260, 7);
@@ -1910,6 +1975,7 @@ class Renderer {
     c.setTransform(cam.z, 0, 0, cam.z, T.vw / 2 - cam.x * cam.z, this.cv.height / 2 - cam.y * cam.z);
     c.drawImage(cam.z < this.bg.scale * 0.55 ? this.bg.half : this.bg.canvas, 0, 0, WORLD_W, WORLD_H);
 
+    race.drawUnder?.(c, alpha, this.t);
     this.drawPads();
     c.lineWidth = 7;
     c.lineCap = 'round';
@@ -2004,6 +2070,9 @@ class Renderer {
       c.fill();
     }
     c.globalAlpha = 1;
+    race.drawOver?.(c, alpha, this.t, S);
+    for (const k of ks) k.tall = k.balloons > 0 || race.crown?.by === k || race.holder === k;
+    this.hideItems = !!race.dash; // everybody always has the dash button
     if (!race.demo) this.drawLabels(ks, alpha, S);
     if (this.flash > 0) {
       c.setTransform(1, 0, 0, 1, 0, 0);
@@ -2076,7 +2145,7 @@ class Renderer {
     c.direction = 'rtl';
     c.font = `700 ${size}px Rubik, Arial, sans-serif`;
     for (const k of ks) {
-      const x = lerp(k.ox, k.x, alpha), y = lerp(k.oy, k.y, alpha) - (k.balloons ? 62 : 38) * S - size * 0.6;
+      const x = lerp(k.ox, k.x, alpha), y = lerp(k.oy, k.y, alpha) - (k.tall ? 62 : 38) * S - size * 0.6;
       const w = c.measureText(k.name).width + size * 0.9;
       c.fillStyle = 'rgba(18,20,38,.78)';
       roundRect(c, x - w / 2, y - size * 0.7, w, size * 1.4, size * 0.4);
@@ -2088,7 +2157,7 @@ class Renderer {
       if (k.wrong > 0.6 && !this.auto(k)) {
         c.fillStyle = '#ffd23f';
         c.fillText('כיוון הפוך!', x, y - size * 1.5);
-      } else if (k.item) {
+      } else if (k.item && !this.hideItems) {
         const s = size * 1.9;
         c.drawImage(itemImages[k.item], x - s / 2, y - size * 0.8 - s, s, s);
       }
@@ -2116,13 +2185,26 @@ function segment(el, labels, pick) {
   el.replaceChildren(...buttons);
   return active => buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)));
 }
+/* The game picker: one tile per game. Same contract as segment(). */
+function gameGrid(box, pick) {
+  const tiles = MODE_IDS.map((id, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${MODES[id].svg}</svg>`;
+    b.append(Object.assign(document.createElement('span'), { textContent: MODES[id].name }));
+    b.addEventListener('click', () => pick(i));
+    return b;
+  });
+  box.classList.add('games');
+  box.replaceChildren(...tiles);
+  return active => tiles.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)));
+}
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
   if (text != null) e.textContent = text;
   return e;
 };
-const MODE_IDS = Object.keys(MODES);
 const VOTE_TIME = 15;
 
 /* Best clean lap per track and wins per name, kept in this browser. */
@@ -2151,6 +2233,7 @@ class TvApp {
   constructor() {
     this.tracks = TRACKS.map(buildTrack);
     this.arena = buildArena();
+    this.stages = {};      // mini-game stages, built when first played
     this.sfx = new Sfx();
     this.music = new Music(this.sfx);
     this.records = new Records();
@@ -2235,7 +2318,7 @@ class TvApp {
     if (!this.net || this.room === '----') return;
     const host = this.host();
     const doc = {
-      phase: this.phase, mode: this.mode, teams: this.teams, level: this.level, bots: this.bots,
+      phase: this.phase, mode: this.mode, teams: this.teamsOn(), level: this.level, bots: this.bots,
       host: host?.id || '', hostName: host?.name || '',
       round: this.cup ? this.cup.round : 0, last: !this.cup || this.cup.round >= TRACKS.length,
       vote: this.phase === 'vote' ? this.vote.options.map(t => t.id).join() : '',
@@ -2276,7 +2359,7 @@ class TvApp {
     const p = this.players.get(id);
     if (!p || !p.online) return;
     if (v.act === 'vote') return this.castVote(id, Number(v.v));
-    if (v.act === 'team' && this.phase === 'lobby' && this.teams) { p.team = 1 - p.team; this.renderPlayers(); return; }
+    if (v.act === 'team' && this.phase === 'lobby' && this.teamsOn()) { p.team = 1 - p.team; this.renderPlayers(); return; }
     if (this.host() !== p) return;
     if (this.phase === 'podium') {
       if (v.act === 'next') this.next();
@@ -2286,6 +2369,7 @@ class TvApp {
       else this.setOption(v.act, Number(v.v));
     }
   }
+  teamsOn() { return this.teams || !!MODES[this.mode].teams; } // some games only exist in teams
   setOption(name, v) {
     if (name === 'mode' && MODE_IDS[v]) this.mode = MODE_IDS[v];
     else if (name === 'level' && LEVELS[v]) this.level = v;
@@ -2339,6 +2423,12 @@ class TvApp {
       const gas = v.gas !== false;
       if (gas && !k.input.gas) this.launch(k);
       k.input.gas = gas;
+      k.input.hold = v.hold === true;
+      const ax = Number(v.ax), ay = Number(v.ay), aimed = v.ax !== undefined && Number.isFinite(ax + ay);
+      if (aimed) { k.input.ax = clamp(ax, 0, 1); k.input.ay = clamp(ay, 0, 1); }
+      const taps = Number(v.tap) || 0;
+      if (taps > k.taps && this.race.tap) this.race.tap(k, taps - k.taps, Number(v.at) || 0, ...(aimed ? [ax, ay] : []));
+      k.taps = taps; // smaller = the phone started counting again
     }
     if (p && v.useItem !== p.lastUse) {
       // The first value we ever see is only a baseline, not a button press.
@@ -2380,12 +2470,13 @@ class TvApp {
       const k = this.race && !this.race.demo ? this.race.karts.find(o => o.id === p.id) : null;
       const fb = {
         color: p.color, item: k?.item || '', roll: !!k && k.roll > 0,
-        ink: !!k && k.ink > 0, balloons: k ? k.balloons : 0, out: !!k && k.out > 0, battle: this.race.battle && !this.race.demo, team: this.teams ? p.team : -1,
+        ink: !!k && k.ink > 0, balloons: k ? k.balloons : 0, out: !!k && k.out > 0, battle: this.race.battle && !this.race.demo, team: this.teamsOn() ? p.team : -1,
+        text: k ? this.race.liveText(k) : '',
         rank: k ? k.rank : 0, lap: k ? clamp(k.lap, 1, LAPS) : 0,
         done: !!k && k.finished > 0, racing: !!k, ev: p.ev, n: p.n
       };
       const urgent = `${fb.color}|${fb.item}|${fb.roll}|${fb.done}|${fb.racing}|${fb.n}|${fb.ink}|${fb.balloons}|${fb.out}|${fb.battle}|${fb.team}`;
-      const key = `${urgent}|${fb.rank}|${fb.lap}`;
+      const key = `${urgent}|${fb.rank}|${fb.lap}|${fb.text}`;
       if (key === p.sent || (urgent === p.sentUrgent && p.sent && now - p.sentAt < 300)) continue;
       p.sent = key;
       p.sentUrgent = urgent;
@@ -2399,7 +2490,7 @@ class TvApp {
     const click = (id, fn) => $(id).addEventListener('click', () => { this.sfx.unlock(); fn(); });
     click('btn-start', () => this.start());
     click('btn-again', () => this.next());
-    this.segMode = segment($('opt-mode'), Object.values(MODES), i => this.setOption('mode', i));
+    this.segMode = gameGrid($('opt-mode'), i => this.setOption('mode', i));
     this.segLevel = segment($('opt-level'), LEVELS.map(l => l.name), i => this.setOption('level', i));
     click('opt-teams', () => this.setOption('teams', this.teams ? 0 : 1));
     KARTS.forEach((k, i) => $('kb-kart').add(new Option(k.name, i)));
@@ -2471,6 +2562,8 @@ class TvApp {
     k.input.drift = !!(K.KeyZ || K.ShiftLeft || K.ShiftRight);
     k.input.brake = !!K.ArrowDown;
     k.input.gas = $('kb-auto').checked || !!K.ArrowUp;
+    k.input.up = !!K.ArrowUp;
+    k.input.hold = !!K.Space;
   }
 
   notice(msg) { $('notice').textContent = msg; $('notice').hidden = !msg; }
@@ -2511,7 +2604,7 @@ class TvApp {
     for (let i = 0; i < this.bots; i++) add({ id: 'bot' + i, name: BOT_NAMES[i], kart: i % 3, char: (i * 2 + 1 + Math.floor(i / 3)) % CHARS.length, bot: true });
     // Nobody to play against: the last one changes sides.
     if (list.length > 1 && list.every(e => e.team === list[0].team)) list[list.length - 1].team = 1 - list[0].team;
-    if (!this.teams) list.forEach(e => { e.team = null; });
+    if (!this.teamsOn()) list.forEach(e => { e.team = null; });
     return list;
   }
 
@@ -2538,10 +2631,12 @@ class TvApp {
     $('btn-keyboard').setAttribute('aria-pressed', String(this.keyboard));
     $('kb-help').hidden = !this.keyboard;
     $('btn-start').disabled = !list.length;
-    $('btn-start').textContent = { race: 'התחלת מרוץ', cup: 'התחלת גביע', battle: 'התחלת קרב' }[this.mode];
+    $('btn-start').textContent = `משחקים ${MODES[this.mode].name}`;
+    $('mode-hint').textContent = MODES[this.mode].how;
     this.segMode(MODE_IDS.indexOf(this.mode));
     this.segLevel(this.level);
-    $('opt-teams').setAttribute('aria-pressed', String(this.teams));
+    $('opt-teams').setAttribute('aria-pressed', String(this.teamsOn()));
+    $('opt-teams').disabled = !!MODES[this.mode].teams;
     this.publishState();
   }
   renderRecords() {
@@ -2587,7 +2682,7 @@ class TvApp {
     if (this.phase !== 'lobby' && this.phase !== 'podium') return;
     const drivers = this.entrants().filter(e => !e.off).length;
     if (!drivers) { this.showLobby(); return; }
-    // A cup, a battle and teams make no sense alone.
+    // Everything except a plain race needs somebody to play against.
     if (drivers < 2 && (this.mode !== 'race' || this.teams)) this.bots++;
     this.cup = this.mode === 'cup' ? { round: 0, played: [], points: new Map() } : null;
     this.nextRound();
@@ -2599,6 +2694,7 @@ class TvApp {
   }
   nextRound() {
     if (this.mode === 'battle') { this.startRace(this.arena); return; }
+    if (MINIS[this.mode]) { this.startRace(this.stages[this.mode] ||= STAGES[this.mode]()); return; }
     const options = this.tracks.filter(t => !this.cup?.played.includes(t.id));
     if (options.length === 1) this.startRace(options[0]);
     else this.showVote(options);
@@ -2667,9 +2763,13 @@ class TvApp {
     this.keys = {};
     this.view.setTrack(track);
     this.last = performance.now(); // painting the scenery is not race time
-    this.race = new Race(track, list, { teams: this.teams, level: this.level, onEvent: (t, k, d) => this.onRaceEvent(t, k, d) });
+    const Game = MINIS[this.mode] || Race;
+    this.race = new Game(track, list, { teams: this.teamsOn(), level: this.level, now: () => (this.net ? this.net.now() : Date.now()), onEvent: (t, k, d) => this.onRaceEvent(t, k, d) });
+    $('howto-text').textContent = MODES[this.mode].how;
+    $('howto').hidden = !MINIS[this.mode];
     for (const k of this.race.karts) {
       const v = this.inputs.get(k.id);
+      k.taps = Number(v?.tap) || 0;
       if (v) this.onInput(k.id, v);
       k.use = false;
     }
@@ -2695,7 +2795,7 @@ class TvApp {
   onRaceEvent(type, k, d) {
     this.view.onEvent(type, k, d);
     const human = k && !k.bot;
-    if (human && ['hit', 'boost', 'pickup', 'finish', 'block', 'pop', 'out', 'ink', 'early'].includes(type)) {
+    if (human && ['hit', 'boost', 'pickup', 'finish', 'block', 'pop', 'out', 'ink', 'early', 'crown', 'bomb', 'score'].includes(type)) {
       const p = this.players.get(k.id);
       if (p) { p.ev = type === 'boost' && d === 'start' ? 'start' : type; p.n++; }
     }
@@ -2708,6 +2808,10 @@ class TvApp {
       case 'boost': case 'pickup': case 'item': if (human) this.sfx.play(type); break;
       case 'hit': case 'bounce': case 'block': case 'pop': case 'ink': this.sfx.play(type); break;
       case 'early': this.sfx.play(type); break;
+      case 'say': this.big(d.text, d.cls); this.sfx.play(d.sfx); break;
+      case 'sfx': this.sfx.play(d); break;
+      case 'crown': this.sfx.play('item'); break;
+      case 'bomb': case 'kick': this.sfx.play(type === 'kick' ? 'bump' : 'drop'); break;
       case 'out': this.sfx.play(type); if (human) this.big(`${k.name} בחוץ!`, 'small'); break;
       case 'lap':
         if (human) this.sfx.play('lap');
@@ -2724,7 +2828,7 @@ class TvApp {
   buildBoard() {
     const ol = $('board');
     ol.replaceChildren();
-    ol.style.setProperty('--rows', this.race.karts.length);
+    ol.classList.toggle('mini', !!MINIS[this.mode]);
     this.rows = new Map();
     for (const k of this.race.karts) {
       const li = document.createElement('li');
@@ -2748,22 +2852,21 @@ class TvApp {
       const row = this.rows.get(k.id);
       row.li.style.setProperty('--pos', k.rank - 1);
       row.rank.textContent = k.rank;
-      row.lap.textContent = r.battle ? (k.out ? 'בחוץ' : '●'.repeat(k.balloons)) : k.finished ? 'סיים' : `${clamp(k.lap, 1, LAPS)}/${LAPS}`;
+      row.lap.textContent = r.boardText(k);
       row.li.classList.toggle('off', k.offline || k.out > 0);
-      const item = k.roll > 0 ? '?' : k.item || '';
+      const item = r.dash ? '' : k.roll > 0 ? '?' : k.item || '';
       if (item !== row.item) {
         row.item = item;
         row.held.innerHTML = item === '?' ? '?' : iconSvg(item);
       }
     }
     const left = Math.ceil(r.deadline - r.time);
-    if (r.battle) {
-      const t = clamp(r.phase === 'countdown' ? BATTLE_TIME : left, 0, BATTLE_TIME);
-      $('lap-box').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
-      if (t <= 30) this.music.speed(true);
-    } else $('lap-box').textContent = `הקפה ${clamp(Math.max(...r.karts.map(k => k.lap)), 1, LAPS)} מתוך ${LAPS}`;
-    $('round-info').textContent = this.cup ? `גביע: מרוץ ${this.cup.round + 1} מתוך ${TRACKS.length}` : r.track.name;
-    $('deadline').hidden = !(r.phase === 'race' && left <= 30 && r.endAt === Infinity);
+    const head = r.headline();
+    $('lap-box').textContent = head;
+    $('lap-box').classList.toggle('long', head.length > 13);
+    if (r.hurry()) this.music.speed(true);
+    $('round-info').textContent = this.cup ? `גביע: מרוץ ${this.cup.round + 1} מתוך ${TRACKS.length}` : r.subline();
+    $('deadline').hidden = !(!MINIS[this.mode] && r.phase === 'race' && left <= 30 && r.endAt === Infinity);
     $('deadline').textContent = `${r.battle ? 'הקרב' : 'המרוץ'} נגמר בעוד ${Math.max(0, left)}`;
   }
 
@@ -2800,23 +2903,25 @@ class TvApp {
 
     // Who won, and the headline
     let title, winners = [res[0]];
-    if (this.teams) {
-      let score = this.teamTotals(final ? total : race.battle ? k => k.balloons : gained);
+    const classic = race.track === this.arena; // balloon battle
+    if (this.teamsOn()) {
+      let score = race.sides?.() || this.teamTotals(final ? total : classic ? k => k.balloons : race.teamValue ? k => race.teamValue(k) : gained);
       let lead = score[0] - score[1];
-      if (!lead && race.battle) { score = this.teamTotals(k => k.hits); lead = score[0] - score[1]; }
+      if (!lead && classic) { score = this.teamTotals(k => k.hits); lead = score[0] - score[1]; }
       const t = lead > 0 ? 0 : lead < 0 ? 1 : res[0].team; // still tied: the best single driver decides
       if (!final) winners = res.filter(k => k.team === t);
-      title = `קבוצת ה${TEAMS[t].name} ${final ? 'לקחה את הגביע' : 'ניצחה'}!${race.battle ? '' : ` ${score[t]} מול ${score[1 - t]}`}`;
+      title = `קבוצת ה${TEAMS[t].name} ${final ? 'לקחה את הגביע' : 'ניצחה'}!${classic ? '' : ` ${score[t]} מול ${score[1 - t]}`}`;
+      if (!lead && race.sides) { title = `תיקו! ${score[0]} מול ${score[1]}`; winners = []; }
     } else {
-      title = final ? `הגביע של ${order[0].name}!` : cup ? `מרוץ ${cup.round} מתוך ${TRACKS.length}: ${race.track.name}` : 'המנצחים';
+      title = final ? `הגביע של ${order[0].name}!` : cup ? `מרוץ ${cup.round} מתוך ${TRACKS.length}: ${race.track.name}` : MINIS[this.mode] ? `${race.track.name}: המנצחים` : 'המנצחים';
     }
     $('podium-title').textContent = title;
     if (res.length > 1) winners.filter(human).forEach(k => this.records.win(k.name));
 
     const detail = k => {
       if (final) return `${total(k)} נקודות`;
-      const base = race.battle ? (k.out ? `החזיק ${fmtTime(k.out)}` : `בלונים: ${k.balloons}`) : k.finished ? fmtTime(k.finished) : 'לא סיים';
-      return cup || (this.teams && !race.battle) ? `${base} · \u2066+${gained(k)}\u2069` : base;
+      const base = race.podiumText(k);
+      return cup || (this.teamsOn() && !race.battle) ? `${base} · \u2066+${gained(k)}\u2069` : base;
     };
     const stage = $('podium-stage');
     stage.replaceChildren();
@@ -2896,7 +3001,10 @@ class PhoneApp {
     this.fb = null;
     this.evSeen = null;
     this.useItem = 0;
-    this.touch = { steer: 0, drift: false, brake: false, gas: false };
+    this.touch = { steer: 0, drift: false, brake: false, gas: false, hold: false };
+    this.taps = 0;
+    this.tapAt = 0;
+    this.aim = { x: 0.5, y: 0.5 };
     this.tiltOn = false;
     this.tiltSteer = 0;
     this.tilt = 0;
@@ -3044,7 +3152,7 @@ class PhoneApp {
 
   /* --- menus (lobby, vote, results) --- */
   bindMenu() {
-    this.segMode = segment($('m-mode'), Object.values(MODES), i => this.cmd('mode', i));
+    this.segMode = gameGrid($('m-mode'), i => this.cmd('mode', i));
     this.segLevel = segment($('m-level'), LEVELS.map(l => l.name), i => this.cmd('level', i));
     $('m-teams').addEventListener('click', () => this.cmd('teams', this.room.teams ? 0 : 1));
     $('m-less').addEventListener('click', () => this.cmd('bots', -1));
@@ -3107,6 +3215,8 @@ class PhoneApp {
       this.segMode(MODE_IDS.indexOf(r.mode));
       this.segLevel(r.level);
       $('m-teams').setAttribute('aria-pressed', String(!!r.teams));
+      $('m-teams').disabled = !!MODES[r.mode]?.teams;
+      $('m-hint').textContent = MODES[r.mode]?.how || '';
       $('m-bots').textContent = r.bots ?? 0;
       const team = TEAMS[this.fb?.team];
       $('m-side').hidden = !r.teams || !team;
@@ -3162,6 +3272,9 @@ class PhoneApp {
       else if (v.ev === 'start') this.buzz([40, 30, 120], 'boost');
       else if (v.ev === 'block') this.buzz([60, 30, 60]);
       else if (v.ev === 'ink') this.buzz([200]);
+      else if (v.ev === 'crown') this.buzz([40, 40, 40], 'boost');
+      else if (v.ev === 'bomb') this.buzz([90, 40, 90, 40, 90], 'hit');
+      else if (v.ev === 'score') this.buzz([30]);
       else if (v.ev === 'early') this.buzz([300], 'hit');
       else if (v.ev === 'pickup') this.buzz([25]);
       else if (v.ev === 'finish') this.buzz([80, 60, 80, 60, 200], 'boost');
@@ -3187,21 +3300,29 @@ class PhoneApp {
     if (!this.joined) return;
     const f = this.fb;
     this.paint();
-    const live = this.phase === 'countdown' || this.phase === 'race';
+    const live = this.phase === 'countdown' || this.phase === 'race', game = MODES[this.room.mode];
+    const mini = this.room.mode in MODES && !['race', 'cup', 'battle'].includes(this.room.mode);
+    document.body.dataset.pad = game?.pad || 'drive';
+    $('btn-tap').textContent = game?.btn || '';
     const screen = live && f?.racing ? 'pad' : 'menu';
     if (document.body.dataset.screen !== screen) {
       document.body.dataset.screen = screen;
+      this.taps = 0; // every game counts from zero
+      this.aim = { x: 0.5, y: 0.5 };
+      $('aim-dot').style.left = $('aim-dot').style.top = '50%';
+      this.lastSent = '';
       this.releaseAll();
     }
     document.body.classList.toggle('inked', live && !!f?.ink);
     this.refreshMenu();
     const boss = this.room.hostName || 'הטלוויזיה', place = f?.rank ? `סיימתם במקום ה${RANK_HE[f.rank]}!` : '';
     if (!this.hostOnline) this.status('הטלוויזיה התנתקה. מחכים שתחזור…');
-    else if (this.phase === 'lobby') this.status(this.isHost() ? 'אתם מנהלים את המשחק. כשכולם בפנים, התחילו' : `אתם בפנים! מחכים ש${boss} יתחיל את המשחק`);
+    else if (this.phase === 'lobby') this.status(this.isHost() ? 'אתם מנהלים את המשחק. כשכולם בפנים, התחילו' : `${game ? `המשחק: ${game.name}. ` : ''}מחכים ל${boss}`);
     else if (this.phase === 'vote') this.status(this.room.chosen >= 0 ? 'יוצאים לדרך!' : this.myVote >= 0 ? 'הצבעתם. אפשר עוד לשנות' : 'איפה מתחרים? בחרו מסלול');
     else if (this.phase === 'podium') this.status(this.isHost() ? place || 'מה עכשיו?' : `${place} מחכים ל${boss}`.trim());
     else if (!f?.racing) this.status('המשחק כבר התחיל. תצטרפו לסיבוב הבא');
-    else if (this.phase === 'countdown') this.status('לחצו "זינוק" בדיוק כשמופיע "סע!"');
+    else if (this.phase === 'countdown') this.status(mini ? game.how : 'לחצו "זינוק" בדיוק כשמופיע "סע!"');
+    else if (f.text) this.status(f.text);
     else if (f.out) this.status('נגמרו הבלונים! צפו בטלוויזיה');
     else if (f.battle) this.status(`מקום ${f.rank} · בלונים: ${f.balloons}`);
     else if (f.done) this.status(place);
@@ -3226,19 +3347,59 @@ class PhoneApp {
   send() {
     if (!this.joined) return;
     const t = this.touch;
-    const doc = {
+    let doc = {
       steer: t.steer || (this.tiltOn ? this.tiltSteer : 0),
       drift: t.drift, brake: t.brake,
       gas: this.auto || t.gas,
       useItem: this.useItem
     };
+    const kind = document.body.dataset.pad;
+    if (kind === 'hold') doc = { hold: t.hold };
+    else if (kind === 'tap') doc = { tap: this.taps, at: this.tapAt };
+    else if (kind === 'aim') doc = { tap: this.taps, at: this.tapAt, ax: +this.aim.x.toFixed(3), ay: +this.aim.y.toFixed(3) };
     const key = JSON.stringify(doc);
     if (key === this.lastSent) return;
     this.lastSent = key;
     this.net.set(`${this.base}/inputs/${this.pid}`, doc);
   }
 
+  // Fast streams (aiming, tug of war): at most one write per `ms`, last one always sent.
+  sendSoon(ms) {
+    this.soon ||= setTimeout(() => { this.soon = 0; this.send(); }, ms);
+  }
+  bindTap() {
+    const b = $('btn-tap'), pad = $('aim');
+    b.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      if (document.body.dataset.pad === 'hold') return;
+      this.taps++;
+      this.tapAt = this.net.now();
+      b.classList.remove('hit');
+      void b.offsetWidth;
+      b.classList.add('hit');
+      navigator.vibrate?.(12);
+      if (this.room.mode === 'tug') this.sendSoon(130);
+      else this.send();
+    });
+    // Aiming works like a laptop touchpad: only the movement counts.
+    let id = null, x = 0, y = 0;
+    const show = () => { $('aim-dot').style.left = this.aim.x * 100 + '%'; $('aim-dot').style.top = this.aim.y * 100 + '%'; };
+    pad.addEventListener('pointerdown', e => { e.preventDefault(); capture(pad, e); id = e.pointerId; x = e.clientX; y = e.clientY; });
+    pad.addEventListener('pointermove', e => {
+      if (e.pointerId !== id) return;
+      const box = pad.getBoundingClientRect();
+      this.aim.x = clamp(this.aim.x + ((e.clientX - x) / box.width) * 1.35, 0, 1);
+      this.aim.y = clamp(this.aim.y + ((e.clientY - y) / box.height) * 1.35, 0, 1);
+      x = e.clientX;
+      y = e.clientY;
+      show();
+      this.sendSoon(60);
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => pad.addEventListener(t, e => { if (e.pointerId === id) id = null; }));
+  }
+
   bindPad() {
+    this.bindTap();
     // Steering is one surface: a thumb can slide from left to right without lifting.
     const pad = $('steer');
     const fingers = new Map();
@@ -3272,6 +3433,7 @@ class PhoneApp {
       releases.push(() => { ids.clear(); set(); });
     };
     hold('btn-drift', 'drift');
+    hold('btn-tap', 'hold');
     hold('btn-brake', 'brake');
     hold('btn-gas', 'gas');
 
